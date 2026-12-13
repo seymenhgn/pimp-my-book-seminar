@@ -4,7 +4,11 @@ Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my 
 
 ## Tahsin Yazıcıs Korea-Memoiren
 
-[Webseite](src/index.html) · [Start und Tests](src/README.md) · [Quellenstand](docs/Quellenstand.md)
+**[Webseite direkt öffnen](https://seymenhgn.github.io/korea-archiv/)**
+
+Die [öffentliche Fassung](https://github.com/seymenhgn/korea-archiv) verwendet gekürzte Vergleichszitate und enthält einen Urheberrechtshinweis. Änderungen aus dieser privaten Ablage werden nicht automatisch veröffentlicht.
+
+[Lokale Arbeitsfassung](src/index.html) · [Start und Tests](src/README.md) · [Quellenstand](docs/Quellenstand.md)
 
 Das Repository als ZIP herunterladen, vollständig entpacken und `src/index.html` im Browser öffnen. Die Studie fragt, wen Yazıcı mit einem „Wir“ einschließt und ob sich die spätere Rede von türkisch-koreanischer Brüderlichkeit im Buch belegen lässt.
 
