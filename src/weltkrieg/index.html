@@ -97,15 +97,62 @@ html[data-theme=dark] #reader{--tint:#bedbe610;--note:#b3c4c6;--hilite:#6b422d}
 .rBottom{border-top:var(--line);border-bottom:0}
 #rError input{max-width:100%}
 @media(max-width:600px){#reader{width:100%;height:100dvh;max-height:100dvh;max-width:100%;border-radius:0}.rTools,.rBottom{gap:4px;padding:8px 3%;font-size:12px}#reader button{padding:8px}#reader #rNum{width:53px;padding:8px 3px}#rScroll{padding:14px 5%}#rText{font-size:17px}.rTop small{font-size:9px}.rTop{padding:10px 4%}#rContext{font-size:16px;padding:10px}.rBottom #rReturn{font-size:12px}}
-</style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Julikrise</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button></div><div id="progress"></div></header>
+
+html{--paper:#f9f8f4;--ink:#1d2525;--line:1px solid #c9c8bf;--panel:#efeee8;--solid:#171818;--type:#fff}
+html[data-theme=dark]{--panel:#202b30;--solid:#e9dfcf;--type:#172125}
+html[data-theme=light] header{background:#f9f8f4fa}
+.collection{padding:48px 0 64px;border-bottom:var(--line)}
+.collection h2,#atlas h2{text-align:center;margin:0 auto 24px;font-size:clamp(36px,4.4vw,62px)}
+.switches{justify-content:center;gap:12px;margin:0 auto 34px}
+.switches button,#order button,#scale button,#years button{border-radius:40px;padding:10px 19px}
+#filters button{background:var(--panel);border-color:transparent;font-weight:500}
+html body #filters button[aria-pressed=true],html body #filters button:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+#plates{display:grid;grid-template-columns:repeat(4,1fr);gap:1.55vw}
+#plates:has(>:nth-child(5)){grid-template-columns:repeat(5,1fr)}
+#plates a{display:flex;flex-direction:column;text-decoration:none;border:var(--line);font:500 17px/1.12 Arial,sans-serif;text-transform:uppercase;overflow:hidden}
+.plateName{padding:17px 7% 0;min-height:3.3em}
+.action{margin-top:auto;display:flex;justify-content:space-between;padding:13px 6%;font:600 12px Arial;background:var(--solid);color:var(--type);gap:4px}
+.art{display:grid;place-items:center;aspect-ratio:1.09;container-type:inline-size;overflow:hidden}
+.art>*{transition:transform .65s;box-shadow:6px 12px 14px #0003}
+.leaf,.chartPrint,.miniMap{display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:5%;width:48%;aspect-ratio:.77;transform:rotate(-9deg);color:#542b20;background:#efdbb6;outline:1px solid currentColor;outline-offset:-1.6cqw}
+.leaf em{font:italic 4.3cqw Georgia;text-transform:none}.leaf b{font:19cqw Georgia}.leaf i{width:93%;height:13cqw;background:repeating-linear-gradient(#572e2285 0 1px,transparent 1px 2.5cqw)}
+#plates a:nth-child(even) .leaf{background:#903a27;color:#ffe1a0;transform:rotate(8deg)}#plates a:nth-child(even) .leaf i{filter:invert(1)}
+.miniMap{width:70%;padding:0;transform:rotate(7deg);border:4px solid #ffedc8;outline:none;aspect-ratio:auto}
+.chartPrint{width:64%;aspect-ratio:1.16;transform:rotate(-6deg);align-items:end;flex-direction:row;background:#eadbc3}
+.chartPrint i{display:flex;align-items:end;justify-content:center;font:3.2cqw Arial;color:white;background:#235453;width:17%;height:var(--v);padding-bottom:2%}.chartPrint i:nth-child(4){background:#a34126}
+#plates a:is(:hover,:focus-visible) .art>*{transform:scale(1.13)}
+#plates a:hover .action{background:#963820;color:white}
+#atlas>.chunk>small{text-align:center;margin-bottom:16px}
+.movie{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:4%;align-items:center}
+#frontMap{width:100%;display:block}
+.print{border:6px solid #ede1c5;background:#ede1c5}
+.print,.miniMap{color:#1b2826}
+.nations{font:700 14px Arial;letter-spacing:1.7px;fill:#503c29}
+.waters{font:italic 16px Georgia;fill:#244862}
+#cities{fill:#1b2926;font:bold 16px Georgia}
+#cities text{stroke:#f7ecd5;stroke-width:3px;paint-order:stroke}
+html[data-theme=dark] .print{filter:brightness(.81) saturate(.86)}
+.key{display:flex;justify-content:center;gap:18px;font:13px Arial;padding:12px 0 0}.key span:before{content:'';display:inline-block;border-top:3px solid #ff996d;width:21px;margin:0 6px 3px 0}.key span+span:before{border-top:2px dashed #ded4bf}
+.story p,#film details{font:17px/1.5 Arial}.story h3{margin:12px 0}
+.story a{color:#ffd4b1;font:600 15px Arial}
+#skip{margin-top:24px;font:14px Arial}
+#skip button,#speed{padding:9px 14px;border-radius:22px}
+#stills{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:28px 0 18px}
+#stills button{padding:12px 2px;font-size:13px;border-width:1px 0 0}
+#runFilm{min-width:120px}#clock{font-variant-numeric:tabular-nums}
+#film details{border-color:#718484}#film summary{font-size:18px}
+#tour .lead{margin:auto;text-align:center}
+@media(max-width:900px){.movie{grid-template-columns:1fr;gap:22px}.story{min-height:315px}#plates,#plates:has(>:nth-child(5)){grid-template-columns:repeat(2,1fr);gap:14px}#stills{grid-template-columns:repeat(3,1fr)}.art{max-height:270px;aspect-ratio:auto;height:39vw}.art>*{max-height:83%}.plateName{font-size:15px}.switches{gap:6px}.switches button,#years button{padding:10px 9px;font-size:13px}}
+@media(max-width:540px){.collection{padding:34px 0}.plateName{font-size:13px}.action{font-size:10px}.switches button{font-size:12px;padding:9px 7px}.key{font-size:11px;gap:9px}#runFilm{min-width:94px;font-size:12px;padding:10px 6px}#speed{padding:8px}#film .playback{gap:6px}#film .playback input{min-width:30px;width:60px}.story p{font-size:16px}.print{border-width:2px}#cities{font-size:18px}.story{min-height:360px}}
+.miniCities{font:14px Georgia;fill:#192d31;text-transform:none}.miniMap{text-transform:none}#frontMap #focusRing circle:first-child{animation:mapWave 2.8s ease-out infinite}@keyframes mapWave{from{r:6;opacity:1}to{r:21;opacity:0}}.key span:before{border-color:#dc6241}.key span+span:before{border-color:#b4aaa0}@media(min-width:901px){#plates:has(>:nth-child(5)) .plateName{font-size:15px}}</style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Julikrise</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button></div><div id="progress"></div></header>
 <main>
 <section id="quelle" class="wrap hero"><div><small>Eine amerikanische Schulstunde · 1918</small>
 <h1>Wer wollte<br><i>diesen Krieg?</i></h1>
 <p class="lead">Ein US-Schulbuch erklärt, warum Deutschland Krieg wollte. Was setzt diese Frage schon voraus? Folge dem Ersten Weltkrieg durch die Seiten von <em lang="en">A School History of the Great War</em>.</p>
-<div class="row"><a class="cta" href="#krise">Die These prüfen &nbsp; ↓</a><a href="#atlas">Zum Zeitstrahl →</a></div></div>
+<div class="row"><a class="cta" href="#krise">Die These prüfen &nbsp; ↓</a><a href="#atlas" onclick="viewTour(true)">Zum Zeitstrahl →</a></div></div>
 <figure><button id="book" aria-label="Buch öffnen" aria-expanded="false"><span class="inner"><small>Kapitel II · Seite 27</small><span lang="en">Why Germany<br>Wanted War</span><em>Warum Deutschland Krieg wollte</em><b>Eine Behauptung in der Frage</b></span><span class="lid"><span class="frame"><small>McKinley · Coulomb · Gerson</small><span class="title">A School History<br><em>of the</em><br>Great War</span><svg viewBox="0 0 220 145" aria-hidden="true" fill="none" stroke="currentColor"><g transform="translate(110 71) rotate(-23)"><circle r="60"/><circle r="56"/><ellipse rx="21" ry="56"/><ellipse rx="43" ry="56"/><path d="M-56 0H56M-51 -23H51M-51 23H51M-35 -43H35M-35 43H35M0 -70V70"/><ellipse rx="100" ry="15" transform="rotate(10)"/></g><path d="M20 31v16M12 39h16M194 92v18M185 101h18"/></svg><small>✦ &nbsp; 1918 &nbsp; ✦</small></span></span></button><figcaption id="hint">Buch öffnen ↗ &nbsp; · &nbsp; Freie Einbandgestaltung</figcaption></figure></section>
 <div class="wrap imprint"><div><small>Autorenteam</small>Albert E. McKinley, Charles A. Coulomb, Armand J. Gerson</div><div><small>Zielgruppe</small>7. und 8. Klasse in den USA</div><div class="row"><a data-p="3">Vorwort lesen</a><a data-p="1">Leseraum öffnen</a></div></div>
-<section id="krise" class="wrap chunk"><small>01 &nbsp; / &nbsp; Die These des Schulbuchs</small><h2>Wer ist hier „Deutschland“?</h2>
+<section class="collection wrap"><h2>Das Schulbuch entdecken</h2><div class="row switches" id="filters"><button aria-pressed="true">Überblick</button><button aria-pressed="false">Kriegsjahre</button><button aria-pressed="false">Quellenkritik</button></div><div id="plates"></div></section><section id="krise" class="wrap chunk"><small>01 &nbsp; / &nbsp; Die These des Schulbuchs</small><h2>Wer ist hier „Deutschland“?</h2>
 <div class="split"><div class="sheet"><small>Kapitel II &nbsp; · &nbsp; S. 27</small><blockquote lang="en">Why <mark>Germany</mark><br>Wanted War</blockquote><p>Warum <em>Deutschland</em> Krieg wollte</p><a data-p="27">Im Schulbuch prüfen</a></div>
 <div><p>Das Kapitel fragt nach den Gründen. Damit steht die Absicht schon fest. Im ersten Absatz geht es um deutsche Autoren, dann um Preußen und das Reich. Wo bleibt der Unterschied zwischen Regierung und Bevölkerung?</p>
 <p>Im Vorwort erklären die Autoren ihr Ziel. Schülerinnen und Schüler sollen die Bedeutung des Krieges aus amerikanischer Sicht verstehen. Auf <a data-p="74">Seite 74</a> legen sie Wilhelms öffentliche Rede über einen aufgezwungenen Krieg als Versuch der Regierung aus, die Bevölkerung zu überzeugen.</p>
@@ -113,13 +160,49 @@ html[data-theme=dark] #reader{--tint:#bedbe610;--note:#b3c4c6;--hilite:#6b422d}
 <div class="pair"><div><small>5. Juli &nbsp; / &nbsp; Botschafterbericht</small><h3>Rückendeckung für Wien</h3><p>Der österreichisch-ungarische Botschafter berichtet, Wilhelm II. habe ihm deutsche Unterstützung auch im Fall einer Eskalation mit Russland zugesichert. Wir lesen die Wiedergabe des Gesprächs durch einen Diplomaten.</p><a href="https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf">Bericht an Berchtold</a></div>
 <div><small>28. Juli &nbsp; / &nbsp; Schreiben Wilhelms II.</small><h3>Ein Ausweg mit Vorbehalt</h3><p>Nach der serbischen Antwort sieht der Kaiser keinen ausreichenden Kriegsgrund mehr. Als Garantie erwägt er dennoch eine vorübergehende Besetzung eines Teils Serbiens. Sein Vermittlungsvorschlag lässt also weiterhin Zwang zu.</p><a href="https://www.wilhelm-der-zweite.de/dokumente/julikrisehandschreiben.php">Transkription des Schreibens</a></div></div>
 <div class="check"><h3>Welche Aussage würdest du vertreten?</h3><div class="row" id="answers"><button>Der Kaiser wollte den Weltkrieg.</button><button>Er lehnte jeden Krieg ab.</button><button>Er nahm ein Eskalationsrisiko in Kauf.</button></div><p id="reply" aria-live="polite">Wähle eine Lesart und prüfe sie an beiden Daten.</p></div></section>
-<section class="dark" id="atlas"><div class="wrap chunk"><small>02 &nbsp; / &nbsp; Historischer Atlas</small><h2>Ein Krieg, zwei Reihenfolgen</h2><p class="lead">17 Stationen aus demselben Buch. Wechsle zwischen Datum und Buchseite. Die ausgewählte Station bleibt markiert. Probiere es mit der ersten Marneschlacht.</p>
+<section class="dark" id="atlas"><div class="wrap chunk"><small>02 &nbsp; / &nbsp; Historischer Atlas</small><h2>Der Krieg in Bewegung</h2><div class="row switches" id="views"><button aria-pressed="true">Kartenfilm · Westfront</button><button aria-pressed="false">Alle 17 Stationen</button></div>
+<div id="film"><div class="movie">
+<div><div class="print"><svg id="frontMap" viewBox="0 0 600 422" role="img" aria-label="Westfront zwischen Nordsee und Schweiz">
+<defs><pattern id="sea" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#698695" opacity=".19"/></pattern>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#534d38" opacity=".18"/></pattern></defs>
+<path fill="#efd5a2" d="M0 0H600V422H0Z"/>
+<path fill="#b7cfd5" d="M0 0H319L304 46 263 70 216 85 175 99 122 107 104 131 103 170 76 189 0 216Z"/>
+<path fill="#ebc49c" d="M311 0H600V422H446L421 374 420 340 402 317 359 295 363 278 350 255 355 235 365 214 362 186 367 166 352 131 367 96 352 68Z"/>
+<g stroke="#53483c" stroke-width="1.25" stroke-linejoin="round">
+<path fill="#b2cbb8" d="M0 0H86L92 66 44 85 0 89Z"/>
+<path fill="#b2cbb8" d="M0 216L76 189 103 170 104 131 122 107 160 102 163 118 182 117 194 111 203 129 214 146 236 149 250 161 256 178 280 169 296 176 299 161 309 182 332 196 350 220 363 218 371 225 365 250 392 262 407 270 426 267 450 281 438 302 427 323 415 367 428 398 446 389 433 398 442 422H0Z"/>
+<path fill="#f3d996" d="M160 102L216 85 263 70 282 78 305 58 328 73 351 65 360 92 348 116 366 128 367 166 354 183 355 198 365 214 363 218 350 220 332 196 309 182 299 161 296 176 280 169 256 178 250 161 236 149 214 146 203 129 185 131 163 118Z"/>
+<path fill="#e1dec9" d="M263 70L278 50 259 48 294 41 277 32 300 24 312 0H408L398 42 376 47 381 76 364 106 375 123 348 116 360 92 351 65 328 73 305 58 282 78Z"/>
+<path fill="#e1dec9" d="M367 166L383 186 391 205 379 219 363 218 365 214 355 198 354 183Z"/>
+<path fill="#e1dec9" d="M442 422L433 398 446 389 462 405 481 403 494 392 510 399 543 388 572 393 600 378V422Z"/>
+</g>
+<path fill="url(#dots)" d="M0 0H600V422H0Z"/>
+<path fill="url(#sea)" d="M0 89L44 85 92 66 86 0H312L300 24 277 32 294 41 259 48 278 50 263 70 216 85 175 99 122 107 104 131 103 170 76 189 0 216Z"/>
+<g fill="none" stroke="#628d9d" stroke-width="2" opacity=".85">
+<path d="M0 234Q82 209 80 248T136 277L149 292 160 279 175 285Q206 305 178 324T236 378"/>
+<path d="M152 288Q173 300 204 274T269 277L306 300 311 346"/>
+<path d="M77 189Q100 206 145 189T202 196L231 185"/>
+<path d="M380 56L361 98Q345 115 320 125T298 162L297 181 287 191Q337 211 328 256T354 314L352 375"/>
+<path d="M513 397Q473 385 468 343T492 282L517 243 495 216 470 181Q499 160 455 119L419 89 411 49 383 19 338 18 305 10"/>
+</g>
+<g class="nations"><text x="21" y="46">GB</text><text x="310" y="39">NL</text><text x="238" y="133">BELGIEN</text><text x="432" y="61">DEUTSCHES</text><text x="459" y="80">REICH</text><text x="55" y="367">FRANKREICH</text><text x="491" y="418">SCHWEIZ</text></g>
+<g class="waters"><text x="134" y="56">Nordsee</text><text x="194" y="300">Marne</text><text x="90" y="183">Somme</text><text x="505" y="309">Rhein</text></g>
+<g id="traces" fill="none" stroke-linejoin="round" stroke-linecap="round"><path id="prior" stroke="#443f36" stroke-width="3" stroke-dasharray="4 6"/><path id="front" pathLength="1" stroke="#a12f1a" stroke-width="5"/></g>
+<g id="cities"></g><g id="focusRing"><circle r="14" fill="#fff5" stroke="#872814" stroke-width="2"/><circle r="5" fill="#8d2416" stroke="white" stroke-width="2"/></g>
+</svg></div>
+<div class="key"><span>Front (Skizze)</span><span>Voriger Stand</span></div>
+<div class="row playback"><button id="runFilm">▶ Abspielen</button><input id="scrub" aria-label="Zeit im Kartenfilm" type="range" min="0" max="72" step=".1" value="0"><output id="clock">0:00</output><button id="speed" aria-label="Abspieltempo">1×</button></div></div>
+<div class="story"><small id="when"></small><h3 id="headline"></h3><p id="narration"></p><small>Wie erzählt das Buch davon?</small><p id="lens"></p><a id="proof"></a>
+<div class="row" id="skip"><button aria-label="Vorige Szene">←</button><span id="counter"></span><button aria-label="Nächste Szene">→</button></div></div></div>
+<div id="stills"></div>
+<p class="fine">Westfront in neun Momenten · 1:12 Min. Die Farbflächen orientieren sich an den Grenzen von 1914. Die Linien zeigen ausgewählte Frontabschnitte. Bewegungen zwischen den Ständen sind schematisch. Die Zeit läuft je nach Szene unterschiedlich schnell.</p>
+<details><summary>Wie liest man die Karte?</summary><p>Das Schulbuch zeigt auf S. 145 zwei Linien, für den 1. Januar und den 18. Juli 1918. Vergleiche diese beiden Szenen. Wie verändert sich der Eindruck, wenn du bis November weiterspielst?</p><p>Eigene Zeichnung nach den Kapiteln VIII bis XII und der Karte „Western Front“ auf S. 145. Zur zeitlichen Einordnung dient <a href="https://encyclopedia.1914-1918-online.net/article/western-front/?format=pdf">Jonathan Krause, Western Front</a>. Für die früheren und späteren Zeitpunkte sind die Linien stark vereinfachte Annäherungen. Der Kreis markiert einen Bezugsort. Die gestrichelte Linie zeigt den vorigen Stand und verschwindet dort, wo die Linien sich decken. Aus der Animation lassen sich weder genaue Tagespositionen noch Verluste ablesen.</p><a data-p="145">Zur Beschreibung auf S. 145 →</a></details></div><div id="tour" hidden><p class="lead">17 Stationen aus demselben Buch. Wechsle zwischen Datum und Buchseite. Die ausgewählte Station bleibt markiert. Probiere es mit der ersten Marneschlacht.</p>
 <div class="row controls"><div id="order" class="row"><button aria-pressed="true">Zeitfolge</button><button aria-pressed="false">Buchfolge</button></div><div class="row" id="years"></div></div>
 <div id="rail"></div><p class="fine" id="insight"></p>
 <div class="atlas"><div><div class="map"><svg id="map" viewBox="0 0 600 390" role="img" aria-label="Schematische Orientierungskarte"><defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" stroke="#77958c" fill="none" opacity=".34"/></pattern></defs><rect width="600" height="390" fill="url(#grid)"/><g id="land"></g><g id="places"></g><g id="pin"><circle r="18" stroke="#a53520" fill="#ca402a22"/><circle r="7" stroke="#fff" stroke-width="2.5" fill="#ae3420"/><text id="place" y="-25"></text></g></svg><span id="region"></span></div><div class="row playback"><button id="play">▶ Abspielen</button><input id="seek" type="range" min="0" max="16" value="0" aria-label="Station wählen"><span id="step"></span></div></div>
 <div id="card"><small id="date"></small><h3 id="name"></h3><p id="fact"></p><small>Blick ins Schulbuch</small><p id="reading"></p><div id="refs" class="row"></div></div></div>
 <div class="row foot"><button id="back" aria-label="Vorige Station">←</button><select id="jump" aria-label="Ereignis wählen"></select><button id="next" aria-label="Nächste Station">→</button></div>
-<p class="fine">Die Karte zeigt ungefähre Bezugsorte ohne historische Grenzen. Die Abstände und die Abspieldauer folgen der Auswahl, nicht der vergangenen Zeit.</p></div></section>
+<p class="fine">Die Karte zeigt ungefähre Bezugsorte ohne historische Grenzen. Die Abstände und die Abspieldauer folgen der Auswahl, nicht der vergangenen Zeit.</p></div></div></section>
 <section class="wrap chunk" id="spuren"><small>03 &nbsp; / &nbsp; Wortspuren</small><h2>Wer bekommt Raum?</h2><p class="lead">In den fünf Jahreskapiteln wechseln die Schwerpunkte. Wähle einen Suchbegriff, um seine Verteilung zu sehen.</p>
 <div class="row controls"><select id="word" aria-label="Suchbegriff"></select><div class="row" id="scale"><button aria-pressed="true">Treffer</button><button aria-pressed="false">Je 1.000 Wörter</button></div></div>
 <div class="split"><div id="bars"></div><div><small id="metric"></small><h3 id="finding"></h3><p id="note"></p><a id="inspect">Kapitel öffnen</a></div></div>
@@ -131,7 +214,7 @@ html[data-theme=dark] #reader{--tint:#bedbe610;--note:#b3c4c6;--hilite:#6b422d}
 <section id="methode" class="wrap chunk rule"><small>05 &nbsp; / &nbsp; Quellen und Methode</small><h2>Was lässt sich belegen?</h2>
 <details open><summary>Eine Hauptquelle und ihre Grenzen</summary><p>Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson, <cite>A School History of the Great War</cite>, Copyrightvermerk 1918. <a data-p="1">Project Gutenberg, Nr. 17211</a>. Die Seitenangaben folgen den Druckseitenmarkierungen der digitalen Ausgabe. Das Vorwort verweist auf einen Entwurf für den Unterricht vom August 1918. Die Erzählung reicht bis zum Waffenstillstand.</p><p>Die Untersuchung fragt, wie Auswahl, Reihenfolge und Wortwahl ein amerikanisches Kriegsbild vermitteln. Ein Schulbuch zeigt ein Angebot an seine Leserschaft. Wie die Schülerinnen und Schüler darauf reagierten, bleibt offen.</p></details>
 <details><summary>Zusätzliche Belege und Forschungsstand</summary><p>Für die Julikrise dienen die beiden oben verlinkten Dokumente als Gegenprobe. Der zweite Link führt auf eine kaiserfreundliche Seite. Herangezogen wird das transkribierte Schreiben, dessen Kommentierung ist davon zu trennen. Zur Einordnung siehe William Mulligan, <a href="https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2">Germany’s Blank Cheque to Austria-Hungary</a>, 1914–1918-online. Zur zeitlichen Eingrenzung von Verdun siehe <a href="https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916">Deutsches Historisches Museum, LeMO</a>.</p></details>
-<details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karte und der Einband sind eigene schematische Gestaltungen. Die Karte rekonstruiert keine Frontverläufe.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
+<details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karte und der Einband sind eigene schematische Gestaltungen. Die Übersicht zeigt Bezugsorte. Der Film ergänzt sie um schematische Frontverläufe und kennzeichnet die beiden Kartenstände des Buches.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
 </section></main><footer class="wrap bar rule"><span>Pimp my Book · Digital Humanities</span><a href="#quelle">Nach oben ↑</a></footer><dialog id="reader" aria-labelledby="readerTitle">
 <div class="rTop"><div><small id="rTag">Quellenleser</small><h2 id="readerTitle">Beleg</h2></div><button id="rClose" autofocus aria-label="Leseraum schließen">×</button></div>
 <div class="rTools" id="rTools"><button id="rPrev" aria-label="Vorige Druckseite">←</button><form id="rGo"><label>Seite <input id="rNum" type="number" min="1" max="192" required aria-label="Druckseite"></label> / 192 <button>Los</button></form><button id="rNext" aria-label="Nächste Druckseite">→</button><button id="rSize" aria-label="Große Schrift" aria-pressed="false">A+</button></div>
@@ -158,12 +241,14 @@ $('theme').onclick=()=>{
 };
 const sheet=$('reader');
 const outside=["https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf","https://www.wilhelm-der-zweite.de/dokumente/julikrisehandschreiben.php","https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2","https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916"];
+outside.push('https://encyclopedia.1914-1918-online.net/article/western-front/?format=pdf');
 const extra=[
  ['Botschafterbericht · 5. Juli 1914','Der „Blankoscheck“','„dass Deutschland in gewohnter Bundestreue an unserer Seite stehen werde“','Der Botschafter berichtet seinem Außenminister, was Wilhelm II. für den Fall eines Krieges mit Russland zugesagt habe. Der Konjunktiv zeigt die Vermittlung durch den Berichterstatter. Die Passage belegt eine Zusicherung. Über die Haltung der gesamten Bevölkerung sagt sie nichts aus.','Ladislaus Graf von Szögyény-Marich an Leopold Graf von Berchtold, Berlin, 5. Juli 1914. German History in Documents and Images, PDF S. 1, Abschnitt nach dem Déjeuner.','de'],
  ['Handschreiben · 28. Juli 1914','Wilhelm II. zur serbischen Antwort','„Natürlich sei damit ein Kriegsgrund nicht mehr vorhanden. Wohl aber eine Garantie nötig“','Wilhelm schlägt vor, Wien die serbischen Zugeständnisse als Erfolg darzustellen. Im folgenden Satz erwägt er als Garantie eine vorübergehende Teilbesetzung. Wer nur den ersten Satz liest, übersieht diesen Vorbehalt.','Wilhelm II. an den Staatssekretär des Auswärtigen Amtes, 28. Juli 1914, 10 Uhr, Absatz nach dem Vorschlag an Österreich. Transkription auf wilhelm-der-zweite.de. Die dortige Kommentierung ist vom Dokument zu unterscheiden.','de'],
  ['Forschung · 1914–1918-online','William Mulligan zur Julikrise','„Bethmann Hollweg and Wilhelm II sought, but failed, to amend the cheque.“','Mulligan unterscheidet den Anfang vom Ende des Juli. Als der europäische Krieg wahrscheinlicher wurde, versuchten Kanzler und Kaiser laut seiner Analyse vergeblich, die Zusicherung einzuschränken. Das ist eine historische Interpretation der Entwicklung.','William Mulligan, Germany’s Blank Cheque to Austria-Hungary, 1914–1918-online, Abschnitt „Attempted Withdrawal“, 2015.','en'],
  ['Forschung · Deutsches Historisches Museum','Verdun im Jahresverlauf','„Bis Dezember 1916 konnte keine Seite siegen.“','Das Schulbuch legt den Schwerpunkt auf die Kämpfe von Februar bis Juli. Die Darstellung des Museums verfolgt die Schlacht weiter bis Dezember. Welche Ereignisse markieren für die Autoren jeweils das Ende?','Deutsches Historisches Museum, LeMO, Die Schlacht um Verdun 1916, Stand 1. September 2014, Einleitung.','de']
 ];
+extra.push(['Forschung · Westfront','Der Blick auf den Westen','[…] much of the world remembers the First World War through the lens of the Western Front […]','Jonathan Krause betont, wie sehr die Westfront die Erinnerung an einen globalen Krieg prägt. Auch unser Film wählt diesen Ausschnitt. Vergleiche ihn mit den Stationen Tokio und Bagdad in der Übersicht.','Jonathan Krause, Western Front, in 1914-1918-online. International Encyclopedia of the First World War, Version 1.0, Einleitung.','en']);
 const edition='https://raw.githubusercontent.com/GITenberg/A-School-History-of-the-Great-War_17211/490889b3a0a085e67ded010ea772e3a360929048/17211-h/17211-h.htm';
 const copy='https://cdn.jsdelivr.net/gh/GITenberg/A-School-History-of-the-Great-War_17211@490889b3a0a085e67ded010ea772e3a360929048/17211-h/17211-h.htm';
 let pages,request,pageNo=1,ctx={},localEdition=false;
@@ -194,7 +279,7 @@ async function fetchPages(){
 function link(a,p,options={}){
  const x=p?null:outside.indexOf(a.href);
  a.href='#reader';a.setAttribute('aria-haspopup','dialog');
- a.onclick=e=>{e.preventDefault();stop();ctx=options;
+ a.onclick=e=>{e.preventDefault();stop();pauseFilm();ctx=options;
  if(a.closest('#bars')||a.id==='inspect')ctx={words:[+$('word').value===5?'Turkey':terms[+$('word').value]]};
  if(!sheet.open)sheet.showModal();
  if(p)goPage(+p);else showExtra(x);
@@ -364,6 +449,90 @@ $('play').onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop()}).observe($('atlas'));
 sort(false);
+
+// Westfront. Punkte von Norden nach Süden, im Koordinatensystem der eigenen Zeichnung.
+const trench='170 94 185 116 178 140 178 162 185 182 180 201 185 219 193 225 214 223 236 215 255 220 282 222 311 221 326 207 340 226 345 252 350 267 359 269 400 278 423 294 418 331 423 365 428 395';
+const jan='170 94 190 116 178 140 180 162 199 176 199 189 211 203 226 209 236 212 247 214 265 218 283 219 310 219 327 210 340 226 345 252 350 267 359 269 400 278 423 294 418 331 423 365 428 395';
+const cut=[
+['Aug. 1914','Der Weg durch Belgien','Deutsche Truppen überschreiten die belgische Grenze. Bei Lüttich beginnt der Vormarsch nach Westen.','Die Autoren erklären den Einmarsch aus der deutschen Planung. Welche Rolle spielt Belgiens Neutralität?',78,'Belgium',337,119,'355 108 337 119 346 129 362 133 361 161 353 182 355 201 363 219 370 225 365 249 393 261 411 269 426 267 450 281 438 302 427 323 415 367 428 395'],
+['Sept. 1914','Vor Paris','An der Marne stoppen französische und britische Truppen den deutschen Vormarsch. Die deutschen Verbände ziehen sich zur Aisne zurück.','Betrachte den Abstand zu Paris. Warum beginnen die Autoren ihre Schilderung mit der Gefahr für die Hauptstadt?',81,'Marne',214,274,'181 268 207 274 233 281 252 288 267 277 291 268 310 260 321 243 333 236 348 247 365 256 390 265 418 280 433 306 422 334 422 365 428 395'],
+['Ende 1914','Bis zur Nordsee','Beide Seiten versuchen, einander im Norden zu umgehen. Im Herbst erstarrt die Front von der belgischen Küste bis zur Schweiz.','Auf S. 82 wechselt der Maßstab. Nach den Kämpfen in Flandern ziehen die Autoren eine Bilanz für das ganze Jahr.',82,'Flanders',180,106,trench],
+['1915','Kaum Bewegung','Auch nach mehreren Offensiven bleibt der Verlauf der Front im Westen weitgehend stabil. Der Film lässt die Linie hier bewusst fast stillstehen.','Das Kapitel beginnt mit dem Wort „deadlock“. Was sagt ein unveränderter Strich über die Menschen in den Gräben aus?',95,'deadlock',182,110,trench.replace('185 116','180 116')],
+['1916','Verdun und die Somme','Im Februar beginnt der deutsche Angriff auf Verdun. Ab Juli greifen britische und französische Truppen an der Somme an. Die Geländegewinne bleiben begrenzt.','Auf S. 108 stehen Verdun und die Somme auf derselben Seite. Was vermittelt die Sprache, das der Karte fehlt?',108,'Somme',328,261,trench.replace('185 182 180 201','195 182 194 201').replace('326 207 340 226','324 224 335 232')],
+['März 1917','Eine kürzere Front','Deutsche Truppen räumen den Frontbogen bei Noyon und ziehen sich auf die Siegfriedstellung zurück. Die Linie zwischen Arras und Soissons wird kürzer.','Das Buch nennt die Stellung „Hindenburg line“. Welche Erklärung gibt es für den Rückzug?',118,'Hindenburg',202,213,jan.replace('190 116','181 116')],
+['1. Jan. 1918','Der erste Kartenstand','Die durchgezogene Linie der Buchkarte zeigt die Lage zum Jahresbeginn. Merke dir den Abstand der Front zu Amiens und Paris.','Warum beginnt der Vergleich auf S. 145 erst im Januar? Der Rückzug von 1917 ist auf der gedruckten Karte nicht zu sehen.',145,'July',150,189,jan],
+['18. Juli 1918','Drei Frontbögen','Seit März sind deutsche Truppen in Flandern, an der Somme und bis an die Marne vorgedrungen. Am 18. Juli beginnt die alliierte Gegenoffensive an der Marne.','Die Autoren sprechen von drei Keilen. Im Film ist der Januarstand jetzt gestrichelt, damit der Juli im Vordergrund steht.',145,'wedges',213,275,'170 94 179 110 157 125 178 145 185 166 157 185 160 207 177 218 202 223 210 251 210 271 224 277 248 258 251 234 267 228 284 219 310 219 327 210 340 226 345 252 350 267 359 269 400 278 423 294 418 331 423 365 428 395'],
+['11. Nov. 1918','Die Front am Ende','Seit dem Sommer drängen die Alliierten die deutschen Truppen zurück. Bei Compiègne wird der Waffenstillstand unterzeichnet. Die Kämpfe an der Westfront enden.','Die Karte im Buch endet im Juli. Lies auf S. 151 nach, wie die Autoren den Waffenstillstand vier Monate später bewerten.',151,'virtually',177,231,'222 81 231 102 241 126 243 146 259 157 276 166 292 173 305 184 310 197 325 210 344 219 356 229 363 242 368 253 400 278 423 294 418 331 423 365 428 395']
+];
+$('cities').innerHTML=[[149,285,'Paris',-9,6],[150,189,'Amiens',-8,20],[271,99,'Brüssel',-8,5],[337,119,'Lüttich',17,12],[328,261,'Verdun',-10,15],[374,260,'Metz',10,-9],[268,232,'Reims',7,17],[193,122,'Lille',6,28],[464,308,'Straßburg',9,4],[418,94,'Köln',9,5],[179,231,'Compiègne',-10,17]].map(([x,y,t,a,b])=>'<circle cx="'+x+'" cy="'+y+'" r="3.7"/><text x="'+(x+a)+'" y="'+(y+b)+'" text-anchor="'+(a<0?'end':'start')+'">'+t+'</text>').join('');
+function sampleLine(str){
+ const pts=str.match(/\d+ \d+/g).map(v=>v.split(' ').map(Number)),res=[];
+ for(let i=0;i<=120;i++){
+ const j=i*(pts.length-1)/120,k=Math.floor(j);
+ res.push(...pts[k].map((v,n)=>v+(pts[Math.ceil(j)][n]-v)*(j-k)));
+ }return res;
+}
+const paths=cut.map(c=>sampleLine(c[8]));
+let tick=0,scene=-1,rate=1,frame=0,lastTime;
+function pauseFilm(){cancelAnimationFrame(frame);frame=0;$('runFilm').textContent=tick>=72?'↻ Neustart':'▶ Abspielen'}
+function paint(t,immediate=false){
+ tick=Math.max(0,Math.min(t,72));const n=Math.min(8,Math.floor(tick/8)),c=cut[n];
+ if(n!==scene){
+ scene=n;
+ ['when','headline','narration','lens'].forEach((id,j)=>$(id).textContent=c[j]);
+ $('proof').textContent='Buchseite '+c[4]+' lesen →';link($('proof'),c[4],{words:[c[5]]});
+ $('counter').textContent=(n+1)+' / 9';$('skip').firstElementChild.disabled=!n;$('skip').lastElementChild.disabled=n===8;
+ $('prior').setAttribute('d',n?'M'+cut[n-1][8]:'');
+ $('focusRing').setAttribute('transform','translate('+c[6]+' '+c[7]+')');
+ group('stills',n);reveal($('headline'));
+ }
+ const draw=!reduce.matches&&!immediate&&n<=2&&tick>0;
+ $('front').style.strokeDasharray=draw?Math.min(1,.08+(tick%8)/3.2)+' 1':'none';
+ const v=reduce.matches||n<=2||immediate?1:Math.min(1,(tick%8)/2.4),f=v*v*(3-2*v);
+ $('front').setAttribute('d','M'+(f===1?c[8]:paths[n].map((x,i)=>(x*f+paths[n-1][i]*(1-f)).toFixed(1)).join(' ')));
+ $('scrub').value=tick;$('scrub').setAttribute('aria-valuetext',c[0]+' · '+c[1]);
+ $('clock').textContent=Math.floor(tick/60)+':'+String(Math.floor(tick%60)).padStart(2,'0');
+}
+function seekFilm(i){pauseFilm();paint(i*8+3.3,true);pauseFilm()}
+cut.forEach((c,i)=>make('stills',c[0],()=>seekFilm(i)));
+$('skip').firstElementChild.onclick=()=>seekFilm(scene-1);$('skip').lastElementChild.onclick=()=>seekFilm(scene+1);
+$('scrub').oninput=e=>{paint(+e.target.value);pauseFilm()};
+$('speed').onclick=()=>{rate=rate===1?1.5:rate===1.5?2:rate===2 ? .5 : 1;$('speed').textContent=rate+'×'};
+function animateFilm(now){const t=tick+(now-lastTime)*rate/1000;lastTime=now;paint(t);if(t>=72)pauseFilm();else frame=requestAnimationFrame(animateFilm)}
+$('runFilm').onclick=()=>{if(frame)return pauseFilm();stop();if(tick>=72)paint(0,true);lastTime=performance.now();frame=requestAnimationFrame(animateFilm);$('runFilm').textContent='Ⅱ Pause'};
+function viewTour(on){stop();pauseFilm();group('views',+on);$('film').hidden=on;$('tour').hidden=!on;if(on)select(chosen)}
+$('views').children[0].onclick=()=>viewTour(false);$('views').children[1].onclick=()=>viewTour(true);
+new IntersectionObserver(es=>{if(!es[0].isIntersecting)pauseFilm()}).observe($('film'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseFilm()});
+paint(0,true);
+
+const shelves=[
+[['Die Julikrise','27','Frage prüfen','#krise'],['Westfront im Film','map','Film ansehen','#atlas'],['Wörter im Vergleich','chart','Spuren lesen','#spuren'],['Der Waffenstillstand','151','Texte vergleichen','#ende']],
+[['1914 · Marne','81','Zur Schlacht',4],['1915 · Gallipoli','96','Zur Landung',7],['1916 · Verdun','107','Zur Schlacht',9],['1917 · USA','132','Zum Kriegseintritt',13],['1918 · Marne','146','Zur Gegenoffensive',15]],
+[['Das Vorwort','3','Vorwort lesen',null],['Die Kriegsfrage','27','Kapitel lesen',null],['Die Lernaufgaben','134','Aufgaben lesen',null],['Die Chronik','189','Eintrag lesen',null]]];
+function exhibit(i){
+ group('filters',i);$('plates').replaceChildren();
+ for(const [name,art,label,to] of shelves[i]){
+ const a=document.createElement('a');
+ const graphic=art==='map'?'<svg viewBox="90 55 320 285" class="miniMap"><use href="#frontMap" width="600" height="422"/></svg>':art==='chart'?'<span class="chartPrint">'+[28,19,10,30,14].map((v,n)=>'<i style="--v:'+v*2.35+'%">191'+(4+n)+'</i>').join('')+'</span>':'<span class="leaf"><em>A School History</em><b>'+art+'</b><i></i></span>';
+ a.innerHTML='<span class="plateName">'+name+'</span><span class="art" aria-hidden="true">'+graphic+'</span><span class="action">'+label+' <span>↗</span></span>';
+ if(to===null)link(a,+art);else{
+ a.href=typeof to==='number'?'#atlas':to;
+ a.onclick=()=>{if(a.hash==='#atlas'){viewTour(typeof to==='number');if(typeof to==='number'){sort(false);select(events[to])}else{paint(0,true);pauseFilm()}}};
+ }
+ if(art==='map'){
+ const preview=a.querySelector('svg');
+ preview.innerHTML=$('frontMap').innerHTML;
+ preview.querySelector('#prior').remove();preview.querySelector('#focusRing').remove();
+ const path=preview.querySelector('#front');path.removeAttribute('style');path.setAttribute('d','M'+cut[7][8]);
+ preview.querySelector('#cities').setAttribute('class','miniCities');
+ preview.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ preview.querySelector('defs').remove();
+ }
+ $('plates').append(a);
+ }reveal($('plates'));
+}
+[...$('filters').children].forEach((b,i)=>b.onclick=()=>exhibit(i));exhibit(0);
 
 const terms=['Wörter','Germany','France','Russia','Belgium','Ottoman Empire','Serbia','United States','Great Britain','Italy','Japan','Wilson','Joffre','Hindenburg','Foch','Kerensky','Pershing'];
 const matrix=[[3914,28,27,10,21,5,3,2,7,0,1,0,1,2,0,0,0],[2825,19,3,3,2,1,5,4,7,3,0,1,0,1,0,0,0],[2581,10,1,1,0,6,0,1,2,2,0,2,0,0,0,0,0],[3776,30,3,12,0,3,0,16,3,6,2,3,0,3,0,4,0],[3969,14,11,25,3,4,0,4,0,2,0,4,0,2,8,0,2]];
