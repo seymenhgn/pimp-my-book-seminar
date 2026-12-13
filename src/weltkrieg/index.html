@@ -66,6 +66,37 @@ html[data-theme=dark] #bars a:is(.peak,:hover) u{background:var(--red)}
 @media(max-width:1020px){header nav{gap:15px;margin-right:0}}
 @media(max-width:900px){header nav{order:3;justify-content:space-between;width:100%;gap:5px;font-size:clamp(11px,2.8vw,14px)}header .bar{padding:10px 0;gap:9px}#theme{font-size:12px;padding:7px 12px}html{scroll-padding-top:95px}}
 @media(max-width:350px){header .wrap{width:96%}header nav{font-size:10.5px;gap:3px}#theme{padding:6px 9px}}
+body:has(#reader[open]){overflow:hidden}
+#reader{color:var(--ink);background:var(--paper);width:min(820px,96vw);height:min(88dvh,960px);max-width:96vw;max-height:96dvh;padding:0;border:var(--line);border-radius:12px;box-shadow:0 20px 90px #0006;--tint:#8c745116;--note:#52636a;--hilite:#f5d399}
+html[data-theme=dark] #reader{--tint:#bedbe610;--note:#b3c4c6;--hilite:#6b422d}
+#reader::backdrop{background:#071418b8;backdrop-filter:blur(4px)}
+#reader[open]{display:flex;flex-direction:column;animation:openReader .32s ease-out}
+@keyframes openReader{from{transform:translateY(22px);opacity:.2}}
+.rTop,.rTools,.rBottom,.rMeta{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.rTop,.rTools,.rBottom{padding:14px 5%;border-bottom:var(--line)}
+.rTop{flex-wrap:nowrap}.rTop h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.03em;margin:4px 0 0}
+#reader button,#reader input{padding:8px 13px;color:inherit;background:transparent;border:1px solid #87929599;border-radius:5px;font:600 14px/1.35 Arial}
+#reader button:hover,#reader button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#reader #rClose{font:26px/1 Arial;padding:6px 11px}
+.rTools,.rBottom,.rMeta,.rCredit,#rError label{font:14px/1.5 Arial}
+.rTools{justify-content:flex-start;background:var(--tint);padding-block:9px}
+.rTools[hidden]{display:none}
+#reader #rNum{width:72px;padding:8px}
+#rSize{margin-left:auto}
+#rScroll{overflow:auto;overscroll-behavior:contain;flex:1;padding:22px 6% 12px;min-height:0}
+#rContext{padding:13px 18px;border-left:3px solid var(--red);background:var(--tint);font-size:17px}
+#rContext p{margin:4px 0}#rContext button{margin:7px 8px 0 0}
+.rMeta{margin:24px 0 12px;color:var(--note)}
+#rText{font:19px/1.68 Georgia;overflow-wrap:anywhere}
+#rText.big{font-size:23px}
+#rText p{margin:0 0 1em}
+#rText .rHeading{font-weight:bold;letter-spacing:.02em}
+#rText mark{background:var(--hilite);color:inherit;border-bottom:1px solid var(--red)}
+#rText blockquote{font-size:1.55em;line-height:1.32;letter-spacing:-.02em}
+.rCredit{color:var(--note);border-top:var(--line);padding:16px 0}
+.rBottom{border-top:var(--line);border-bottom:0}
+#rError input{max-width:100%}
+@media(max-width:600px){#reader{width:100%;height:100dvh;max-height:100dvh;max-width:100%;border-radius:0}.rTools,.rBottom{gap:4px;padding:8px 3%;font-size:12px}#reader button{padding:8px}#reader #rNum{width:53px;padding:8px 3px}#rScroll{padding:14px 5%}#rText{font-size:17px}.rTop small{font-size:9px}.rTop{padding:10px 4%}#rContext{font-size:16px;padding:10px}.rBottom #rReturn{font-size:12px}}
 </style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Julikrise</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button></div><div id="progress"></div></header>
 <main>
 <section id="quelle" class="wrap hero"><div><small>Eine amerikanische Schulstunde · 1918</small>
@@ -73,14 +104,14 @@ html[data-theme=dark] #bars a:is(.peak,:hover) u{background:var(--red)}
 <p class="lead">Ein US-Schulbuch erklärt, warum Deutschland Krieg wollte. Was setzt diese Frage schon voraus? Folge dem Ersten Weltkrieg durch die Seiten von <em lang="en">A School History of the Great War</em>.</p>
 <div class="row"><a class="cta" href="#krise">Die These prüfen &nbsp; ↓</a><a href="#atlas">Zum Zeitstrahl →</a></div></div>
 <figure><button id="book" aria-label="Buch öffnen" aria-expanded="false"><span class="inner"><small>Kapitel II · Seite 27</small><span lang="en">Why Germany<br>Wanted War</span><em>Warum Deutschland Krieg wollte</em><b>Eine Behauptung in der Frage</b></span><span class="lid"><span class="frame"><small>McKinley · Coulomb · Gerson</small><span class="title">A School History<br><em>of the</em><br>Great War</span><svg viewBox="0 0 220 145" aria-hidden="true" fill="none" stroke="currentColor"><g transform="translate(110 71) rotate(-23)"><circle r="60"/><circle r="56"/><ellipse rx="21" ry="56"/><ellipse rx="43" ry="56"/><path d="M-56 0H56M-51 -23H51M-51 23H51M-35 -43H35M-35 43H35M0 -70V70"/><ellipse rx="100" ry="15" transform="rotate(10)"/></g><path d="M20 31v16M12 39h16M194 92v18M185 101h18"/></svg><small>✦ &nbsp; 1918 &nbsp; ✦</small></span></span></button><figcaption id="hint">Buch öffnen ↗ &nbsp; · &nbsp; Freie Einbandgestaltung</figcaption></figure></section>
-<div class="wrap imprint"><div><small>Autorenteam</small>Albert E. McKinley, Charles A. Coulomb, Armand J. Gerson</div><div><small>Zielgruppe</small>7. und 8. Klasse in den USA</div><a data-p="3">Vorwort lesen ↗</a></div>
+<div class="wrap imprint"><div><small>Autorenteam</small>Albert E. McKinley, Charles A. Coulomb, Armand J. Gerson</div><div><small>Zielgruppe</small>7. und 8. Klasse in den USA</div><div class="row"><a data-p="3">Vorwort lesen</a><a data-p="1">Leseraum öffnen</a></div></div>
 <section id="krise" class="wrap chunk"><small>01 &nbsp; / &nbsp; Die These des Schulbuchs</small><h2>Wer ist hier „Deutschland“?</h2>
-<div class="split"><div class="sheet"><small>Kapitel II &nbsp; · &nbsp; S. 27</small><blockquote lang="en">Why <mark>Germany</mark><br>Wanted War</blockquote><p>Warum <em>Deutschland</em> Krieg wollte</p><a data-p="27">Im Schulbuch prüfen ↗</a></div>
+<div class="split"><div class="sheet"><small>Kapitel II &nbsp; · &nbsp; S. 27</small><blockquote lang="en">Why <mark>Germany</mark><br>Wanted War</blockquote><p>Warum <em>Deutschland</em> Krieg wollte</p><a data-p="27">Im Schulbuch prüfen</a></div>
 <div><p>Das Kapitel fragt nach den Gründen. Damit steht die Absicht schon fest. Im ersten Absatz geht es um deutsche Autoren, dann um Preußen und das Reich. Wo bleibt der Unterschied zwischen Regierung und Bevölkerung?</p>
 <p>Im Vorwort erklären die Autoren ihr Ziel. Schülerinnen und Schüler sollen die Bedeutung des Krieges aus amerikanischer Sicht verstehen. Auf <a data-p="74">Seite 74</a> legen sie Wilhelms öffentliche Rede über einen aufgezwungenen Krieg als Versuch der Regierung aus, die Bevölkerung zu überzeugen.</p>
 <strong>Welche Deutung tragen die Dokumente vom Juli 1914?</strong></div></div>
-<div class="pair"><div><small>5. Juli &nbsp; / &nbsp; Botschafterbericht</small><h3>Rückendeckung für Wien</h3><p>Der österreichisch-ungarische Botschafter berichtet, Wilhelm II. habe ihm deutsche Unterstützung auch im Fall einer Eskalation mit Russland zugesichert. Wir lesen die Wiedergabe des Gesprächs durch einen Diplomaten.</p><a href="https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf">Bericht an Berchtold ↗</a></div>
-<div><small>28. Juli &nbsp; / &nbsp; Schreiben Wilhelms II.</small><h3>Ein Ausweg mit Vorbehalt</h3><p>Nach der serbischen Antwort sieht der Kaiser keinen ausreichenden Kriegsgrund mehr. Als Garantie erwägt er dennoch eine vorübergehende Besetzung eines Teils Serbiens. Sein Vermittlungsvorschlag lässt also weiterhin Zwang zu.</p><a href="https://www.wilhelm-der-zweite.de/dokumente/julikrisehandschreiben.php">Transkription des Schreibens ↗</a></div></div>
+<div class="pair"><div><small>5. Juli &nbsp; / &nbsp; Botschafterbericht</small><h3>Rückendeckung für Wien</h3><p>Der österreichisch-ungarische Botschafter berichtet, Wilhelm II. habe ihm deutsche Unterstützung auch im Fall einer Eskalation mit Russland zugesichert. Wir lesen die Wiedergabe des Gesprächs durch einen Diplomaten.</p><a href="https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf">Bericht an Berchtold</a></div>
+<div><small>28. Juli &nbsp; / &nbsp; Schreiben Wilhelms II.</small><h3>Ein Ausweg mit Vorbehalt</h3><p>Nach der serbischen Antwort sieht der Kaiser keinen ausreichenden Kriegsgrund mehr. Als Garantie erwägt er dennoch eine vorübergehende Besetzung eines Teils Serbiens. Sein Vermittlungsvorschlag lässt also weiterhin Zwang zu.</p><a href="https://www.wilhelm-der-zweite.de/dokumente/julikrisehandschreiben.php">Transkription des Schreibens</a></div></div>
 <div class="check"><h3>Welche Aussage würdest du vertreten?</h3><div class="row" id="answers"><button>Der Kaiser wollte den Weltkrieg.</button><button>Er lehnte jeden Krieg ab.</button><button>Er nahm ein Eskalationsrisiko in Kauf.</button></div><p id="reply" aria-live="polite">Wähle eine Lesart und prüfe sie an beiden Daten.</p></div></section>
 <section class="dark" id="atlas"><div class="wrap chunk"><small>02 &nbsp; / &nbsp; Historischer Atlas</small><h2>Ein Krieg, zwei Reihenfolgen</h2><p class="lead">17 Stationen aus demselben Buch. Wechsle zwischen Datum und Buchseite. Die ausgewählte Station bleibt markiert. Probiere es mit der ersten Marneschlacht.</p>
 <div class="row controls"><div id="order" class="row"><button aria-pressed="true">Zeitfolge</button><button aria-pressed="false">Buchfolge</button></div><div class="row" id="years"></div></div>
@@ -91,17 +122,27 @@ html[data-theme=dark] #bars a:is(.peak,:hover) u{background:var(--red)}
 <p class="fine">Die Karte zeigt ungefähre Bezugsorte ohne historische Grenzen. Die Abstände und die Abspieldauer folgen der Auswahl, nicht der vergangenen Zeit.</p></div></section>
 <section class="wrap chunk" id="spuren"><small>03 &nbsp; / &nbsp; Wortspuren</small><h2>Wer bekommt Raum?</h2><p class="lead">In den fünf Jahreskapiteln wechseln die Schwerpunkte. Wähle einen Suchbegriff, um seine Verteilung zu sehen.</p>
 <div class="row controls"><select id="word" aria-label="Suchbegriff"></select><div class="row" id="scale"><button aria-pressed="true">Treffer</button><button aria-pressed="false">Je 1.000 Wörter</button></div></div>
-<div class="split"><div id="bars"></div><div><small id="metric"></small><h3 id="finding"></h3><p id="note"></p><a id="inspect">Kapitel öffnen ↗</a></div></div>
+<div class="split"><div id="bars"></div><div><small id="metric"></small><h3 id="finding"></h3><p id="note"></p><a id="inspect">Kapitel öffnen</a></div></div>
 <div class="connections"><small>Gemeinsame Nennungen</small><h3 id="cohead"></h3><div id="network"></div><p id="joint"></p><div id="examples" class="row"></div><p class="fine">„Ottoman Empire“ bezeichnet die Buchform „Turkey“. Die Zahl steht für Textabschnitte, in denen beide Namen vorkommen. Eine Verbindung belegt weder persönlichen Kontakt noch politische Nähe. Angegeben ist jeweils die Startseite des Abschnitts.</p></div><details><summary>Alle Messwerte und Zählweise</summary><p>Grundlage sind die Kapitel VIII bis XII einschließlich Überschriften, Aufgaben und Bildtexten der verlinkten HTML-Transkription. Seitenmarken und Linkmarkierungen wurden entfernt. Die Anzeige „Ottoman Empire“ steht für die Suchform „Turkey“ (Osmanisches Reich). Gezählt wurden exakte englische Namen ohne Beachtung der Großschreibung. Für gemeinsame Nennungen dient je eine Textzeile der ausgelesenen Webfassung als Einheit. Sie entspricht meist einem Absatz, kann aber auch eine Überschrift oder Aufgabe sein. Pro Einheit wird ein Paar nur einmal gezählt. Ein Adjektiv wie <em>German</em> zählt bei <em>Germany</em> nicht mit. Die Bezugsgröße sind Folgen aus A–Z mit optionalen inneren Apostrophen. Dadurch können Aussprachehilfen und Trennungen das Ergebnis beeinflussen.</p><div id="table"></div><button id="csv">Daten als CSV speichern ↓</button></details>
 </section>
 <section class="wrap chunk rule" id="ende"><small>04 &nbsp; / &nbsp; 11. November 1918</small><h2>Ein Wort verändert den Schluss</h2>
-<div class="pair"><div><small>Erzählung · S. 151</small><blockquote lang="en">„<mark>virtually</mark> the surrender of Germany“</blockquote><p>Die Bedingungen bedeuteten <em>praktisch</em> die Kapitulation Deutschlands.</p><a data-p="151">Zum Kapitel ↗</a></div><div><small>Chronik · S. 189</small><blockquote lang="en">„Germany surrenders.“</blockquote><p>Deutschland kapituliert.</p><a data-p="189">Zur Chronik ↗</a></div></div>
+<div class="pair"><div><small>Erzählung · S. 151</small><blockquote lang="en">„<mark>virtually</mark> the surrender of Germany“</blockquote><p>Die Bedingungen bedeuteten <em>praktisch</em> die Kapitulation Deutschlands.</p><a data-p="151">Zum Kapitel</a></div><div><small>Chronik · S. 189</small><blockquote lang="en">„Germany surrenders.“</blockquote><p>Deutschland kapituliert.</p><a data-p="189">Zur Chronik</a></div></div>
 <p class="lead">Beide Stellen nennen den Waffenstillstand. Im Fließtext bewerten die Autoren seine Bedingungen. Die Kurzfassung lässt das einschränkende Wort weg. Wer nur die Chronik liest, kann diese Deutung leicht für die Bezeichnung des unterzeichneten Dokuments halten.</p></section>
 <section id="methode" class="wrap chunk rule"><small>05 &nbsp; / &nbsp; Quellen und Methode</small><h2>Was lässt sich belegen?</h2>
-<details open><summary>Eine Hauptquelle und ihre Grenzen</summary><p>Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson, <cite>A School History of the Great War</cite>, Copyrightvermerk 1918. <a data-p="1">Project Gutenberg, Nr. 17211 ↗</a>. Die Seitenangaben folgen den Druckseitenmarkierungen der digitalen Ausgabe. Das Vorwort verweist auf einen Entwurf für den Unterricht vom August 1918. Die Erzählung reicht bis zum Waffenstillstand.</p><p>Die Untersuchung fragt, wie Auswahl, Reihenfolge und Wortwahl ein amerikanisches Kriegsbild vermitteln. Ein Schulbuch zeigt ein Angebot an seine Leserschaft. Wie die Schülerinnen und Schüler darauf reagierten, bleibt offen.</p></details>
+<details open><summary>Eine Hauptquelle und ihre Grenzen</summary><p>Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson, <cite>A School History of the Great War</cite>, Copyrightvermerk 1918. <a data-p="1">Project Gutenberg, Nr. 17211</a>. Die Seitenangaben folgen den Druckseitenmarkierungen der digitalen Ausgabe. Das Vorwort verweist auf einen Entwurf für den Unterricht vom August 1918. Die Erzählung reicht bis zum Waffenstillstand.</p><p>Die Untersuchung fragt, wie Auswahl, Reihenfolge und Wortwahl ein amerikanisches Kriegsbild vermitteln. Ein Schulbuch zeigt ein Angebot an seine Leserschaft. Wie die Schülerinnen und Schüler darauf reagierten, bleibt offen.</p></details>
 <details><summary>Zusätzliche Belege und Forschungsstand</summary><p>Für die Julikrise dienen die beiden oben verlinkten Dokumente als Gegenprobe. Der zweite Link führt auf eine kaiserfreundliche Seite. Herangezogen wird das transkribierte Schreiben, dessen Kommentierung ist davon zu trennen. Zur Einordnung siehe William Mulligan, <a href="https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2">Germany’s Blank Cheque to Austria-Hungary</a>, 1914–1918-online. Zur zeitlichen Eingrenzung von Verdun siehe <a href="https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916">Deutsches Historisches Museum, LeMO</a>.</p></details>
-<details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karte und der Einband sind eigene schematische Gestaltungen. Die Karte rekonstruiert keine Frontverläufe.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Die verlinkten Originale erlauben die Kontrolle jeder Lesart. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
-</section></main><footer class="wrap bar rule"><span>Pimp my Book · Digital Humanities</span><a href="#quelle">Nach oben ↑</a></footer><script>'use strict';
+<details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karte und der Einband sind eigene schematische Gestaltungen. Die Karte rekonstruiert keine Frontverläufe.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
+</section></main><footer class="wrap bar rule"><span>Pimp my Book · Digital Humanities</span><a href="#quelle">Nach oben ↑</a></footer><dialog id="reader" aria-labelledby="readerTitle">
+<div class="rTop"><div><small id="rTag">Quellenleser</small><h2 id="readerTitle">Beleg</h2></div><button id="rClose" autofocus aria-label="Leseraum schließen">×</button></div>
+<div class="rTools" id="rTools"><button id="rPrev" aria-label="Vorige Druckseite">←</button><form id="rGo"><label>Seite <input id="rNum" type="number" min="1" max="192" required aria-label="Druckseite"></label> / 192 <button>Los</button></form><button id="rNext" aria-label="Nächste Druckseite">→</button><button id="rSize" aria-label="Große Schrift" aria-pressed="false">A+</button></div>
+<div id="rScroll" tabindex="0">
+<div id="rContext"></div>
+<div class="rMeta"><small id="rType"></small><span id="rStatus" role="status"></span></div>
+<div id="rText" lang="en"></div>
+<div id="rError" hidden><p>Die englische Ausgabe konnte nicht geladen werden. Die Einordnung oben bleibt verfügbar.</p><button id="rRetry">Erneut laden</button> <label>Eigene HTML-Ausgabe öffnen <input type="file" id="rFile" accept=".htm,.html"></label></div>
+<p class="rCredit" id="rCredit"></p></div>
+<div class="rBottom"><button id="rReturn">← Zurück zur Studie</button><a id="rOriginal" target="_blank" rel="noopener noreferrer">Externe Ausgabe ↗</a></div>
+</dialog><script>'use strict';
 const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion:reduce)');
 function setTheme(mode){
  document.documentElement.dataset.theme=mode;
@@ -115,8 +156,117 @@ $('theme').onclick=()=>{
  setTheme(next);
  try{localStorage.setItem('schulbuch-theme',next)}catch{}
 };
-const source='https://www.gutenberg.org/cache/epub/17211/pg17211-images.html#Page_';
-function link(a,p){if(p)a.href=source+p;a.target='_blank';a.rel='noopener noreferrer'}
+const sheet=$('reader');
+const outside=["https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf","https://www.wilhelm-der-zweite.de/dokumente/julikrisehandschreiben.php","https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2","https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916"];
+const extra=[
+ ['Botschafterbericht · 5. Juli 1914','Der „Blankoscheck“','„dass Deutschland in gewohnter Bundestreue an unserer Seite stehen werde“','Der Botschafter berichtet seinem Außenminister, was Wilhelm II. für den Fall eines Krieges mit Russland zugesagt habe. Der Konjunktiv zeigt die Vermittlung durch den Berichterstatter. Die Passage belegt eine Zusicherung. Über die Haltung der gesamten Bevölkerung sagt sie nichts aus.','Ladislaus Graf von Szögyény-Marich an Leopold Graf von Berchtold, Berlin, 5. Juli 1914. German History in Documents and Images, PDF S. 1, Abschnitt nach dem Déjeuner.','de'],
+ ['Handschreiben · 28. Juli 1914','Wilhelm II. zur serbischen Antwort','„Natürlich sei damit ein Kriegsgrund nicht mehr vorhanden. Wohl aber eine Garantie nötig“','Wilhelm schlägt vor, Wien die serbischen Zugeständnisse als Erfolg darzustellen. Im folgenden Satz erwägt er als Garantie eine vorübergehende Teilbesetzung. Wer nur den ersten Satz liest, übersieht diesen Vorbehalt.','Wilhelm II. an den Staatssekretär des Auswärtigen Amtes, 28. Juli 1914, 10 Uhr, Absatz nach dem Vorschlag an Österreich. Transkription auf wilhelm-der-zweite.de. Die dortige Kommentierung ist vom Dokument zu unterscheiden.','de'],
+ ['Forschung · 1914–1918-online','William Mulligan zur Julikrise','„Bethmann Hollweg and Wilhelm II sought, but failed, to amend the cheque.“','Mulligan unterscheidet den Anfang vom Ende des Juli. Als der europäische Krieg wahrscheinlicher wurde, versuchten Kanzler und Kaiser laut seiner Analyse vergeblich, die Zusicherung einzuschränken. Das ist eine historische Interpretation der Entwicklung.','William Mulligan, Germany’s Blank Cheque to Austria-Hungary, 1914–1918-online, Abschnitt „Attempted Withdrawal“, 2015.','en'],
+ ['Forschung · Deutsches Historisches Museum','Verdun im Jahresverlauf','„Bis Dezember 1916 konnte keine Seite siegen.“','Das Schulbuch legt den Schwerpunkt auf die Kämpfe von Februar bis Juli. Die Darstellung des Museums verfolgt die Schlacht weiter bis Dezember. Welche Ereignisse markieren für die Autoren jeweils das Ende?','Deutsches Historisches Museum, LeMO, Die Schlacht um Verdun 1916, Stand 1. September 2014, Einleitung.','de']
+];
+const edition='https://raw.githubusercontent.com/GITenberg/A-School-History-of-the-Great-War_17211/490889b3a0a085e67ded010ea772e3a360929048/17211-h/17211-h.htm';
+const copy='https://cdn.jsdelivr.net/gh/GITenberg/A-School-History-of-the-Great-War_17211@490889b3a0a085e67ded010ea772e3a360929048/17211-h/17211-h.htm';
+let pages,request,pageNo=1,ctx={},localEdition=false;
+function decodeBook(html){
+ const parts=html.split(/<span class=['"]pagenum['"]>\[Pg (\d+)\]<a name="Page_\d+" id="Page_\d+"><\/a><\/span>/);
+ if(parts.length!==385||!parts[268].includes('Suggestions for Study')||!parts[54].includes('WHY GERMANY WANTED WAR'))throw Error('edition');
+ const entity=document.createElement('textarea');
+ return Array.from({length:192},(_,i)=>{
+ const body=parts[2*i+2].split(/<pre\b/i)[0].replace(/\s+/g,' ').replace(/<img\b[^>]*>/gi,'\n[Abbildung in der Ausgabe]\n').replace(/<h[1-6][^>]*>/gi,'\n§').replace(/<\/(?:p|li|tr|h[1-6]|div)>|<br\s*\/?>/gi,'\n').replace(/<\/td>/gi,'   ').replace(/<[^>]*>/g,'').replaceAll('<','&lt;');
+ entity.innerHTML=body;
+ return entity.value.split('\n').map(l=>l.trim().replace(/\s+/g,' ')).filter(Boolean);
+ });
+}
+async function fetchPages(){
+ const api='https://api.github.com/repos/GITenberg/A-School-History-of-the-Great-War_17211/contents/17211-h/17211-h.htm?ref=490889b3a0a085e67ded010ea772e3a360929048';
+ for(const url of [edition,copy,api]){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12500);
+ try{
+ const r=await fetch(url,{headers:url===api?{Accept:'application/vnd.github.raw+json'}:{},credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+ if(!r.ok)continue;
+ const result=decodeBook(await r.text());
+ if(!localEdition)pages=result;
+ return;
+ }catch{}finally{clearTimeout(timeout)}
+ }
+ throw Error('unavailable');
+}
+function link(a,p,options={}){
+ const x=p?null:outside.indexOf(a.href);
+ a.href='#reader';a.setAttribute('aria-haspopup','dialog');
+ a.onclick=e=>{e.preventDefault();stop();ctx=options;
+ if(a.closest('#bars')||a.id==='inspect')ctx={words:[+$('word').value===5?'Turkey':terms[+$('word').value]]};
+ if(!sheet.open)sheet.showModal();
+ if(p)goPage(+p);else showExtra(x);
+ };
+}
+function info(label,body){
+ $('rContext').replaceChildren();const l=document.createElement('small');l.textContent=label;
+ const p=document.createElement('p');p.textContent=body;$('rContext').append(l,p);
+}
+function showExtra(i){
+ const [tag,title,quote,body,credit,lang]=extra[i];
+ pageNo=0;$('rTools').hidden=true;$('rTag').textContent=tag;$('readerTitle').textContent=title;
+ $('rText').lang=lang;$('rText').replaceChildren();$('rError').hidden=true;
+ const q=document.createElement('blockquote');q.textContent=quote;$('rText').append(q);
+ $('rType').textContent='Wortlaut · Auszug';$('rStatus').textContent='';$('rCredit').textContent=credit;
+ info('Einordnung',body);$('rOriginal').href=outside[i];$('rScroll').scrollTop=0;
+}
+const sectionsBook=[[1,'Titelblatt'],[2,'Impressum'],[3,'Vorwort'],[4,'Inhalt'],[5,'I · Europa vor dem Krieg'],[27,'II · Kriegsabsichten'],[34,'III · Militarismus'],[38,'IV · Völkerrecht'],[48,'V · Bündnisse'],[59,'VI · Balkan'],[67,'VII · Kriegsbeginn'],[77,'VIII · 1914'],[95,'IX · 1915'],[107,'X · 1916'],[118,'XI · 1917'],[135,'XII · 1918'],[152,'XIII · Die USA im Krieg'],[168,'XIV · Friedensfragen'],[181,'Chronik'],[190,'Register']];
+const guide={1:'Die Titelseite nennt die drei Autoren und ihre Tätigkeiten im Bildungswesen.',3:'Das Vorwort nennt den amerikanischen Unterricht als Entstehungskontext. Beachte die erklärten Ziele der Autoren.',27:'Die Kapitelüberschrift setzt einen deutschen Kriegswillen voraus. Wie wechseln die Autoren zwischen Deutschland und Preußen?',74:'Der Text verbindet die öffentliche Rede des Kaisers mit einer Deutung der Absichten der Regierung.',134:'Hier endet das Jahreskapitel mit Lernaufgaben und Literaturhinweisen. Mehrere Ländernamen stehen in verschiedenen Aufgaben desselben Absatzes. Die gemeinsame Nennung bedeutet daher nicht automatisch einen inhaltlichen Zusammenhang.',151:'Achte auf die Einschränkung „virtually“. Vergleiche den letzten Chronikeintrag auf Seite 189.',189:'Der Eintrag zum 11. November verkürzt die Bewertung der Waffenstillstandsbedingungen. Vergleiche Seite 151.'};
+function jumpButton(p,label){if(pageNo!==p)make('rContext',label+' · S. '+p,()=>goPage(p))}
+function goPage(p){
+ pageNo=p;$('rTools').hidden=false;$('rError').hidden=true;
+ $('rTag').textContent='A School History of the Great War · 1918';
+ $('readerTitle').textContent=sectionsBook.filter(v=>v[0]<=p).at(-1)[1]+'  ·  S. '+p;
+ $('rNum').value=p;$('rPrev').disabled=p===1;$('rNext').disabled=p===192;
+ $('rText').lang='en';$('rType').textContent='Englischer Originaltext';$('rText').replaceChildren();
+ $('rStatus').textContent='Ausgabe wird geladen …';$('rOriginal').href='https://www.gutenberg.org/ebooks/17211';
+ $('rCredit').textContent='A. E. McKinley, C. A. Coulomb und A. J. Gerson, A School History of the Great War (1918). Druckseite '+p+'. Digitale Transkription, Project Gutenberg Nr. 17211, über GITenberg. Umbruch für die Bildschirmansicht angepasst. Abbildungen und typografische Hervorhebungen sind nicht wiedergegeben.';
+ const e=ctx.event;
+ if(e&&(p===+e[4]||e[3].split("–").map(Number).includes(p))){
+ info('Einordnung · '+e[5],e[7]);
+ jumpButton(parseInt(e[3]),'Kapitel');jumpButton(+e[4],'Chronik');
+ }else{
+ const termsHere=ctx.words?.join(' · ');
+ info(termsHere?'Suchformen · '+termsHere:'Lesehinweis',guide[p]||(termsHere?'Die Markierung zeigt exakte Wortformen auf dieser Seite. Ein Absatz kann auf der Folgeseite weitergehen.':'Die Seitenzahlen entsprechen den Druckseiten. Beginnt ein Satz auf der vorherigen Seite, blättere mit dem Pfeil zurück.'));
+ if(p===151||p===189)jumpButton(p===151?189:151,'Vergleich');
+ }
+ $('rScroll').scrollTop=0;
+ if(pages)return display();
+ if(!request)request=fetchPages().finally(()=>{request=null});
+ request.then(()=>{if(pageNo===p)display()}).catch(()=>{if(pageNo===p&&!pages){$('rStatus').textContent='Offline';$('rError').hidden=false}});
+}
+function display(){
+ const p=pageNo;if(!p)return;
+ $('rError').hidden=true;$('rText').replaceChildren();
+ const words=ctx.words||(ctx.event&&p===+ctx.event[4]?[['Serajevo','Austria-Hungary declares war on Serbia','German ultimatums','Most of Belgium','First battle of the Marne','Tannenberg','Japan declares','Gallipoli','Lusitania','Verdun','Somme','Revolution in Russia','Bagdad','United States declares war on Germany','Brest-Litovsk','Second battle of the Marne','Armistice signed'][events.indexOf(ctx.event)]]:({27:['Germany'],74:['Kaiser'],151:['virtually'],189:['surrenders']}[p]||[]));
+ const re=words.length?new RegExp('\\b('+words.join('|')+')\\b','gi'):null;
+ let count=0;
+ for(const line of pages[p-1].flatMap(t=>p===134&&t.includes('Suggestions for Study')?t.replace('—1.', '— 1.').split(/ (?=\d{1,2}\. )/):[t])){
+ const el=document.createElement('p');
+ if(line.startsWith('§'))el.className='rHeading';
+ const txt=line.replace(/^§/,'');
+ if(re)txt.split(re).forEach((v,i)=>{if(i%2){const m=document.createElement('mark');m.textContent=v;el.append(m);count++}else el.append(v)});
+ else el.textContent=txt;
+ $('rText').append(el);
+ }
+ $('rStatus').textContent=words.length?count+' Treffer auf S. '+p:'Druckseite '+p;
+ if(count){
+ const first=$('rText').querySelector('mark');const jump=make('rContext','Zur Markierung ↓',()=>first.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'}));
+ $('rContext').querySelectorAll('[data-jump]').forEach(x=>x.remove());jump.dataset.jump='1';
+ }
+ if(localEdition)$('rCredit').textContent='Lokal geöffnete Ausgabe · Druckseite '+p;
+ if(!$('rText').textContent)$('rText').textContent='Auf dieser Seite gibt es keinen transkribierten Text.';
+}
+$('rGo').onsubmit=e=>{e.preventDefault();goPage(+$('rNum').value)};
+$('rPrev').onclick=()=>goPage(pageNo-1);$('rNext').onclick=()=>goPage(pageNo+1);
+$('rSize').onclick=()=>$('rSize').setAttribute('aria-pressed',$('rText').classList.toggle('big'));
+$('rClose').onclick=$('rReturn').onclick=()=>sheet.close();
+$('rRetry').onclick=()=>goPage(pageNo);
+$('rFile').onchange=async e=>{try{const result=decodeBook(await e.target.files[0].text());localEdition=true;pages=result;display()}catch{$('rStatus').textContent='Bitte Ausgabe Nr. 17211 mit Druckseiten wählen.'}};
+sheet.addEventListener('keydown',e=>{if(!pageNo||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&pageNo>1)goPage(pageNo-1);if(e.key==='ArrowRight'&&pageNo<192)goPage(pageNo+1)});
+sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
 document.querySelectorAll('a[data-p],a[href^="https"]').forEach(a=>link(a,a.dataset.p));
 function reveal(el){if(!reduce.matches)el.animate([{opacity:.15,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'})}
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);obs.unobserve(e.target)}}));
@@ -193,9 +343,9 @@ function select(e,auto=false){
  $('name').textContent=title;$('fact').textContent=fact;$('reading').textContent=reading;
  $('refs').replaceChildren();
  for(const [kind,p] of [['Kapitel',page],['Chronik',chron]]){
- const a=document.createElement('a');a.textContent=kind+' S. '+p+' ↗';link(a,p.split('–')[0]);$('refs').append(a);
+ const a=document.createElement('a');a.textContent=kind+' S. '+p+'';link(a,p.split('–')[0],{event:e});$('refs').append(a);
  }
- if(place==='Verdun'){const a=document.createElement('a');a.textContent='DHM ↗';a.href='https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916';link(a);$('refs').append(a)}
+ if(place==='Verdun'){const a=document.createElement('a');a.textContent='DHM';a.href='https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916';link(a);$('refs').append(a)}
  group('rail',k);group('years',+d.slice(0,4)-1914);
  $('step').textContent=(k+1)+' / 17';$('jump').value=k;$('seek').value=k;$('seek').setAttribute('aria-valuetext',title);
  $('back').disabled=k===0;$('next').disabled=k===16;
@@ -228,7 +378,7 @@ function connect(col){
  const b=make('network',terms[i],()=>{
  group('network',idx);$('examples').replaceChildren();
  $('joint').textContent='Gemeinsame Fundstellen für '+terms[col]+' und '+terms[i]+' im Buch';
- [...new Set(pages)].forEach(p=>{const a=document.createElement('a');a.textContent='S. '+p+' ↗';link(a,p);$('examples').append(a)});reveal($('examples'));
+ [...new Set(pages)].forEach(p=>{const a=document.createElement('a');a.textContent='S. '+p+'';link(a,p,{words:[col,i].map(k=>k===5?'Turkey':terms[k])});$('examples').append(a)});reveal($('examples'));
  });
  b.innerHTML+=' <b>'+pages.length+'</b>';
  });
@@ -245,7 +395,7 @@ function plot(){
  $('metric').textContent=terms[col]+' · '+(normalized?'je 1.000 Wörter':'absolute Treffer');
  $('finding').textContent='Höchstwert im Kapitel '+(1914+i);
  $('note').textContent=notes[col]||(col>10?'Gezählt wird der Nachname. Ein Treffer kann auch in einer Aufgabe oder einem Bildtext stehen. Welche Rolle schreibt das Kapitel dieser Person zu?':'Die Zählung erfasst nur diese Schreibweise. Welche weiteren Namen oder Adjektive stehen im Kapitel für das Land?');
- $('inspect').textContent='Seite '+pp[i]+' öffnen ↗';link($('inspect'),pp[i]);group('scale',+normalized);connect(col);reveal($('finding'));
+ $('inspect').textContent='Seite '+pp[i]+' öffnen';link($('inspect'),pp[i]);group('scale',+normalized);connect(col);reveal($('finding'));
 }
 $('word').onchange=plot;[...$('scale').children].forEach((b,i)=>b.onclick=()=>{normalized=!!i;plot()});plot();
 const rows=[['Anzeige','Suchform',1914,1915,1916,1917,1918],...terms.map((t,i)=>[t,i===5?'Turkey':i===0?'–':t,...matrix.map(r=>r[i])])];
