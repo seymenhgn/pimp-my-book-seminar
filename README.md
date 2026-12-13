@@ -2,15 +2,15 @@
 
 Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my Book**. Der aktuelle Arbeitsstand liegt auf dem Branch `main`.
 
-## Tahsin Yazıcıs Korea-Memoiren
+## Wer wollte diesen Krieg?
 
-**[Webseite direkt öffnen](https://seymenhgn.github.io/korea-archiv/)**
+[Webseite öffnen](https://seymenhgn.github.io/korea-archiv/) · [Lokale Einzelfassung](src/weltkrieg/index.html) · [Untersuchungsdesign und Daten](docs/Weltkrieg.md)
 
-Die [öffentliche Fassung](https://github.com/seymenhgn/korea-archiv) verwendet gekürzte Vergleichszitate und enthält einen Urheberrechtshinweis. Änderungen aus dieser privaten Ablage werden nicht automatisch veröffentlicht.
+Ausgangspunkt ist das US-Schulbuch *A School History of the Great War* (1918). Die Ansicht kombiniert Buchfolge und Chronologie mit einer Gegenprobe zu Wilhelm II. und einer Auswertung der fünf Jahreskapitel. Zum lokalen Start genügt die Datei src/weltkrieg/index.html. Alle interaktiven Funktionen sind darin enthalten.
 
-[Lokale Arbeitsfassung](src/index.html) · [Start und Tests](src/README.md) · [Quellenstand](docs/Quellenstand.md)
+## Erster Versuch · Türkei und Korea
 
-Das Repository als ZIP herunterladen, vollständig entpacken und `src/index.html` im Browser öffnen. Die Studie fragt, wen Yazıcı mit einem „Wir“ einschließt und ob sich die spätere Rede von türkisch-koreanischer Brüderlichkeit im Buch belegen lässt.
+[Archiv öffnen](https://seymenhgn.github.io/korea-archiv/old/) · [Frühere Arbeitsfassung](src/index.html) · [Quellenstand Korea](docs/Quellenstand.md)
 
 ## Orientierung
 
