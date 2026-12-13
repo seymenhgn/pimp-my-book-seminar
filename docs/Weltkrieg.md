@@ -23,6 +23,14 @@ Die Kapitelüberschrift auf S. 27 setzt einen Kriegswillen voraus. S. 74 wechsel
 5. Das Feld units enthält pro Abschnitt mit gemeinsamen Nennungen die Startseite und die Indizes der unterschiedlichen Treffer in terms. Ein Paar zählt je Abschnitt einmal. Änderungen der Webaufbereitung können die Segmentierung beeinflussen. [Daten mit Abschnittsbelegen](Wortspuren.json).
 6. Die KI hat Struktur, Auswahl, Kategorien, Transkriptauswertung, Übersetzungsvorschläge, Texte, Grafik und Code erarbeitet. Kritischer Kontrollschritt war der Einwand zur Position Wilhelms II. Die vereinfachende Kategorie Deutschland wurde daraufhin aufgelöst. Die Aussagen sind vor Abgabe am Original zu prüfen.
 
+## Kartenfilm zur Westfront
+
+Die Themenkarten führen über Überblick, Kriegsjahre und Quellenkritik zu denselben Belegen. Im Atlas lässt sich zwischen der Übersicht der 17 Ereignisse und einer regionalen Vertiefung wechseln.
+
+Der 72 Sekunden lange Film stellt neun Szenen gegenüber. Den Ausgangspunkt bildet die Karte „Western Front“ auf S. 145 von [A School History of the Great War](https://www.gutenberg.org/ebooks/17211). Im Buch steht die durchgezogene Linie für den 1. Januar 1918 und die gestrichelte für den 18. Juli. Der Film hebt jeweils den gerade betrachteten Stand hervor. Im Juli ist damit die Zuordnung der Linien umgekehrt. Die Erzählstellen auf S. 78, 81, 82, 95, 108, 118, 145 und 151 lassen sich im Leseraum prüfen. Als ergänzende Einordnung dient [Jonathan Krause, Western Front](https://encyclopedia.1914-1918-online.net/article/western-front/?format=pdf).
+
+Die eigene SVG-Zeichnung vereinfacht Grenzen und Orte. Die weiteren Frontlinien sind interpretative Skizzen. Die Übergänge werden rechnerisch erzeugt. Zwischenbilder sind keine historischen Daten. Ein gleiches Zeitfenster von acht Sekunden kann Tage oder ein Jahr umfassen. Für die Seminarpräsentation die Linien mit weiteren datierten Karten abgleichen. Eine Prüfaufgabe wäre, zunächst nur die beiden Stände aus dem Schulbuch zu vergleichen und danach zu beschreiben, wie die Novemberansicht die Deutung verändert.
+
 ## Seminarversuch
 
 Je eine Gruppe liest zunächst die gedruckte Reihenfolge oder die interaktive Ansicht. Beide ordnen Tokio, Tannenberg und Marne zeitlich, benennen die Sprecher auf S. 74 und erläutern den Unterschied zwischen S. 151 und 189. Zeit, Seitenbelege und Fehler getrennt notieren. Danach die Darstellungen wechseln und den Lerneffekt berücksichtigen. Es liegen noch keine Testergebnisse zum historischen Lernerfolg vor.
