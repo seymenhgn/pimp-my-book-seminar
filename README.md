@@ -6,7 +6,7 @@ Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my 
 
 [Webseite öffnen](https://seymenhgn.github.io/korea-archiv/) · [Lokale Einzelfassung](src/weltkrieg/index.html) · [Untersuchungsdesign und Daten](docs/Weltkrieg.md)
 
-Ausgangspunkt ist das US-Schulbuch *A School History of the Great War* (1918). Die Ansicht kombiniert Buchfolge und Chronologie mit einer Gegenprobe zu Wilhelm II. und einer Auswertung der fünf Jahreskapitel. Zum lokalen Start genügt die Datei src/weltkrieg/index.html. Alle interaktiven Funktionen sind darin enthalten.
+Ausgangspunkt ist das US-Schulbuch *A School History of the Great War* (1918). Im Mittelpunkt steht die Zuschreibung deutscher Kriegsverantwortung. [Vier Textpaare](https://seymenhgn.github.io/korea-archiv/#vergleich) verbinden Kapitel, Chronik und Lernaufgaben mit dem Leseraum. Zwei Dokumente zur Julikrise ergänzen den Vergleich. Kartenfilm und Wortanalyse erschließen die Kriegserzählung. Zum lokalen Start genügt die Datei src/weltkrieg/index.html. Alle interaktiven Funktionen sind darin enthalten.
 
 ## Erster Versuch · Türkei und Korea
 
