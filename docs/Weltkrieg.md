@@ -1,4 +1,4 @@
-# Seminarprojekt · 13. Dezember 2026
+# Seminarprojekt · 14. Dezember 2026
 
 ## Warum wir die Quelle gewechselt haben
 
@@ -6,9 +6,24 @@ Für den ersten Versuch lag kein überprüfbarer vollständiger Text von Yazıc�
 
 ## Fragestellung
 
-Wie formen Reihenfolge, sprachliche Zuschreibungen und Gewichtung in einem US-Schulbuch von 1918 die Vorstellung von Verantwortung und Verlauf des Ersten Weltkriegs?
+Wie schreibt das US-Schulbuch *A School History of the Great War* Deutschland die Verantwortung für den Kriegsausbruch zu?
 
 Primärquelle für amerikanische Geschichtsvermittlung, zugleich eine historische Darstellung der Kriegsereignisse. Albert E. McKinley, Charles A. Coulomb, Armand J. Gerson, [A School History of the Great War](https://www.gutenberg.org/cache/epub/17211/pg17211-images.html), Copyrightvermerk 1918, Project Gutenberg Nr. 17211. Seitenzählung der digitalen Transkription. Abruf 13.12.2026.
+
+## Textvergleich als Kern der Untersuchung
+
+Die [Vergleichsansicht](https://seymenhgn.github.io/korea-archiv/#vergleich) verbindet vier bewusst gewählte Stellenpaare. Ausgangspunkt ist die Vorannahme der Kapitelüberschrift auf S. 27. Die Auswahl prüft die Deutung an konkreten Formulierungen und kann keine repräsentative Verteilung im Buch belegen.
+
+| Seiten | Beobachtung | Prüffrage |
+| --- | --- | --- |
+| 70 und 181 | Wechsel vom Kapitel zur Chronik | Welcher Teil der Aussage über einen vermuteten Beschluss fehlt im Eintrag? |
+| 72 und 73 | Unterschiedliche Wertung diplomatischen Handelns | Wem schreiben die Autoren Einsatz für den Frieden zu? |
+| 74 und 74 | Wechsel zwischen wiedergegebener Rede und Kommentar | Wo endet die Stimme des Kaisers? |
+| 72 und 76 | Wiederaufnahme der Überschrift in Aufgabe 7 | Welche Antwort legt die Aufgabenstellung nahe? |
+
+Die Übersetzungen sind eigene Arbeitshilfen. Die Markierungen folgen ausgewählten englischen Wortformen. Der Leseraum zeigt auch andere Treffer auf derselben Seite. Die Kommentare sind getrennt zuschaltbar, damit die erste Beobachtung der Lernenden mit der KI-Deutung verglichen werden kann. Die Chronik nennt auf S. 181 eine Bearbeitung der *War Cyclopedia*. Ihre Verweise auf das Kapitel sind keine unabhängigen Bestätigungen.
+
+**Grenze der Untersuchung** Die Wortstatistik erfasst die Kapitel VIII bis XII. Die Julikrise steht in Kapitel VII. Rückschlüsse von der Häufigkeit eines Namens auf Kriegsverantwortung wären methodisch unzulässig. Vor der Abgabe sind Druckvorlage, Übersetzungen, Kürzungen und die Zuordnung der Stimmen zu kontrollieren.
 
 ## Historische Gegenprobe
 
@@ -32,6 +47,8 @@ Der 72 Sekunden lange Film stellt neun Szenen gegenüber. Den Ausgangspunkt bild
 Die eigene SVG-Zeichnung vereinfacht Grenzen und Orte. Die weiteren Frontlinien sind interpretative Skizzen. Die Übergänge werden rechnerisch erzeugt. Zwischenbilder sind keine historischen Daten. Ein gleiches Zeitfenster von acht Sekunden kann Tage oder ein Jahr umfassen. Für die Seminarpräsentation die Linien mit weiteren datierten Karten abgleichen. Eine Prüfaufgabe wäre, zunächst nur die beiden Stände aus dem Schulbuch zu vergleichen und danach zu beschreiben, wie die Novemberansicht die Deutung verändert.
 
 ## Seminarversuch
+
+Zunächst zwei Sätze auf S. 74 ohne Kommentar lesen lassen. Die Teilnehmenden markieren die Grenze zwischen Rede und Deutung und begründen ihre Entscheidung. Dann die digitale Deutung einblenden und Übereinstimmungen sowie Einwände protokollieren.
 
 Je eine Gruppe liest zunächst die gedruckte Reihenfolge oder die interaktive Ansicht. Beide ordnen Tokio, Tannenberg und Marne zeitlich, benennen die Sprecher auf S. 74 und erläutern den Unterschied zwischen S. 151 und 189. Zeit, Seitenbelege und Fehler getrennt notieren. Danach die Darstellungen wechseln und den Lerneffekt berücksichtigen. Es liegen noch keine Testergebnisse zum historischen Lernerfolg vor.
 
