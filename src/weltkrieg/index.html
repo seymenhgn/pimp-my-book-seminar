@@ -176,83 +176,13 @@ html[data-still] #motion .resume{display:block}
 html[data-still]{scroll-behavior:auto}
 html[data-still] #book .lid{--angle:0deg}
 html[data-still] #book:not(.open) .lid{transform:rotateY(0deg)}
-html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(94px,12vw,176px);--lift:15px;--side:calc(-.78 * var(--drift));--zoom:.94;--early:-9vh}
+html{scroll-padding-top:calc(var(--bar-height,95px) + min(145px,18vh))}
 @media(min-width:901px) and (max-width:1090px){header nav{gap:12px;font-size:13px;margin:0 auto}header .bar{gap:8px}.brand{font-size:20px;gap:7px}}
-@media(max-width:600px){html{--drift:64px;--lift:10px;--early:-8vh}#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
+@media(max-width:600px){#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
 @media(max-width:390px){.brand{font-size:17px}.brand svg{width:25px}#theme{padding:6px 8px;gap:5px}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
-@keyframes readingFlow{
- 0%{opacity:0;translate:var(--side) var(--lift);scale:var(--zoom)}
- 7%{opacity:.55}
- 19%{opacity:1}
- 33%,65%{opacity:1;translate:0 0;scale:1}
- 78%{opacity:1}
- 93%{opacity:.42}
- 100%{opacity:0;translate:calc(-1 * var(--side)) calc(-1 * var(--lift));scale:var(--zoom)}
-}
-@keyframes galleryFlow{
- 0%{opacity:0;translate:0 var(--drift);scale:.66;rotate:var(--lean,6deg)}
- 12%{opacity:.86}
- 22%{opacity:1}
- 35%,66%{opacity:1;translate:0 0;scale:1;rotate:0deg}
- 100%{opacity:0;translate:0 calc(-1 * var(--drift));scale:.72;rotate:calc(-1 * var(--lean,6deg))}
-}
-@keyframes inkFlow{0%,2%{scale:0 1}19%,100%{scale:1 1}}
-@keyframes lineFlow{from{scale:0 1}20%,100%{scale:1 1}}
-@keyframes arrival{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
-@keyframes welcome{from{opacity:0;translate:calc(-1 * var(--drift)) 14px;scale:.93}to{opacity:1;translate:0 0;scale:1}}
 @media screen and (prefers-reduced-motion:no-preference){
- html:not([data-still]) .hero>div{animation:welcome .78s cubic-bezier(.16,.76,.22,1)}
- main{overflow-x:clip}
- main :is(h1,h2,.probe h3,#befund h3,#cohead){transform-origin:12% center}
- main :is(.collection,#atlas) h2{transform-origin:center}
- main :is(.labIntro,.hero)>small{--side:var(--drift)}
- main :is(.hero,.labIntro)>small{transform-origin:center}
- @media(max-width:600px){main :is(h1,h2,.probe h3,#befund h3,#cohead){transform-origin:30% center}}
- 
- main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--zoom:.8;--side:calc(-1 * var(--drift));--lift:12px}
- .pair>div:nth-child(even),.evidence article:nth-child(even),.split>div:nth-child(even),.story,.contextGrid>div:last-child{--side:var(--drift)}
- main :is(.sheet,.evidence article){--zoom:.89;--lift:18px}
- #plates>a:nth-child(even){--lean:-4deg}
- @media(max-width:600px){main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--lift:14px}}
- 
- html:not([data-still]) main details[open]>p{animation:arrival .32s ease-out}
- @supports (animation-timeline:view()) {
- html:not([data-still]) main :is(
- .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2,
- .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article,
- #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3,
- #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint,
- #befund>:is(p,h3,small),#methode details[open]>p,#plates>a
- ):not(:focus-within){
- animation:readingFlow 1s linear both;
- animation-timeline:view(block var(--cut,50px) var(--early));
- }
- html:not([data-still]) main #plates>a:not(:focus-within){
- animation-name:galleryFlow; animation-timeline:view(block var(--cut,50px) calc(var(--early) * 2));
- animation-range:cover var(--lag,0%) cover 100%;
- }
- #plates>a:nth-child(2){--lag:1.2%}#plates>a:nth-child(3){--lag:2.4%}#plates>a:nth-child(4){--lag:3.6%}#plates>a:nth-child(5){--lag:4.8%}
- html:not([data-still]) main #bars u{
- transform-origin:left;animation:inkFlow 1s ease-out both;
- animation-timeline:view(block var(--cut,50px) 0px);
- }
- html:not([data-still]) main .pair>div{position:relative;border-top:0}
- html:not([data-still]) main .pair>div:before{
- content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--red);opacity:.65;
- transform-origin:left;animation:lineFlow 1s ease-out both;
- animation-timeline:view(block var(--cut,50px) 0px);
- }
- html:not([data-still]) #methode details:last-child[open]>p:last-child{animation:none}
- }
-}
-
-@media screen and (prefers-reduced-motion:no-preference){
- @supports not (animation-timeline:view()){
- html:not([data-still]) main :is( .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ){transition:opacity .35s ease,translate .84s cubic-bezier(.17,.8,.24,1),scale .84s ease-out}
- html:not([data-still]) main :is(.flowAbove,.flowBelow):not(:focus-within){opacity:0;translate:var(--side) var(--lift);scale:var(--zoom)}
- html:not([data-still]) main .flowAbove:not(:focus-within){translate:calc(-1 * var(--side)) calc(-1 * var(--lift))}
- }
+ html:not([data-still]) main [data-fade]:not(:focus-within){opacity:var(--reading-opacity,1)}
 }
 @media print{main *{opacity:1!important;translate:none!important;animation:none!important}}
 
@@ -280,9 +210,6 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(94px,12vw,176px);--
  .ensign{transition:transform .28s}
 }
 main #spuren .flagTitle{animation:none}
-.folio h2{transform-origin:center!important}
-html:not([data-still]) main .folio h2{--side:calc(-.64 * var(--drift))}
-html:not([data-still]) main :is(.folio .lead,.folio .probe p){--side:calc(.5 * var(--drift))}
 @media(max-width:740px){#flags{scroll-margin-top:12px}.folio>div p{font-size:17px}}
 
 .hero figure{width:100%;max-width:560px;justify-self:center;display:flex;flex-direction:column;align-items:center;padding:0}
@@ -578,14 +505,13 @@ $('rFile').onchange=async e=>{try{const result=decodeBook(await e.target.files[0
 sheet.addEventListener('keydown',e=>{if(!pageNo||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&pageNo>1)goPage(pageNo-1);if(e.key==='ArrowRight'&&pageNo<192)goPage(pageNo+1)});
 sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
 document.querySelectorAll('a[data-p],a[href^="https"]').forEach(a=>link(a,a.dataset.p));
-function reveal(el){if(!reduce.matches)el.animate([{opacity:.15,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'})}
+function reveal(el){if(!reduce.matches&&!root.hasAttribute('data-still'))el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
 const root=document.documentElement;
 const bar=document.querySelector('header');
 const motion=$('motion');
 function adjustHeader(){
  const height=Math.ceil(bar.getBoundingClientRect().height);
  root.style.setProperty('--bar-height',(height+12)+'px');
- root.style.setProperty('--cut',height-Math.round(innerHeight*.065)+'px');
 }
 new ResizeObserver(adjustHeader).observe(bar);adjustHeader();
 function scrollMode(off){
@@ -602,32 +528,42 @@ motion.onclick=()=>{
 };
 reduce.addEventListener('change',()=>{scrollMode(root.hasAttribute('data-still'));scrolling()});
 
-/* Fallback für Browser ohne View-Timelines. */
-if(!CSS.supports('animation-timeline:view()')&&'IntersectionObserver' in window){
- const targets=' .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ';
- const watch=new IntersectionObserver(entries=>{
-   for(const e of entries){
-     const y=e.boundingClientRect.top;
-     const above=y<e.rootBounds?.top;
-     e.target.classList.toggle('flowAbove',!e.isIntersecting&&above);
-     e.target.classList.toggle('flowBelow',!e.isIntersecting&&!above);
-   }
- },{rootMargin:'75px 0px 120px 0px'});
- function registerFlow(node){
-   if(node.nodeType!==1)return;
-   if(node.matches(targets))watch.observe(node);
-   node.querySelectorAll(targets).forEach(el=>watch.observe(el));
- }
- const main=document.querySelector('main');
- registerFlow(main);
- new MutationObserver(changes=>{for(const change of changes){
-   change.addedNodes.forEach(registerFlow);
-   change.removedNodes.forEach(el=>{if(el.nodeType===1){watch.unobserve(el);el.querySelectorAll(targets).forEach(child=>watch.unobserve(child))}});
- }}).observe(main,{childList:true,subtree:true});
+// Beide Fensterränder verwenden dieselbe Kurve. Der Text behält seine Position.
+const readingArea=document.querySelector('main');
+const fadeSelector=' .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>:not(h2),.evidence article, #interpretation p,.probe>:not(h2),.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),details>p,#plates>a,.story>p,.folio>div>small ';
+let fadeItems=[],fadeFrame=0;
+function refreshFade(){
+ fadeItems=[...readingArea.querySelectorAll(fadeSelector)];
+ for(const item of fadeItems)item.setAttribute('data-fade','');
+ queueFade();
 }
+function queueFade(){if(!fadeFrame)fadeFrame=requestAnimationFrame(drawFade)}
+function drawFade(){
+ fadeFrame=0;
+ if(reduce.matches||root.hasAttribute('data-still'))return;
+ const top=bar.getBoundingClientRect().bottom;
+ const h=Math.max(1,innerHeight-top);
+ const band=Math.min(155,h*.19),edge=h*.055;
+ const start=Math.max(0,edge+band-scrollY);
+ const end=Math.max(0,edge+band-(root.scrollHeight-innerHeight-scrollY));
+ const values=fadeItems.map(el=>{
+   const r=el.getBoundingClientRect();
+   const depth=Math.min(r.bottom-top+start,innerHeight-r.top+end);
+   const t=Math.max(0,Math.min(1,(depth-edge)/band));
+   return (t*t*(3-2*t)).toFixed(3);
+ });
+ fadeItems.forEach((el,i)=>{
+   if(el.style.getPropertyValue('--reading-opacity')!==values[i])el.style.setProperty('--reading-opacity',values[i]);
+ });
+}
+new MutationObserver(refreshFade).observe(readingArea,{childList:true,subtree:true});
+new ResizeObserver(queueFade).observe(readingArea);
+readingArea.addEventListener('toggle',queueFade,true);
+refreshFade();
 const nav=[...document.querySelectorAll('nav a')];
 compareTexts(0);
 function scrolling(){
+ queueFade();
  if(!reduce.matches&&!root.hasAttribute('data-still')&&!$('book').classList.contains('open'))$('book').style.setProperty('--angle',-Math.min(116,Math.max(0,scrollY-55)*.34)+'deg');
  $('progress').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
  const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?nav.at(-1):nav.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<bar.offsetHeight+80).at(-1);
