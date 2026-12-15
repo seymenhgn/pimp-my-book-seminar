@@ -1,0 +1,131 @@
+{
+  "reich": {
+    "capital": "Berlin",
+    "government": "Kaiserreich",
+    "ruler": "Kaiser Wilhelm II.",
+    "year": "1914",
+    "population": "ca. 67 Mio.",
+    "url": "https://nzhistory.govt.nz/war/germany-facts"
+  },
+  "oeu": {
+    "capital": "Wien und Budapest (Reichshälften)",
+    "government": "Doppelmonarchie",
+    "ruler": "Kaiser und König Franz Joseph I.",
+    "year": "1914",
+    "population": "ca. 51,4 Mio. (Volkszählung 1910)",
+    "url": "https://nzhistory.govt.nz/war/austria-hungary-facts",
+    "populationUrl": "https://ww1.habsburger.net/en/chapters/masses-people-development-population"
+  },
+  "osman": {
+    "capital": "Konstantinopel (heute Istanbul)",
+    "government": "Sultanat",
+    "ruler": "Sultan Mehmed V.",
+    "year": "1914",
+    "population": "ca. 22 Mio.",
+    "url": "https://nzhistory.govt.nz/war/ottoman-empire-facts"
+  },
+  "ru": {
+    "capital": "Sankt Petersburg (ab Ende August Petrograd)",
+    "government": "Zarenreich",
+    "ruler": "Zar Nikolaus II.",
+    "year": "1914",
+    "population": "ca. 167 Mio.",
+    "url": "https://nzhistory.govt.nz/war/russian-empire-facts"
+  },
+  "fr": {
+    "capital": "Paris",
+    "government": "Republik",
+    "ruler": "Präsident Raymond Poincaré",
+    "year": "1914",
+    "population": "ca. 39,6 Mio.",
+    "url": "https://nzhistory.govt.nz/war/republic-france-facts"
+  },
+  "gb": {
+    "capital": "London",
+    "government": "Monarchie",
+    "ruler": "König Georg V.",
+    "year": "1914",
+    "population": "ca. 46 Mio. einschließlich Irlands (Kriegsbeginn, Jahr im Zahlenfeld nicht ausgewiesen)",
+    "url": "https://nzhistory.govt.nz/war/united-kingdom-facts"
+  },
+  "serbien": {
+    "capital": "Belgrad",
+    "government": "Königreich",
+    "ruler": "König Peter I. mit Prinzregent Alexander ab Juni",
+    "year": "1914",
+    "population": "ca. 4,5 Mio.",
+    "url": "https://nzhistory.govt.nz/war/kingdom-of-serbia-facts"
+  },
+  "it": {
+    "capital": "Rom",
+    "government": "Königreich",
+    "ruler": "König Viktor Emanuel III.",
+    "year": "1915",
+    "population": "ca. 36 Mio.",
+    "url": "https://nzhistory.govt.nz/war/kingdom-italy-facts"
+  },
+  "be": {
+    "capital": "Brüssel",
+    "government": "Königreich",
+    "ruler": "König Albert I.",
+    "year": "1914",
+    "population": "ca. 7,64 Mio.",
+    "url": "https://nzhistory.govt.nz/war/kingdom-belgium-facts"
+  },
+  "bg": {
+    "capital": "Sofia",
+    "government": "Monarchie",
+    "ruler": "Ferdinand I.",
+    "year": "1915",
+    "population": "ca. 4,58 Mio.",
+    "url": "https://nzhistory.govt.nz/war/bulgaria-facts"
+  },
+  "jp": {
+    "capital": "Tokio",
+    "government": "Kaiserreich",
+    "ruler": "Kaiser Yoshihito (Taishō)",
+    "year": "1914",
+    "population": "ca. 52 Mio.",
+    "url": "https://nzhistory.govt.nz/war/japan-facts"
+  },
+  "ro": {
+    "capital": "Bukarest",
+    "government": "Königreich",
+    "ruler": "König Ferdinand I.",
+    "year": "1916",
+    "population": "ca. 8 Mio.",
+    "url": "https://nzhistory.govt.nz/war/kingdom-of-romaina-facts"
+  },
+  "pt": {
+    "capital": "Lissabon",
+    "government": "Republik",
+    "ruler": "Präsident Bernardino Machado",
+    "year": "1916",
+    "population": "ca. 6,2 Mio.",
+    "url": "https://nzhistory.govt.nz/war/republic-portugal-facts"
+  },
+  "me": {
+    "capital": "Cetinje",
+    "government": "Königreich",
+    "ruler": "König Nikola I.",
+    "year": "1914",
+    "population": "ca. 436.000",
+    "url": "https://nzhistory.govt.nz/war/kingdom-montenegro-facts"
+  },
+  "usa": {
+    "capital": "Washington, D.C.",
+    "government": "Republik",
+    "ruler": "Präsident Woodrow Wilson",
+    "year": "1917",
+    "population": "ca. 103 Mio.",
+    "url": "https://nzhistory.govt.nz/war/united-states-america-facts"
+  },
+  "cn": {
+    "capital": "Peking",
+    "government": "Republik, rivalisierende Regierungen",
+    "ruler": "Präsident Feng Guozhang in Peking ab August",
+    "year": "1917",
+    "population": "ca. 456 Mio.",
+    "url": "https://nzhistory.govt.nz/war/republic-china-facts"
+  }
+}
