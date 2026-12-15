@@ -255,7 +255,7 @@ window.worldMount=()=>{
  selected=null;if(sync||!stamp)draw(d);else draw(stamp);field('next').disabled=i===events.length-1;field('back').disabled=i===0
  const evidence=refs[r]?'<a href="'+refs[r][1]+'" target="_blank" rel="noopener">'+refs[r][0]+' ↗</a>':Number(r)?'<a href="#atlas/'+d+'">Schulbuch · Chronik S. '+r+' →</a>':'<a href="#stelle/'+r+'">Zur Fundstelle →</a>'
  q('.winfo').innerHTML='<div class="wnum">'+(i+1)+' / '+events.length+' · '+date(d)+' · '+title+'</div><h2>'+heading+'</h2><p>'+body+'</p><div>'+evidence+'</div><div>'+links.split(' ').map(id=>'<a href="#lexikon/'+id+'">'+DATA.lex.find(o=>o.id===id).title+'</a>').join(' ')+'</div><a href="#kapitel/'+chapter+'">Kapitel '+chapter+' erkunden →</a>'
- if(move){history.replaceState(history.state,'','#welt/'+d);focus()}else paint()
+ annotate(owner);if(move){history.replaceState(history.state,'','#welt/'+d);focus()}else paint()
  if(i===events.length-1)stop()
  }
  const choose=i=>{stop();if(frontOn){toggleFront(false);sync=true}show(i)}

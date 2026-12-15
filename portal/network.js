@@ -207,7 +207,7 @@ window.networkMount=()=>{
  <details><summary>${ask}</summary><p>${answer}</p></details>
  <div class="ey">Vertiefen</div>${topics.map(id=>link('lexikon/'+id,lex(id).title)).join('')}${external(journal,'A. Mombauer · July Crisis 1914')}${current===16?external('https://www.iwm.org.uk/sites/default/files/press-release/4_August_1914_Factsheet.pdf','Imperial War Museums · 4. August'):''}
  <a href="#weg/juli">Vier Stellen zur Julikrise →</a>`
- q('.fullRead').innerHTML=''
+ annotate(side);q('.fullRead').innerHTML=''
  }
  function visit(id,save=true){
  if(!nodes[id])return

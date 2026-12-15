@@ -4,6 +4,10 @@
 
 Die HTML-Datei herunterladen und im Browser öffnen. Die Ausstellung funktioniert lokal ohne Internet. Externe Editionen, Forschungsaufsätze und Kataloge benötigen eine Verbindung.
 
+## Menschen im Krieg
+
+[Zur interaktiven Galerie](Portraets.html) · [25 Personen, ihre Quellen und Vergleichsfragen](Portraets.md)
+
 ## Julikrise
 
 [Interaktive Mindmap](Julikrise.html) · [Rundgänge, Quellen und Prüfbericht](Julikrise.md)

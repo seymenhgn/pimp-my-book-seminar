@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import { bundle } from '../validate'
 const read=(path:string)=>fs.readFileSync(path,'utf8')
-const style="@font-face{font-family:Oswald;src:url(data:font/ttf;base64,"+JSON.parse(read("oswald.json"))+") format('truetype');font-weight:600;font-display:swap}"+read('style.css')+read('cinema.css')
+const style="@font-face{font-family:Oswald;src:url(data:font/ttf;base64,"+JSON.parse(read("oswald.json"))+") format('truetype');font-weight:600;font-display:swap}"+read('style.css')+read('cinema.css')+read('people.css')
 const code='const DATA='+JSON.stringify(bundle()).replace(/</g,'\\u003c')+';\n'+['flags.js','atlas.js','network.js','world.js','archive.js','people.js','exhibition.js','app.js'].filter(f=>fs.existsSync(f)).map(read).join(';\n')
 ---
 <!DOCTYPE html>

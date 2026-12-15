@@ -2,11 +2,14 @@ import {createHash} from 'node:crypto'
 import prussia from '../preussen.json'
 import fs from 'node:fs'
 import corpus from '../../docs/portal-korpus.json'
-import lex from '../lexikon.json'
+import baseLex from '../lexikon.json'
 import notes from '../reading.json'
 import images from '../portraits.json'
 export function bundle(){
  const {sources,passages,paths}=corpus
+ const load=(name:string)=>JSON.parse(fs.readFileSync(name+'.json','utf8').replace(/^\uFEFF/,''))
+ const extra=load('new-people')
+ const lex=[...baseLex,...extra]
  const check=(ok:unknown,label:string)=>{if(!ok)throw new Error('Datenprüfung: '+label)}
  const ids=(items:{id:string}[])=>new Set(items.map(i=>i.id))
  const all=[...sources,...passages,...paths,...lex]
@@ -27,7 +30,7 @@ export function bundle(){
  const flagTargets=fs.readFileSync('flags.js','utf8').match(/const codes='- ([^']+)'/)?.[1].split(' ')
  check(flagTargets?.length===28&&flagTargets.every(id=>ids(lex).has(id)),'Flaggenziele')
  const json=(name:string,fallback:any=[])=>fs.existsSync(name+'.json')?JSON.parse(fs.readFileSync(name+'.json','utf8').replace(/^\uFEFF/,'')):fallback
- const chapters=json('chapters'), scenes=[...json('scenes0'),...json('scenes1')],faces=json('faces')
+ const chapters=json('chapters'), scenes=[...json('scenes0'),...json('scenes1')],faces=[...json('faces'),...load('extra-faces')]
  check(chapters.length===10,'Zehn Fragen')
  for(const c of chapters)check(c.options[c.correct]&&c.terms.every((t:string)=>ids(lex).has(t))&&c.passages.every((p:string)=>ids(passages).has(p)),c.title)
  check(scenes.length===10&&scenes.every((f,i)=>f.id===i+1&&f.url&&f.author&&f.image&&f.license),'Kapitelbilder')
@@ -41,6 +44,21 @@ export function bundle(){
  const july=json('july')
  check(july.nodes.length===17&&july.nodes.every((n:any)=>n[6].every((id:string)=>ids(lex).has(id))),'Julikrise')
  check(july.edges.every(([a,b,t,text]:any)=>july.nodes[a]&&july.nodes[b]&&july.types[t]&&text),'Verbindungen')
- return {july,participation,fronts,arms,boundaries,...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,states:json('states',{}),geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
+ const events=load('person-events'),docs=load('person-sources')
+ const bios:Record<string,any>={}
+ for(const e of lex.filter(e=>e.type==='Person')){
+ const id=e.id
+ if(events[id]){
+ const [role,event,other,relationship,chapter,route]=events[id]
+ bios[id]={role,event,other,relationship,chapter,route,...docs[id]}
+ }else{
+ const chapter=({kollwitz:10,curie:7,dubois:6,tagore:6} as Record<string,number>)[id]
+ bios[id]={...e,chapter,route:'kapitel/'+chapter}
+ }
+ const o=bios[id]
+ check(o.role&&o.event&&o.reading&&o.document&&o.documentUrl.startsWith('https://')&&o.relationship&&lex.some(p=>p.id===o.other&&p.type==='Person')&&chapters[o.chapter-1],id)
+ check(faces.filter(f=>f.id===id&&f.image&&f.credit&&f.date).length===1,id+' Bild')
+ }
+ return {bios,july,participation,fronts,arms,boundaries,...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,states:json('states',{}),geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
 }
 

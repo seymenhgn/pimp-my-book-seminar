@@ -1,0 +1,23 @@
+{
+ "wilhelm-ii":["Deutscher Kaiser","5. Juli 1914 · Zusage an Wien","szoegyeny","Was der Kaiser zusagte, kennen wir hier durch den Bericht seines Gesprächspartners.",3,"netz/2"],
+ "lichnowsky":["Deutscher Botschafter in London","Juli 1914 · Diplomatie in London","szoegyeny","Der eine erfährt später von der Zusage, der andere berichtet am selben Tag aus Berlin.",3,"vergleich/b5/l33"],
+ "szoegyeny":["Österreichisch-ungarischer Botschafter","5. Juli 1914 · Bericht aus Berlin","wilhelm-ii","Der Botschafter übermittelt die Worte des Kaisers an seinen Außenminister. Die Auswahl der Nachricht liegt bei ihm.",3,"stelle/b5"],
+ "bagnold":["Schriftstellerin und freiwillige Pflegerin","1918 · A Diary Without Dates","cavell","Beide arbeiteten in der Pflege. Bagnolds Erzählung und die öffentliche Erinnerung an Cavell zeigen ganz unterschiedliche Seiten dieser Arbeit.",7,"weg/pflege"],
+ "nikolaus":["Russischer Zar","30. Juli 1914 · Generalmobilmachung","wilhelm-ii","Beide Monarchen tauschten während der Krise Telegramme aus. Welche Entscheidungen konnten sie noch beeinflussen?",3,"netz/8"],
+ "georg":["Britischer König","1917 · Der Name Windsor","lloyd-george","Der König repräsentierte die Monarchie, während der Premierminister die Regierung leitete.",7,"lexikon/gb"],
+ "franz-ferdinand":["Thronfolger Österreich-Ungarns","28. Juni 1914 · Sarajevo","franz-joseph","Der Erzherzog war als Nachfolger seines Onkels Franz Joseph vorgesehen.",2,"netz/13"],
+ "princip":["Bosnischer Nationalist","28. Juni 1914 · Sarajevo","franz-ferdinand","Princip erschoss den Thronfolger und dessen Frau Sophie. Die politischen Entscheidungen der folgenden Wochen trafen andere.",2,"netz/12"],
+ "bethmann":["Deutscher Reichskanzler","Juli 1914 · Rückhalt für Wien","wilhelm-ii","Wie viel verrät die Erwartung des Kaisers über die tatsächliche Entscheidung des Kanzlers?",3,"netz/16"],
+ "bismarck":["Erster deutscher Reichskanzler","1879 · Zweibund mit Österreich-Ungarn","bethmann","Zwei Kanzler in verschiedenen Jahrzehnten. Welche Bindung hatte der Vertrag von 1879 für die Politik von 1914?",1,"welt/buendnisse"],
+ "wilson":["US-Präsident","Januar 1918 · Vierzehn Punkte","clemenceau","Beide verhandelten 1919 in Paris. Wie ließen sich Wilsons Friedensprogramm und französische Sicherheitsinteressen vereinbaren?",9,"kapitel/9"],
+ "clemenceau":["Französischer Ministerpräsident","1919 · Pariser Friedenskonferenz","wilson","Der französische Regierungschef und der US-Präsident mussten in Paris eine gemeinsame Friedensordnung aushandeln.",9,"kapitel/9"],
+ "lloyd-george":["Britischer Premierminister","1919 · Verhandlungen in Paris","clemenceau","Die beiden Regierungschefs vertraten Großbritannien und Frankreich bei den Friedensverhandlungen.",9,"kapitel/9"],
+ "mehmed":["Osmanischer Sultan","1914 · Kriegseintritt des Osmanischen Reichs","enver","Vergleiche die formale Stellung des Sultans mit den Handlungsmöglichkeiten des Kriegsministers.",6,"welt/staat-osman"],
+ "enver":["Osmanischer Kriegsminister","1914 · Bündnis mit Deutschland","mehmed","Der Minister betrieb das Bündnis mit Berlin während der Herrschaft Mehmeds V. Wie war die Entscheidungsmacht verteilt?",6,"welt/staat-osman"],
+ "lenin":["Bolschewistischer Regierungschef","3. März 1918 · Frieden von Brest-Litowsk","nikolaus","Zwischen der Abdankung des Zaren und Lenins Regierungsantritt lag die Zeit der Provisorischen Regierung.",8,"welt/1918-03-03"],
+ "foch":["Französischer General und Marschall","11. November 1918 · Waffenstillstand","wilson","Vergleiche das politische Friedensprogramm mit den konkreten Bedingungen, die Foch unterzeichnete.",8,"stelle/v1"],
+ "hindenburg":["Deutscher Generalfeldmarschall","1916 · Wechsel an der Heeresleitung","wilhelm-ii","Wie verteilte sich der Einfluss zwischen dem Kaiser und der Obersten Heeresleitung?",5,"welt/fronten"],
+ "cavell":["Britische Krankenschwester","1915 · Hinrichtung in Brüssel","bagnold","Vergleiche die öffentliche Darstellung von Cavell mit Bagnolds Erzählung über den Alltag in der Pflege.",7,"weg/pflege"],
+ "khudadad":["Soldat aus Britisch-Indien","Oktober 1914 · Einsatz in Belgien","georg","Der vom König repräsentierte Staat verlieh die Auszeichnung. Welche Sicht auf den Dienst in der britisch-indischen Armee vermittelt sie?",6,"kapitel/6"],
+ "franz-joseph":["Kaiser von Österreich und König von Ungarn","28. Juli 1914 · Kriegserklärung an Serbien","franz-ferdinand","Der Tod des Thronfolgers veränderte die Nachfolge. Die Entscheidung über Krieg und Frieden blieb offen.",3,"netz/14"]
+}

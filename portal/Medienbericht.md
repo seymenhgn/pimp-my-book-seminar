@@ -21,7 +21,7 @@ Die Startseite verwendet die Bilder 5, 2, 7, 6 und 8 erneut. Alle zehn Angaben z
 
 ## Porträtgalerie und Beziehungsnetz
 
-Wikimedia Commons, Abruf laut Galerie am 15. Dezember 2026. Verkleinerte WebP-Dateien mit Ausschnitten, Graustufen und leichter Tönung. Die Bearbeitungen der beiden CC-Bilder stehen unter der jeweils verlinkten Lizenz. Bei Wilhelm II. und Franz Joseph I. nutzt die Galerie die bereits im Leseraum gespeicherten Dateien.
+Wikimedia Commons, Abruf laut Galerie am 15. Dezember 2026. Verkleinerte WebP-Dateien mit Ausschnitten, teilweise Graustufen und leichter Tönung. Die Bearbeitungen der drei CC-Bilder stehen unter der jeweils verlinkten Lizenz. Bei Wilhelm II. und Franz Joseph I. nutzt die Galerie die bereits im Leseraum gespeicherten Dateien.
 
 | Person | Datierung | Urheber, Bestand oder Zuschreibung | Rechtevermerk | Prüfstatus |
 |---|---|---|---|---|
@@ -42,6 +42,14 @@ Wikimedia Commons, Abruf laut Galerie am 15. Dezember 2026. Verkleinerte WebP-Da
 | [Paul von Hindenburg](<https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C06886%2C_Paul_v._Hindenburg_%28cropped%29%282%29.jpg>) | 1919–28 | Bundesarchiv, Bild 183-C06886 / CC-BY-SA 3.0 | [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) | Lizenzlink erfasst, Attribution abgleichen |
 | [Enid Bagnold](<https://commons.wikimedia.org/wiki/File:EnidBagnold1910s.jpg>) | 1910er-Jahre | Fotograf unbekannt, John Simkin | Public Domain laut Commons | Urheberschaft offen |
 | [Edith Cavell](<https://commons.wikimedia.org/wiki/File:Edith_Cavell.jpg>) | undatiert | Fotograf unbekannt, edithcavell.org.uk, Upload Vivedatica | Public Domain laut Commons | Urheberschaft offen |
+| [Lichnowsky](<https://commons.wikimedia.org/wiki/File:Karl_Max_von_Lichnowsky_1914.jpg>) | 1914 | Unbekannt · Tripota, Wissenschaftliche Bibliothek der Stadt Trier / Stadtarchiv | Public Domain laut Commons | Erfasst, rechtliche Einzelprüfung offen |
+| [Szögyény-Marich](<https://commons.wikimedia.org/wiki/File:Ladislaus_von_Sz%C3%B6gyeny-Marich%2C_Holzstich_1898.jpg>) | 1898 | Holzstich nach einem Gemälde von Vilma Lwoff-Parlaghy · Illustrirte Zeitung | Public Domain laut Commons | Erfasst, rechtliche Einzelprüfung offen |
+| [Enver Pascha](<https://commons.wikimedia.org/wiki/File:Enverpasa.jpg>) | um 1910 | Pinar · Collier’s New Photographic History of the World’s War (1919), S. 11 | Public Domain laut Commons | Erfasst, rechtliche Einzelprüfung offen |
+| [Khudadad Khan](<https://commons.wikimedia.org/wiki/File:Khudadad_Khan_VC.jpg>) | 20. Jahrhundert · undatiert | Unbekannt · Muslim War Memorial, Veterans Project · hochgeladen von Mydust | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Erfasst, rechtliche Einzelprüfung offen |
+| [Käthe Kollwitz](<https://commons.wikimedia.org/wiki/File:Self_Portrait_-_K%C3%A4the_Kollwitz.jpg>) | 1912 | Käthe Kollwitz · Selbstporträt, Radierung | Public Domain laut Commons | Erfasst, rechtliche Einzelprüfung offen |
+| [Marie Curie](<https://commons.wikimedia.org/wiki/File:Marie_Curie.jpg>) | zwischen 1890 und 1934 | Press Illustrating Service, New York · Library of Congress, cph.3b37568 | Public Domain in den USA laut Commons · LoC ohne bekannte Publikationsbeschränkungen | Erfasst, rechtliche Einzelprüfung offen |
+| [W. E. B. Du Bois](<https://commons.wikimedia.org/wiki/File:Dr._W.E.B._Du_Bois_LCCN2014687427.jpg>) | um 1900 | J. E. Purdy, Boston · Bain News Service · Library of Congress, ggbain.07435 | Library of Congress · keine bekannten Publikationsbeschränkungen | Erfasst, rechtliche Einzelprüfung offen |
+| [Rabindranath Tagore](<https://commons.wikimedia.org/wiki/File:Detail%2C_Rabindranath_Tagore%2C_full-length_portrait%2C_seated%2C_facing_front_LCCN99403031_(cropped).jpg>) | 1916 | Unbekannt · Library of Congress, LCCN 99403031 | Public Domain laut Commons | Erfasst, rechtliche Einzelprüfung offen |
 
 ## Film und Buchdigitalisat
 

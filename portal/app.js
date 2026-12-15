@@ -47,18 +47,20 @@ const simplify=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 function filter(){let q=simplify($('#query').value),c=$('#category').value
 let res=lex.filter(x=>(c==='Alle'||x.type===c)&&simplify([x.title,...x.aliases,x.text].join(' ')).includes(q)).sort((a,b)=>a.title.localeCompare(b.title,'de'))
 $('#results').innerHTML=`<p role="status">${res.length} Treffer</p><div class="grid">${res.map(e=>link('lexikon/'+e.id,tag(e.type)+`<h3>${e.title} ↗</h3>${e.period}`,'excerpt')).join('')}</div>`}
-function annotate(){
+function annotate(scope=app,skip=''){
  const names=new Map(lex.flatMap(e=>[e.title,...e.aliases].map(t=>[t,e.id])).filter(([t])=>t.length>=3))
- const words=[...names.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\function entry(e)'))
+ const words=[...names.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))
  const re=new RegExp('(?<![\\p{L}-])('+words.join('|')+')(?![\\p{L}-])','gu')
- for(const el of app.querySelectorAll('.paper p,.method p,.notice,.work p')){
+ for(const el of scope.querySelectorAll('.paper p,.method p,.notice,.work p,.investigate p,.pgBio p,.pgColumns p,.nside p,.winfo p')){
   const seen=new Set()
   for(const node of [...el.childNodes]){
    if(node.nodeType!==3)continue
    const frag=document.createDocumentFragment()
    let pos=0
    for(const hit of node.data.matchAll(re)){
-    const id=names.get(hit[0]);if(seen.has(id))continue
+    const id=names.get(hit[0]);if(seen.has(id)||id===skip||hit[0]==='Reichskanzler')continue
+    if(hit[0]==='Kollwitz'&&node.data.slice(0,hit.index).endsWith('Peter '))continue
+    if(el.closest('.pgBio,.pgColumns,.nside,.winfo,.investigate')&&pick(lex,id)?.type!=='Person'&&!el.closest('.paper'))continue
     seen.add(id)
     const a=document.createElement('a');a.textContent=hit[0];a.href='#lexikon/'+id;a.className='term'
     frag.append(node.data.slice(pos,hit.index),a);pos=hit.index+hit[0].length
@@ -68,6 +70,7 @@ function annotate(){
  }
 }
 function entry(e){let list=paths.filter(p=>p.topics.includes(e.title))
+if(e.type==='Person')return personDetail(e,list)
 return `<div class="actions"><button id="closeEntry">← Zurück</button>${link('lexikon','Alle Einträge')}</div>${e.id==='wilhelm-ii'?portrait('wilhelm','Wilhelm II., 1914'):e.id==='oeu'?portrait('joseph','Franz Joseph I., 1910'):faceThumb(e.id)}${tag(e.type+' · '+e.period)}<h2 id="entryTitle">${e.title}</h2><div class="stateFlags">${stateFlags(e.id)}</div><p>${e.text}</p>${stateFacts(e.id)}<p>${e.meaning}</p>${e.id==='reich'?'<div class="political">Deutsches Kaiserreich · 1914<span>Preußen · Bundesstaat des Reichs</span><span>Weitere Bundesstaaten</span><p>Die Farben der historischen Karte unterscheiden preußische Provinzen. Auch das Gebiet am Rhein gehörte zu Preußen. Das Königreich Bayern südlich davon gehörte zum Reich, lag aber außerhalb Preußens.</p><details open><summary>Preußen um 1900</summary><div tabindex="0" style="overflow:auto"><img style="display:block;width:100%;max-width:none;cursor:zoom-in" id="province" src="'+DATA.prussia+'" alt="Provinzen Preußens vom Rheinland bis Ostpreußen"></div><button id="enlarge">Karte vergrößern</button><p>Meyers Konversationslexikon, 5. Auflage (1893–97). Historische Orientierung vor 1914. <a href="#methode">Nachweis</a></p></details></div>':''}${e.id==='oeu'?'<small>Porträt von Franz Joseph I. · Die beiden Flaggen stehen für die Reichshälften.</small>':''}${relatedChapters(e.id)}<h3>Verknüpfte Einträge</h3>${e.links.map(chip).join(' ')}${list.map(p=>`<p>${link('weg/'+p.id,p.title+' →','primary')}</p>`).join('')}<h3>Belege</h3>${e.refs.map(passageLink).join(' ')||'<p>Ergänzendes Länderprofil außerhalb der neun ausgewählten Stellen.</p>'}<p>${external(e.url,'Zum Fachnachweis')}</p>${link('methode','Zur Methode und den Bildern')}`}
 const pref=matchMedia('(prefers-reduced-motion: reduce)')
 let loadPref=k=>{try{return localStorage.getItem('portal-'+k)==='1'}catch{return false}}
@@ -110,7 +113,7 @@ function render(){
  if(last.startsWith('atlas'))atlasCleanup()
  last=view
  const [v,x,y]=view.split('/')
- app.innerHTML=({start:opening,staaten:nations,kapitel:()=>chapterView(x),welt:()=>worldView(x),netz:()=>networkView(x),personen:()=>peopleView(),medien:creditsView,film:filmView,bibliothek:()=>archiveView(),werk:()=>work(book(x)),weg:()=>pathView(pick(paths,x)),stelle:()=>reader(loc(x)),vergleich:()=>compare(matchPassage(x)||loc('s70'),matchPassage(y)||loc('l33')),lexikon:()=>indexView(x==='flaggen'),atlas:()=>atlasView(x),methode:()=>head('Dokumentation','Quellen und Methode')+`<div class="method">${method}</div>`}[v]||opening)()
+ app.innerHTML=({start:opening,staaten:nations,kapitel:()=>chapterView(x),welt:()=>worldView(x),netz:()=>networkView(x),personen:()=>peopleView(x,y),medien:creditsView,film:filmView,bibliothek:()=>archiveView(),werk:()=>work(book(x)),weg:()=>pathView(pick(paths,x)),stelle:()=>reader(loc(x)),vergleich:()=>compare(matchPassage(x)||loc('s70'),matchPassage(y)||loc('l33')),lexikon:()=>indexView(x==='flaggen'),atlas:()=>atlasView(x),methode:()=>head('Dokumentation','Quellen und Methode')+`<div class="method">${method}</div>`}[v]||opening)()
  annotate()
  root.dataset.page=v
  if(v==='staaten')startFlags()
@@ -128,7 +131,7 @@ function render(){
  items=[...app.querySelectorAll('h1,h2,h3,p,.tag')].filter(el=>!el.closest('#flagStage,summary,button,svg,.stillText,#chrono'))
  }
  if(entity){if(!modal.open)opener=state.trigger?document.getElementById(state.trigger):opener
- modal.innerHTML=entry(entity);if(!modal.open)modal.showModal()
+ modal.innerHTML=entry(entity);annotate(modal,entity.id);if(!modal.open)modal.showModal()
  modal.scrollTop=0;$('#closeEntry').focus({preventScroll:true})}
  document.title=view==='start'?'Der Große Krieg · 1914 — 1918':(entity?.title||$('main h1')?.innerText||'Entdecken').replace(/\n/g,' ')+' · Der Große Krieg'
  fade()
