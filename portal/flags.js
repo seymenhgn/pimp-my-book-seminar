@@ -61,6 +61,7 @@ const css=`<style>
 @media print{#flagStage .windHit:after{display:none}}
 </style>`;
 const order=[11,12,1,13,5,6,14,2,8,3,4,10,9,15,7,16,17,18,19,20,21,22,23,24,25,26,27,28];
+window.stateFlags=id=>order.filter(i=>codes[i]===id).map(i=>'<span title="'+flagNames[i]+'">'+cloth(i)+'</span>').join('')
 window.flagList=()=>css+`<div class="flagDirectory">${order.map(i=>'<a href="#lexikon/'+codes[i]+'">'+cloth(i)+'<span>'+flagNames[i]+'</span></a>').join('')}</div>
 <details class="flagReferences"><summary>Auswahl und Herkunft der Flaggen</summary>
 <p>Die 28 Motive stehen für die 27 Kriegsparteien in <a target="_blank" rel="noopener" href="https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html">The World at War</a> der US-Gedenkkommission. Auch Menschen in Kolonien und Dominions waren betroffen und beteiligt. Ihre Perspektiven gehen in dieser Auswahl weitgehend verloren.</p>
