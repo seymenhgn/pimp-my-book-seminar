@@ -176,26 +176,26 @@ html[data-still] #motion .resume{display:block}
 html[data-still]{scroll-behavior:auto}
 html[data-still] #book .lid{--angle:0deg}
 html[data-still] #book:not(.open) .lid{transform:rotateY(0deg)}
-html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--lift:32px;--side:calc(-.78 * var(--drift));--zoom:.94;--early:-48px}
+html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(94px,12vw,176px);--lift:15px;--side:calc(-.78 * var(--drift));--zoom:.94;--early:-9vh}
 @media(min-width:901px) and (max-width:1090px){header nav{gap:12px;font-size:13px;margin:0 auto}header .bar{gap:8px}.brand{font-size:20px;gap:7px}}
-@media(max-width:600px){html{--drift:44px;--lift:20px;--early:-32px}#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
+@media(max-width:600px){html{--drift:64px;--lift:10px;--early:-8vh}#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
 @media(max-width:390px){.brand{font-size:17px}.brand svg{width:25px}#theme{padding:6px 8px;gap:5px}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @keyframes readingFlow{
  0%{opacity:0;translate:var(--side) var(--lift);scale:var(--zoom)}
- 6%{opacity:.64}
- 12%{opacity:1}
- 18%,79%{opacity:1;translate:0 0;scale:1}
- 86%{opacity:1}
- 92%{opacity:.54}
+ 7%{opacity:.55}
+ 19%{opacity:1}
+ 33%,65%{opacity:1;translate:0 0;scale:1}
+ 78%{opacity:1}
+ 93%{opacity:.42}
  100%{opacity:0;translate:calc(-1 * var(--side)) calc(-1 * var(--lift));scale:var(--zoom)}
 }
 @keyframes galleryFlow{
- 0%{opacity:0;translate:0 var(--drift);scale:.77;rotate:var(--lean,4deg)}
- 8%{opacity:.86}
- 13%{opacity:1}
- 20%,82%{opacity:1;translate:0 0;scale:1;rotate:0deg}
- 100%{opacity:0;translate:0 calc(-1 * var(--drift));scale:.82;rotate:calc(-1 * var(--lean,4deg))}
+ 0%{opacity:0;translate:0 var(--drift);scale:.66;rotate:var(--lean,6deg)}
+ 12%{opacity:.86}
+ 22%{opacity:1}
+ 35%,66%{opacity:1;translate:0 0;scale:1;rotate:0deg}
+ 100%{opacity:0;translate:0 calc(-1 * var(--drift));scale:.72;rotate:calc(-1 * var(--lean,6deg))}
 }
 @keyframes inkFlow{0%,2%{scale:0 1}19%,100%{scale:1 1}}
 @keyframes lineFlow{from{scale:0 1}20%,100%{scale:1 1}}
@@ -210,9 +210,9 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--l
  main :is(.hero,.labIntro)>small{transform-origin:center}
  @media(max-width:600px){main :is(h1,h2,.probe h3,#befund h3,#cohead){transform-origin:30% center}}
  
- main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--zoom:.86;--side:calc(-1 * var(--drift));--lift:24px}
+ main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--zoom:.8;--side:calc(-1 * var(--drift));--lift:12px}
  .pair>div:nth-child(even),.evidence article:nth-child(even),.split>div:nth-child(even),.story,.contextGrid>div:last-child{--side:var(--drift)}
- main :is(.sheet,.evidence article){--zoom:.89;--lift:40px}
+ main :is(.sheet,.evidence article){--zoom:.89;--lift:18px}
  #plates>a:nth-child(even){--lean:-4deg}
  @media(max-width:600px){main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--lift:14px}}
  
@@ -249,12 +249,41 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--l
 
 @media screen and (prefers-reduced-motion:no-preference){
  @supports not (animation-timeline:view()){
- html:not([data-still]) main :is( .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ){transition:opacity .35s ease,translate .62s cubic-bezier(.17,.8,.24,1),scale .62s ease-out}
+ html:not([data-still]) main :is( .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ){transition:opacity .35s ease,translate .84s cubic-bezier(.17,.8,.24,1),scale .84s ease-out}
  html:not([data-still]) main :is(.flowAbove,.flowBelow):not(:focus-within){opacity:0;translate:var(--side) var(--lift);scale:var(--zoom)}
  html:not([data-still]) main .flowAbove:not(:focus-within){translate:calc(-1 * var(--side)) calc(-1 * var(--lift))}
  }
 }
 @media print{main *{opacity:1!important;translate:none!important;animation:none!important}}
+
+/* Bildtafeln und historische Farben */
+.folio{display:grid;grid-template-columns:clamp(124px,15vw,184px) minmax(0,1fr) clamp(124px,15vw,184px);align-items:center;gap:4%;margin:0 auto 42px;text-align:center}
+.folio .probe,.folio .lead{margin:12px auto}.folio h2{margin-bottom:20px}
+.folio>div{min-width:0}.folio .probe p{margin-bottom:0}
+.cameo,.cameo:hover,html[data-theme=dark] .folio button.cameo:hover{background:none;color:var(--ink);border:0;display:grid;justify-items:center;gap:5px;padding:0;width:100%;font:13px/1.35 Arial}
+.cameo strong{font:normal clamp(17px,1.58vw,23px)/1.15 Georgia;margin-top:8px;letter-spacing:-.03em}
+.mount{width:93%;aspect-ratio:4/5;padding:6px;border:1px solid #ae9063;outline:1px solid #ae906384;outline-offset:3px;background:#dfcaa3;box-shadow:0 12px 24px #120e091c;border-radius:49% 49% 4px 4px;position:relative;display:grid;place-items:center;overflow:hidden;color:#483723}
+.mount img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:inherit;object-fit:cover;object-position:50% 20%;filter:sepia(.26) contrast(1.05)}
+.crest .mount img{object-fit:contain;filter:none;padding:10% 3% 3%}
+.cameo:hover .mount,.cameo:focus-visible .mount{outline-color:var(--red);box-shadow:0 0 0 5px #be8d4945}
+#rText>img{display:block;width:auto;max-width:100%;max-height:58vh;object-fit:contain;margin:0 auto;background:#ebdfc3}
+#credits{font-size:16px;line-height:1.75;padding-left:20px}
+#flags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:17px 0}
+#flags button{display:flex;align-items:center;text-align:left;gap:11px;padding:12px 9px;border:var(--line);font-size:14px;hyphens:auto}
+.ensign{width:39px;flex-shrink:0;display:inline-block;vertical-align:middle;box-shadow:0 1px 5px #0003;outline:1px solid #75757555}
+#halves{font:600 14px Arial;display:inline-flex;align-items:center;gap:10px}
+#flagInfo{margin:15px 0 20px;font-size:16px}#flagInfo summary{font:600 15px Arial}
+@media(max-width:1050px){#flags button{flex-direction:column;text-align:center;font-size:13px;gap:7px}.folio{gap:3%}}
+@media(max-width:740px){.folio{grid-template-columns:1fr 1fr;gap:18px 10px;margin-bottom:32px}.folio>div{grid-area:1/1/2/3}.folio .cameo{width:min(100%,152px);justify-self:center}.folio .mount{width:82%}#flags{grid-template-columns:repeat(2,minmax(0,1fr))}#flags button{flex-direction:row;text-align:left;gap:8px;padding:10px 6px}.ensign{width:30px}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still]) #flags button:hover .ensign{transform:translateY(-3px) rotate(-5deg)}
+ .ensign{transition:transform .28s}
+}
+main #spuren .flagTitle{animation:none}
+.folio h2{transform-origin:center!important}
+html:not([data-still]) main .folio h2{--side:calc(-.64 * var(--drift))}
+html:not([data-still]) main :is(.folio .lead,.folio .probe p){--side:calc(.5 * var(--drift))}
+@media(max-width:740px){#flags{scroll-margin-top:12px}.folio>div p{font-size:17px}}
 </style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Textvergleich</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><div class="readTools"><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button><button type="button" id="motion" aria-label="Scrollanimationen ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M4 8l4-4 4 4M4 16l4 4 4-4M16 7v10M20 7v10"/><path class="resume" d="M4 8l4-4 4 4M4 16l4 4 4-4M15 7l6 5-6 5Z"/></svg></button></div></div><div id="progress"></div></header>
 <main>
 <section id="quelle" class="wrap hero"><div><small>Digitale Quellenanalyse · USA, 1918</small>
@@ -267,7 +296,7 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--l
 <details><summary>Wer schrieb das Buch und für wen?</summary>
 <div class="contextGrid"><div><small>Die Autoren</small><p>Auf dem Titelblatt stellt sich McKinley als Geschichtsprofessor der University of Pennsylvania vor. Coulomb und Gerson arbeiteten in der Schulaufsicht von Philadelphia.</p><a data-p="1">Titelblatt · S. 1</a></div>
 <div><small>Das Ziel des Buchs</small><p>Auf Anregung des National Board for Historical Service entwickelten die Autoren aus einem Unterrichtsentwurf ein Schulbuch für die Klassen sieben und acht. Sie wollten ein gemeinsames nationales Verständnis des Krieges fördern.</p><a data-p="3">Vorwort · S. 3</a></div>
-<div><small>Der Rückblick</small><p>Der Copyrightvermerk nennt 1918. Als die Autoren ihre Erzählung abschlossen, kannten sie den Ausgang der Kämpfe. Was wussten die Beteiligten im Juli 1914 noch nicht?</p><a data-p="2">Copyright · S. 2</a><a data-p="151">Kriegsende · S. 151</a></div></div></details></section><section class="collection wrap"><h2>Das Schulbuch entdecken</h2><div class="row switches" id="filters"><button aria-pressed="true">Überblick</button><button aria-pressed="false">Kriegsjahre</button><button aria-pressed="false">Quellenkritik</button></div><div id="plates"></div></section><section id="krise" class="wrap chunk"><small>01 &nbsp; / &nbsp; Die These des Schulbuchs</small><h2>Wer ist hier „Deutschland“?</h2>
+<div><small>Der Rückblick</small><p>Der Copyrightvermerk nennt 1918. Als die Autoren ihre Erzählung abschlossen, kannten sie den Ausgang der Kämpfe. Was wussten die Beteiligten im Juli 1914 noch nicht?</p><a data-p="2">Copyright · S. 2</a><a data-p="151">Kriegsende · S. 151</a></div></div></details></section><section class="collection wrap"><h2>Das Schulbuch entdecken</h2><div class="row switches" id="filters"><button aria-pressed="true">Überblick</button><button aria-pressed="false">Kriegsjahre</button><button aria-pressed="false">Quellenkritik</button></div><div id="plates"></div></section><section id="krise" class="wrap chunk"><div class="folio"><div><small>01 &nbsp; / &nbsp; Die These des Schulbuchs</small><h2>Wer ist hier „Deutschland“?</h2><p>Das Kapitel nennt ein Land. Wer handelt in der Erzählung? Öffne die Bilder und vergleiche die Rollen des Kaisers und Preußens.</p></div></div>
 <div class="split"><div class="sheet"><small>Kapitel II &nbsp; · &nbsp; S. 27</small><blockquote lang="en">Why <mark>Germany</mark><br>Wanted War</blockquote><p>Warum <em>Deutschland</em> Krieg wollte</p><a data-p="27">Im Schulbuch prüfen</a></div>
 <div><p>Das Kapitel fragt nach den Gründen. Damit steht die Absicht schon fest. Im ersten Absatz geht es um deutsche Autoren, dann um Preußen und das Reich. Wo bleibt der Unterschied zwischen Regierung und Bevölkerung?</p>
 <p>Im Vorwort erklären die Autoren ihr Ziel. Schülerinnen und Schüler sollen die Bedeutung des Krieges aus amerikanischer Sicht verstehen. Auf <a data-p="74">Seite 74</a> legen sie Wilhelms öffentliche Rede über einen aufgezwungenen Krieg als Versuch der Regierung aus, die Bevölkerung zu überzeugen.</p>
@@ -279,7 +308,7 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--l
 <div class="labTools"><button id="translate" aria-pressed="false">Übersetzung zeigen</button><button id="interpret" aria-expanded="false" aria-controls="interpretation">Deutung zeigen</button></div>
 <div id="interpretation" hidden><small>Unsere Lesart</small><p id="argument"></p><small>Grenze des Befunds</small><p id="limit"></p></div>
 </div>
-<div class="probe"><small>Gegenprobe &nbsp; / &nbsp; Juli 1914</small><h3>Was lässt sich Wilhelm II. zuschreiben?</h3><p>Die Autoren sprechen von Deutschland. Zwei Dokumente zeigen, wie sich die Haltung eines einzelnen Beteiligten im Lauf des Monats lesen lässt. Achte darauf, wer jeweils spricht.</p></div>
+<div class="folio"><div class="probe"><small>Gegenprobe &nbsp; / &nbsp; Juli 1914</small><h3>Was lässt sich Wilhelm II. zuschreiben?</h3><p>Die Autoren sprechen von Deutschland. Zwei Dokumente zeigen, wie sich die Haltung eines einzelnen Beteiligten im Lauf des Monats lesen lässt. Achte darauf, wer jeweils spricht.</p></div></div>
 <div class="pair"><div><small>5. Juli &nbsp; / &nbsp; Botschafterbericht</small><h3>Rückendeckung für Wien</h3><p>Der österreichisch-ungarische Botschafter berichtet, Wilhelm II. habe ihm deutsche Unterstützung auch im Fall einer Eskalation mit Russland zugesichert. Wir lesen die Wiedergabe des Gesprächs durch einen Diplomaten.</p><a href="https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf">Bericht an Berchtold</a></div>
 <div><small>28. Juli &nbsp; / &nbsp; Schreiben Wilhelms II.</small><h3>Ein Ausweg mit Vorbehalt</h3><p>Nach der serbischen Antwort sieht der Kaiser keinen ausreichenden Kriegsgrund mehr. Als Garantie erwägt er dennoch eine vorübergehende Besetzung eines Teils Serbiens. Sein Vermittlungsvorschlag lässt also weiterhin Zwang zu.</p><a href="https://www.wilhelm-der-zweite.de/dokumente/julikrisehandschreiben.php">Transkription des Schreibens</a></div></div>
 <details><summary>Wie umstritten ist die Zusage vom 5. Juli?</summary><p>Der Historiker William Mulligan stellt zwei Lesarten gegenüber. Wollte die deutsche Führung eine Ausweitung des Konflikts oder glaubte sie, der Krieg ließe sich auf den Balkan begrenzen? Beide Deutungen müssen erklären, warum die Führung Wien selbst angesichts einer möglichen russischen Beteiligung unterstützte.</p><a href="https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2">Mulligans Einordnung lesen</a></details><div class="check"><h3>Welche Aussage würdest du vertreten?</h3><div class="row" id="answers"><button>Der Kaiser wollte den Weltkrieg.</button><button>Er lehnte jeden Krieg ab.</button><button>Er nahm ein Eskalationsrisiko in Kauf.</button></div><p id="reply" aria-live="polite">Wähle eine Lesart und prüfe sie an beiden Daten.</p></div></section>
@@ -326,7 +355,9 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--l
 <div id="card"><small id="date"></small><h3 id="name"></h3><p id="fact"></p><small>Blick ins Schulbuch</small><p id="reading"></p><div id="refs" class="row"></div></div></div>
 <div class="row foot"><button id="back" aria-label="Vorige Station">←</button><select id="jump" aria-label="Ereignis wählen"></select><button id="next" aria-label="Nächste Station">→</button></div>
 <p class="fine">Die Karte zeigt ungefähre Bezugsorte ohne historische Grenzen. Die Abstände und die Abspieldauer folgen der Auswahl, nicht der vergangenen Zeit.</p></div></div></section>
-<section class="wrap chunk" id="spuren"><small>03 &nbsp; / &nbsp; Wortspuren</small><h2>Wer bekommt Raum?</h2><p class="lead">Wie oft nennen die Autoren Deutschland in den fünf Jahreskapiteln? Vergleiche die Wortzahlen mit der Wortwahl auf S. 72–74. Die Julikrise steht im vorangehenden Kapitel und zählt hier nicht mit. Häufigkeit allein sagt nichts über Schuld aus.</p>
+<section class="wrap chunk" id="spuren"><div class="folio"><div><small>03 &nbsp; / &nbsp; Wortspuren</small><h2>Wer bekommt Raum?</h2><p class="lead">Wie oft nennen die Autoren Deutschland in den fünf Jahreskapiteln? Vergleiche die Wortzahlen mit der Wortwahl auf S. 72–74. Die Julikrise steht im vorangehenden Kapitel und zählt hier nicht mit. Häufigkeit allein sagt nichts über Schuld aus.</p></div></div>
+<small class="flagTitle">Länder im Schulbuch · Flagge wählen</small><div id="flags" role="group" aria-label="Länder für die Wortanalyse"></div>
+<details id="flagInfo"><summary>Welche Flaggen sind zu sehen?</summary><p>Die zehn Schaltflächen wählen die Ländernamen der Wortanalyse aus. Die eigenen Zeichnungen zeigen vereinfachte historische Flaggen in einem einheitlichen Format. Für Russland ist die Trikolore der Zarenzeit zu sehen, für Italien der Schild des Hauses Savoyen und für die USA die Flagge mit 48 Sternen. Die Motive zeigen keine Bündniszugehörigkeit.</p><a id="halves" data-p="72"></a><p>Für die Doppelmonarchie stehen hier die schwarz-gelben Farben des Hauses Habsburg und die ungarische Trikolore nebeneinander. Die gemeinsame Handelsflagge galt der Schifffahrt. Öffne über die beiden Flaggen die Buchstelle zur Kriegserklärung an Serbien.</p></details>
 <div class="row controls"><select id="word" aria-label="Suchbegriff"><optgroup id="countries" label="Länder"></optgroup><optgroup id="people" label="Personen"></optgroup></select><div class="row" id="scale"><button aria-pressed="true">Treffer</button><button aria-pressed="false">Je 1.000 Wörter</button></div></div>
 <div class="split"><div id="bars"></div><div><small id="metric"></small><h3 id="finding"></h3><p id="note"></p><a id="inspect">Kapitel öffnen</a></div></div>
 <div class="connections"><small>Gemeinsame Nennungen</small><h3 id="cohead"></h3><div class="row" id="pairType" role="group" aria-label="Gemeinsame Nennungen nach Kategorie"><button aria-pressed="true">Länder</button><button aria-pressed="false">Personen</button></div><div id="network"></div><p id="joint"></p><div id="examples" class="row"></div><details id="pairHelp"><summary>Wie lese ich die Zahlen?</summary><p>Die Zahl gibt an, in wie vielen Textabschnitten beide Begriffe vorkommen. Eine gemeinsame Nennung kann auch in einer Schulaufgabe stehen. Sie allein belegt weder persönlichen Kontakt noch politische Nähe.</p><p>Die Seitenangabe führt zum Beginn des Abschnitts. Beginnen mehrere Abschnitte auf derselben Seite, erscheint der Link nur einmal.</p><p>Für das Osmanische Reich steht hier „Ottoman Empire“. Im englischen Buch zählen wir die Schreibweise „Turkey“.</p></details></div><details><summary>Alle Messwerte und Zählweise</summary><p>Grundlage sind die Kapitel VIII bis XII einschließlich Überschriften, Aufgaben und Bildtexten der verlinkten HTML-Transkription. Seitenmarken und Linkmarkierungen wurden entfernt. Die Anzeige „Ottoman Empire“ steht für die Suchform „Turkey“ (Osmanisches Reich). Gezählt wurden exakte englische Namen ohne Beachtung der Großschreibung. Für gemeinsame Nennungen dient je eine Textzeile der ausgelesenen Webfassung als Einheit. Sie entspricht meist einem Absatz, kann aber auch eine Überschrift oder Aufgabe sein. Pro Einheit wird ein Paar nur einmal gezählt. Ein Adjektiv wie <em>German</em> zählt bei <em>Germany</em> nicht mit. Die Bezugsgröße sind Folgen aus A–Z mit optionalen inneren Apostrophen. Dadurch können Aussprachehilfen und Trennungen das Ergebnis beeinflussen.</p><div id="table"></div><button id="csv">Daten als CSV speichern ↓</button></details>
@@ -337,7 +368,7 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--l
 <section id="methode" class="wrap chunk rule"><small>05 &nbsp; / &nbsp; Quellen und Methode</small><h2>Was lässt sich belegen?</h2>
 <details open><summary>Eine Hauptquelle und ihre Grenzen</summary><p>Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson, <cite>A School History of the Great War</cite>, Copyrightvermerk 1918. <a data-p="1">Project Gutenberg, Nr. 17211</a>. Die Seitenangaben folgen den Druckseitenmarkierungen der digitalen Ausgabe. Das Vorwort verweist auf einen Entwurf für den Unterricht vom August 1918. Die Erzählung reicht bis zum Waffenstillstand.</p><p>Für die Geschichte der US-amerikanischen Schulbildung ist das Buch eine Primärquelle. Es zeigt, welche Deutung diese Autoren vermitteln wollten. Ihre Schilderung der Julikrise entstand im Rückblick. Die vier Textpaare sind gezielt ausgewählt. Eckige Auslassungszeichen markieren Kürzungen. Die Übersetzungen sind Arbeitshilfen. Wie die Schülerinnen und Schüler darauf reagierten, bleibt offen.</p></details>
 <details><summary>Wie unabhängig ist die Chronik?</summary><p>Auf <a data-p="181">S. 181</a> geben die Autoren an, die Chronik nach der <em>War Cyclopedia</em> des US-amerikanischen Committee on Public Information bearbeitet zu haben. Ereignisse mit besonderer Bedeutung für die USA sind laut Einleitung kursiv gesetzt. Der Leseraum gibt diese Hervorhebung nicht wieder. Die Chronik zeigt eine weitere Auswahl innerhalb des Buchs. Für die Überprüfung eines Beschlusses vom 5. Juli braucht es zusätzliche Dokumente.</p></details><details><summary>Zusätzliche Belege und Forschungsstand</summary><p>Für die Julikrise dienen die beiden oben verlinkten Dokumente als Gegenprobe. Der zweite Link führt auf eine kaiserfreundliche Seite. Herangezogen wird das transkribierte Schreiben, dessen Kommentierung ist davon zu trennen. Zur Einordnung siehe William Mulligan, <a href="https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2">Germany’s Blank Cheque to Austria-Hungary</a>, 1914–1918-online. Zur zeitlichen Eingrenzung von Verdun siehe <a href="https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916">Deutsches Historisches Museum, LeMO</a>.</p></details>
-<details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karten und der Einband sind eigene schematische Gestaltungen. Die Übersicht zeigt Bezugsorte. Der Film ergänzt sie um schematische Frontverläufe und kennzeichnet die beiden Kartenstände des Buches.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
+<details><summary>Porträts, Wappen und Flaggen</summary><p>Die Bilder ergänzen die Quelle. Sie stammen aus Wikimedia Commons und werden beim Seitenaufruf von dort geladen. Die Randbilder zeigen Ausschnitte. Ein Klick öffnet das ganze Motiv mit Nachweis. Die Namenslinks führen zur jeweiligen Dateiseite.</p><ul id="credits"></ul><p>Die Flaggen sind eigene vereinfachte Zeichnungen. Sie beziehen sich auf die Länder der Wortanalyse und die beiden Reichshälften Österreich-Ungarns.</p></details><details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karten und der Einband sind eigene schematische Gestaltungen. Die Übersicht zeigt Bezugsorte. Der Film ergänzt sie um schematische Frontverläufe und kennzeichnet die beiden Kartenstände des Buches.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
 </section></main><footer class="wrap bar rule"><span>Pimp my Book · Digital Humanities</span><a href="#quelle">Nach oben ↑</a></footer><dialog id="reader" aria-labelledby="readerTitle">
 <div class="rTop"><div><small id="rTag">Quellenleser</small><h2 id="readerTitle">Beleg</h2></div><button id="rClose" autofocus aria-label="Leseraum schließen">×</button></div>
 <div class="rTools" id="rTools"><button id="rPrev" aria-label="Vorige Druckseite">←</button><form id="rGo"><label>Seite <input id="rNum" type="number" min="1" max="192" required aria-label="Druckseite"></label> / 192 <button>Los</button></form><button id="rNext" aria-label="Nächste Druckseite">→</button><button id="rSize" aria-label="Große Schrift" aria-pressed="false">A+</button></div>
@@ -537,7 +568,7 @@ const motion=$('motion');
 function adjustHeader(){
  const height=Math.ceil(bar.getBoundingClientRect().height);
  root.style.setProperty('--bar-height',(height+12)+'px');
- root.style.setProperty('--cut',height-(innerWidth<=600?24:28)+'px');
+ root.style.setProperty('--cut',height-Math.round(innerHeight*.065)+'px');
 }
 new ResizeObserver(adjustHeader).observe(bar);adjustHeader();
 function scrollMode(off){
@@ -564,7 +595,7 @@ if(!CSS.supports('animation-timeline:view()')&&'IntersectionObserver' in window)
      e.target.classList.toggle('flowAbove',!e.isIntersecting&&above);
      e.target.classList.toggle('flowBelow',!e.isIntersecting&&!above);
    }
- },{rootMargin:'28px 0px 55px 0px'});
+ },{rootMargin:'75px 0px 120px 0px'});
  function registerFlow(node){
    if(node.nodeType!==1)return;
    if(node.matches(targets))watch.observe(node);
@@ -783,8 +814,58 @@ let normalized=false;
 terms.slice(1).forEach((t,i)=>$(isPerson(i+1)?'people':'countries').append(new Option(t,i+1)));
 $('word').value=7;
 pp.forEach((p,i)=>{const a=document.createElement('a');a.innerHTML=(1914+i)+'<span><u></u></span><b></b>';link(a,p);$('bars').append(a)});
+
+const portraits=[["Wilhelm II.","Deutscher Kaiser","Atelier T. H. Voigt, Postkarte, 1914. Aufnahme vermutlich von Wilhelm Hatzig.","Als deutscher Kaiser war Wilhelm II. zugleich König von Preußen. Wo unterscheiden die Autoren zwischen dem Kaiser, der Regierung und der Bevölkerung?",74,"https://upload.wikimedia.org/wikipedia/commons/b/b1/Kaiser_Wilhelm2.jpg","https://commons.wikimedia.org/wiki/File%3AKaiser_Wilhelm2.jpg",""],["Preußen","Historisches Wappen","© David Liuzzo, 2010. Nutzung mit Namensnennung.","Der gekrönte Adler mit dem Monogramm FR gehört zum preußischen Wappen. Die moderne Zeichnung zeigt eine historische Form. Auf der Buchseite wechseln die Autoren zwischen Preußen und dem Deutschen Reich.",27,"https://upload.wikimedia.org/wikipedia/commons/7/78/Wappen_Preu%C3%9Fen.png","https://commons.wikimedia.org/wiki/File%3AWappen_Preu%C3%9Fen.png",""],["Franz Joseph I.","Kaiser von Österreich","Carl Pietzner, 1910.","Franz Joseph war auch König von Ungarn. Im Bericht vom 5. Juli geht es um die Unterstützung für Wien. Achte beim Lesen darauf, wann das Schulbuch Österreich als handelnde Einheit bezeichnet.",70,"https://upload.wikimedia.org/wikipedia/commons/0/05/Franz_Joseph_I_of_Austria.1910.jpg","https://commons.wikimedia.org/wiki/File%3AFranz_Joseph_I_of_Austria.1910.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Franz_Joseph_I_of_Austria.1910.jpg/500px-Franz_Joseph_I_of_Austria.1910.jpg"],["Nikolaus II.","Zar von Russland","Fotograf unbekannt, 1912.","Wie begründen die Autoren die russische Mobilmachung? Unterscheide zwischen den Absichten, die sie Russland zuschreiben, und einer persönlichen Aussage des Zaren.",73,"https://upload.wikimedia.org/wikipedia/commons/1/14/Nicholas_II%2C_Russian_Emperor.jpg","https://commons.wikimedia.org/wiki/File%3ANicholas_II%2C_Russian_Emperor.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Nicholas_II%2C_Russian_Emperor.jpg/500px-Nicholas_II%2C_Russian_Emperor.jpg"],["Woodrow Wilson","US-Präsident","Harris & Ewing, 1919. Library of Congress, Ausschnitt.","Das Porträt entstand nach dem Waffenstillstand. Wie stellen die Autoren den amerikanischen Kriegseintritt dar? Vergleiche die Rolle des Präsidenten mit der Bezeichnung „United States“.",132,"https://upload.wikimedia.org/wikipedia/commons/6/6b/Thomas_Woodrow_Wilson%2C_Harris_%26_Ewing_bw_photo_portrait%2C_1919_cropped.jpg","https://commons.wikimedia.org/wiki/File%3AThomas_Woodrow_Wilson%2C_Harris_%26_Ewing_bw_photo_portrait%2C_1919_cropped.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Thomas_Woodrow_Wilson%2C_Harris_%26_Ewing_bw_photo_portrait%2C_1919_cropped.jpg/500px-Thomas_Woodrow_Wilson%2C_Harris_%26_Ewing_bw_photo_portrait%2C_1919_cropped.jpg"],["Ferdinand Foch","Französischer Marschall","P. J. Gallois & Cie, 1918. Bibliothèque nationale du Luxembourg.","Das Buch nennt Foch im Zusammenhang mit der gemeinsamen Führung der alliierten Truppen. Was erfährt man durch die bloße Häufigkeit seines Namens über seine Rolle?",145,"https://upload.wikimedia.org/wikipedia/commons/7/70/Portrait_du_Mar%C3%A9chal_Ferdinand_Foch_1918_%283271%29.jpg","https://commons.wikimedia.org/wiki/File%3APortrait_du_Mar%C3%A9chal_Ferdinand_Foch_1918_%283271%29.jpg",""]];
+function plateImage(i,full=false){
+ const [title,,,,,src,,thumb]=portraits[i],img=new Image();
+ img.alt=title;img.referrerPolicy='no-referrer';img.decoding='async';
+ const sources=[...new Set([!full&&thumb,src,thumb,src.replace('upload.wikimedia.org/wikipedia/commons/','upload.wikimedia.org/wikipedia/commons/thumb/')+'/500px-'+src.split('/').pop()].filter(Boolean))];
+ img.onerror=()=>{if(sources.length)img.src=sources.shift();else img.replaceWith(document.createTextNode('Bild nicht verfügbar'))};
+ img.src=sources.shift();return img;
+}
+function openPlate(i){
+ const [title,role,credit,note,p,,url]=portraits[i];
+ stop();pauseFilm();pageNo=0;ctx={};$('rTools').hidden=true;$('rError').hidden=true;
+ $('rTag').textContent='Bildarchiv · '+role;$('readerTitle').textContent=title;
+ $('rType').textContent='Ergänzende Abbildung';$('rStatus').textContent='';
+ $('rText').lang='de';$('rText').replaceChildren(plateImage(i,true));
+ info('Zum Schulbuch',note);make('rContext','Buchseite '+p+' lesen',()=>goPage(p));
+ $('rCredit').textContent=credit+' Wikimedia Commons. '+(i===1?'':'Historisches Bild, unabhängig vom Schulbuch ausgewählt.');
+ $('rOriginal').href=url;sheet.showModal();$('rScroll').scrollTop=0;
+}
+function portrait(i){
+ const [title,role]=portraits[i],b=document.createElement('button');
+ b.className='cameo'+(i===1?' crest':'');b.setAttribute('aria-label',title+' · Bild ansehen');b.setAttribute('aria-haspopup','dialog');
+ b.innerHTML='<span class="mount"></span><strong>'+title+'</strong><span>'+role+'</span>';
+ b.firstChild.append(plateImage(i));b.onclick=()=>openPlate(i);return b;
+}
+document.querySelectorAll('.folio').forEach((el,i)=>{el.prepend(portrait(i*2));el.append(portrait(i*2+1))});
+portraits.forEach(([title,,credit,,,url],i)=>{
+ const li=document.createElement('li'),a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,' · '+credit);$('credits').append(li)
+});
+const flagNames=['','Deutsches Reich','Frankreich','Russland','Belgien','Osmanisches Reich','Serbien','USA','Großbritannien','Italien','Japan','Österreich','Ungarn'];
+function ensign(i){
+ const red='#bb2332',blue='#16386e',white='#fffdf4',black='#161619',gold='#ffd046',green='#13754b';
+ const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+ const bands=(colors,v=false)=>colors.map((c,j)=>v?rect(j*90/colors.length,0,90/colors.length,60,c):rect(0,j*60/colors.length,90,60/colors.length,c)).join('');
+ const star=(x,y,r)=>'<polygon fill="white" points="'+Array.from({length:10},(_,k)=>[x+Math.sin(k*Math.PI/5)*r*(k%2?.39:1),y-Math.cos(k*Math.PI/5)*r*(k%2?.39:1)].join(',')).join(' ')+'"/>';
+ const signs=['',bands([black,white,red]),bands([blue,white,red],true),bands([white,blue,red]),bands([black,gold,red],true),
+ rect(0,0,90,60,red)+'<circle cx="34" cy="30" r="16" fill="white"/><circle cx="39" cy="30" r="13" fill="'+red+'"/>'+star(55,30,8),
+ bands([red,blue,white]),bands(Array.from({length:13},(_,n)=>n%2?white:red))+rect(0,0,39,60*7/13,blue)+Array.from({length:48},(_,k)=>star(2.5+k%8*4.85,2.7+Math.floor(k/8)*5.35,2.1)).join(''),
+ rect(0,0,90,60,blue)+'<path d="M0 0L90 60M90 0L0 60" stroke="white" stroke-width="12"/><path d="M0 0L45 30V35L0 5ZM90 60L45 30V25L90 55ZM90 0L45 30H38L83 0ZM0 60L45 30H52L7 60Z" fill="'+red+'"/><path d="M0 30H90M45 0V60" stroke="white" stroke-width="19"/><path d="M0 30H90M45 0V60" stroke="'+red+'" stroke-width="11"/>',
+ bands([green,white,red],true)+'<path d="M34 17H56V34Q56 42 45 45Q34 42 34 34Z" fill="'+red+'" stroke="'+blue+'" stroke-width="2"/><path d="M36 29H54M45 19V43" stroke="white" stroke-width="5"/>',
+ rect(0,0,90,60,white)+'<circle cx="44" cy="30" r="18" fill="'+red+'"/>',bands([black,gold]),bands([red,white,green])];
+ return '<svg class="ensign" viewBox="0 0 90 60" aria-hidden="true">'+signs[i]+'</svg>';
+}
+for(let i=1;i<=10;i++){
+ const b=make('flags','',()=>{$('word').value=i;plot();if(innerWidth<741)$('flags').scrollIntoView({block:'start'})});
+ b.innerHTML=ensign(i)+'<span>'+flagNames[i]+'</span>';
+}
+$('halves').innerHTML=ensign(11)+' Österreich &nbsp; '+ensign(12)+' Ungarn';
+
 function plot(){
  const col=+$('word').value,values=matrix.map(r=>normalized?r[col]*1000/r[0]:r[col]),peak=Math.max(...values),i=values.indexOf(peak);
+ group('flags',col-1);
  const fmt=v=>v.toLocaleString('de-DE',{maximumFractionDigits:2});
  [...$('bars').children].forEach((a,j)=>{a.querySelector('u').style.width=values[j]*100/peak+'%';a.querySelector('b').textContent=fmt(values[j]);a.classList.toggle('peak',values[j]===peak);a.title='Jahreskapitel '+(1914+j)+' öffnen'});
  $('metric').textContent=terms[col]+' · '+(normalized?'je 1.000 Wörter':'absolute Treffer');
