@@ -34,8 +34,12 @@ return `<section class="cinema stillText">
 </div>
 <div class="reel"><div class="reelstep"><button data-reel="-1" aria-label="Vorheriges Foto">←</button><button data-reel="1" aria-label="Nächstes Foto">→</button></div><div id="caption" aria-live="polite"></div>${link('kapitel','Alle 10 Kapitel &nbsp; ↗','allchap')}</div>
 </section>
-<div class="foyer"><div>${tag('Ausstellung erkunden')}<h2>Wer entschied im Juli 1914?</h2><p>Verfolge die Nachrichten zwischen Wien, Berlin und Belgrad. Wechsle vom diplomatischen Netzwerk zum Gesprächsbericht.</p>${link('netz','Verbindungen verfolgen →','gold')}</div>
-<a class="previewGraph" href="#netz" aria-label="Zur Mindmap"><svg viewBox="0 0 500 260" stroke="currentColor" fill="none" stroke-dasharray="4 5"><path d="M50 125Q120 235 241 65T450 170M50 125Q270 310 450 170M240 65L300 210"/></svg>${['franz-joseph','wilhelm-ii','nikolaus'].map(faceThumb).join('')}</a></div>
+<div class="foyer julyIntro"><div>${tag('Die Julikrise · 1914')}<h2>Wer entschied im Juli 1914?</h2><p>Was versprach Wilhelm II. dem Botschafter aus Wien? Verfolge, wie sich die Krise von der Zusage in Berlin bis zur Mobilmachung in Russland zuspitzte.</p>${link('netz','Julikrise erkunden →','gold')}</div>
+<ol class="julyFaces" aria-label="Drei Stationen der Julikrise und ihre Staatsoberhäupter">${[
+ ['wilhelm-ii','5. Juli','Deutscher Kaiser','Berlin sagt Wien Unterstützung zu'],
+ ['franz-joseph','28. Juli','Kaiser von Österreich und König von Ungarn','Wien erklärt Serbien den Krieg'],
+ ['nikolaus','30. Juli','Russischer Zar','Der Zar ordnet die Generalmobilmachung an']
+].map(([id,day,role,event])=>`<li><a href="#lexikon/${id}" aria-label="Profil öffnen · ${pick(lex,id).title}"><span class="julyDay">${day}</span><span class="julyPhoto">${faceThumb(id)}</span><span class="julyBio"><strong>${pick(lex,id).title}</strong><small>${role}</small></span><span class="julyEvent">${event}</span></a></li>`).join('')}</ol></div>
 <div class="band">${tag('Drei Wege zum Quellenvergleich')}${pathCards()}</div>`}
 function chapterView(id){
  const c=chapters[+id-1]

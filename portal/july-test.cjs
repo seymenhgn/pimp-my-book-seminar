@@ -1,0 +1,21 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{const b=await chromium.launch({channel:'chrome'})
+try{for(const width of [998,390,320,768,960,1440,1920]){
+const p=await b.newPage({viewport:{width,height:940},reducedMotion:'reduce'})
+p.setDefaultTimeout(2500)
+await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
+const f=p.locator('.julyIntro')
+await f.evaluate(el=>el.scrollIntoView({block:'center'}))
+await p.waitForTimeout(140)
+await f.screenshot({path:'../portal-screenshots/'+width+'-juli.jpg',quality:90})
+assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+for(const id of ['wilhelm-ii','franz-joseph','nikolaus']){
+await f.locator('a[href="#lexikon/'+id+'"]').click()
+await p.locator('dialog[open]').waitFor()
+await p.keyboard.press('Escape')
+await p.locator('dialog[open]').waitFor({state:'hidden'})
+}
+await f.locator('a[href="#netz"]').click()
+await p.locator('#nn').waitFor()
+console.log(width,'ok');await p.close()
+}}finally{await b.close()}})()
