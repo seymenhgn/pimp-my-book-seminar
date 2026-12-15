@@ -1,0 +1,315 @@
+[
+  {
+    "id": 1,
+    "title": "Europa vor 1914",
+    "question": "War ein Weltkrieg unvermeidbar?",
+    "intro": "Stell dir vor, du liest einen geheimen Vertrag. In welchem Fall müssen zwei Regierungen gemeinsam handeln?",
+    "source": "Zweibund, 7. Oktober 1879",
+    "locator": "Artikel I und II · englische Fassung",
+    "creator": "Deutsches Reich und Österreich-Ungarn",
+    "url": "https://avalon.law.yale.edu/19th_century/dualalli.asp",
+    "observation": "Bei einem russischen Angriff auf einen der beiden Partner soll der andere helfen. Bei einem Angriff durch eine andere Macht hängt die Pflicht zur Hilfe davon ab, ob Russland diese unterstützt.",
+    "task": "Welche Bedingung steht ausdrücklich in Artikel I?",
+    "options": [
+      "Eine außenpolitische Krise auf dem Balkan",
+      "Ein russischer Angriff auf einen Vertragspartner",
+      "Ein Bündnispartner erklärt selbst den Krieg"
+    ],
+    "correct": 1,
+    "feedback": "Lies den Satz vom angreifenden Staat her. Das Wort Angriff grenzt den Fall ein, in dem beide gemeinsam handeln sollen.",
+    "answer": "Bündnisse verknüpften Konflikte. Zugleich blieb unsicher, ob die Partner tatsächlich eingreifen würden. Diese Unsicherheit konnte die Bereitschaft erhöhen, ein Risiko einzugehen. Eine Kette automatischer Kriegseintritte lässt sich aus dem Vertrag nicht ableiten.",
+    "debate": "Wann konnte ein Bündnis abschrecken, wann seinen Mitgliedern das Gefühl geben, sie könnten mehr riskieren?",
+    "research": "Günther Kronenbitter · Alliance System 1914",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2022/12/ams/955084/pdf/1914-1918-Online-alliance_system_1914-2019-08-15.pdf#page=1",
+    "terms": [
+      "reich",
+      "oeu",
+      "ru"
+    ],
+    "passages": [
+      "b5"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Sarajevo",
+    "question": "Wie wurde aus einem Attentat eine Staatskrise?",
+    "intro": "Gavrilo Princip erschoss Franz Ferdinand und Sophie am 28. Juni 1914 in Sarajevo. Einen Monat später erklärte Wien Serbien den Krieg. Was geschah dazwischen?",
+    "source": "Penfields Telegramm aus Wien, 28. Juli 1914",
+    "locator": "FRUS 1914, Supplement, Dokument 35 · File 763.72/14",
+    "creator": "Österreichisch-ungarische Regierung, übermittelt durch US-Botschafter Frederic Penfield",
+    "url": "https://history.state.gov/historicaldocuments/frus1914Supp/d35",
+    "observation": "Die Regierung in Wien erinnert an ihre Forderungen vom 23. Juli und an die Frist von 48 Stunden. Sie beurteilt die serbische Antwort als unzureichend und stellt den Krieg als notwendig dar.",
+    "task": "Wessen Urteil über die serbische Antwort liest du?",
+    "options": [
+      "Das der Regierung in Wien",
+      "Das des amerikanischen Botschafters",
+      "Das einer internationalen Untersuchungskommission"
+    ],
+    "correct": 0,
+    "feedback": "Penfield leitet auf Wunsch des Außenministers eine Erklärung weiter. Absender des Telegramms und Urheber der Rechtfertigung sind hier verschiedene Akteure.",
+    "answer": "Wien machte die Verantwortung für das Attentat zur zwischenstaatlichen Frage. Die Forderungen an Serbien, die kurze Frist und die Entscheidung, die Antwort abzulehnen, verschärften die Krise. In den Hauptstädten anderer Mächte begann ein Ringen um Vermittlung und Rückendeckung.",
+    "debate": "Welche Alternativen verschwinden, wenn eine Regierung ihren Entschluss als notwendig präsentiert? Prüfe dazu auch die serbische Antwort.",
+    "research": "1914–1918 Online · July Crisis 1914",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/1059461/pdf/1914-1918-Online-july_crisis_1914-2018-09-20-V1.1.pdf#page=9",
+    "terms": [
+      "serbien",
+      "oeu",
+      "julikrise"
+    ],
+    "passages": [
+      "s70",
+      "b5"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Julikrise",
+    "question": "Wer wollte welchen Krieg?",
+    "intro": "Am 5. Juli berichtet ein Botschafter aus Berlin nach Wien. Drei Texte greifen denselben Tag später auf. Achte auf den Unterschied zwischen einer Zusage und einer Absicht.",
+    "source": "Bericht an Leopold Graf von Berchtold",
+    "locator": "5. Juli 1914 · GHDI, PDF S. 1, Abschnitt nach dem Mittagessen",
+    "creator": "Ladislaus Graf von Szögyény-Marich",
+    "url": "https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf",
+    "observation": "Der Botschafter berichtet, Wilhelm II. habe ihm die Unterstützung Deutschlands zugesichert. Zugleich erwähnt er eine noch ausstehende Rücksprache mit dem Reichskanzler.",
+    "task": "Welche Aussage trägt der Bericht am besten?",
+    "options": [
+      "Der Reichskanzler hatte bereits persönlich zugestimmt.",
+      "Eine Konferenz beschloss an diesem Tag einen Weltkrieg.",
+      "Der Botschafter verstand die Äußerung des Kaisers als Rückendeckung."
+    ],
+    "correct": 2,
+    "feedback": "Der Bericht hält fest, was der Diplomat nach Wien meldete. Auch ein Gesprächsteilnehmer wählt aus, wie er ein Gespräch wiedergibt.",
+    "answer": "Die Zusage stärkte in Wien diejenigen, die gegen Serbien vorgehen wollten. Die deutsche Führung nahm das Risiko einer Ausweitung in Kauf. Aus dieser Quelle allein lässt sich ein gezielter Wunsch nach einem europäischen Krieg nicht ableiten.",
+    "debate": "Sollte die deutsche Zusage Russland abschrecken und den Konflikt begrenzen oder eine Eskalation ermöglichen? Vergleiche den zeitnahen Bericht mit Lichnowskys späterer Darstellung.",
+    "research": "William Mulligan · Germany’s Blank Cheque to Austria-Hungary",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959036/pdf/1914-1918-Online-germanys_blank_cheque_to_austria-hungary-2015-07-01.pdf#page=1",
+    "terms": [
+      "wilhelm-ii",
+      "szoegyeny",
+      "lichnowsky",
+      "blankoscheck"
+    ],
+    "passages": [
+      "b5",
+      "l33",
+      "s70",
+      "s181"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Kriegsausbruch",
+    "question": "Wer rechnete mit einem kurzen Krieg?",
+    "intro": "Eine Prognose von 1914 und eine Erklärung von 1918 können ähnlich klingen. Welche von beiden liegt vor dir?",
+    "source": "A School History of the Great War",
+    "locator": "S. 77 · Kapitel VIII, German Plan of Attack",
+    "creator": "Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson",
+    "url": "https://www.gutenberg.org/cache/epub/17211/pg17211-images.html",
+    "observation": "Die Autoren schreiben 1918, die deutsche Planung habe einen schnellen Erfolg in Frankreich vorausgesetzt. Für die russische Mobilmachung habe man mehr Zeit veranschlagt.",
+    "task": "Welche Frage kann diese Stelle unmittelbar beantworten?",
+    "options": [
+      "Was erwarteten alle Familien im August 1914?",
+      "Wie erklärten die Autoren rückblickend den Zeitdruck der deutschen Planung?",
+      "Wie lange glaubte ein einzelner Soldat, von zu Hause fort zu sein?"
+    ],
+    "correct": 1,
+    "feedback": "Wer die Quelle datiert und ihre Verfasser benennt, erkennt die Reichweite der Aussage. Die Stimmen der Familien und der Soldaten fehlen.",
+    "answer": "Die Hoffnung auf eine rasche Entscheidung konnte sich aus dem engen Zeitfenster der Planung speisen. Eine schnelle Entscheidung im Westen und ein kurzer Gesamtkrieg sind aber zwei verschiedene Erwartungen. Die Forschung bezweifelt eine allgemein geteilte Illusion vom kurzen Krieg.",
+    "debate": "Was bräuchtest du, um zwischen persönlicher Hoffnung, öffentlicher Zuversicht und ernsthafter Prognose zu unterscheiden?",
+    "research": "David Morgan-Owen · Imagined War",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/article/imagined-war/?format=pdf#page=1",
+    "terms": [
+      "reich",
+      "fr",
+      "ru"
+    ],
+    "passages": []
+  },
+  {
+    "id": 5,
+    "title": "Stellungskrieg",
+    "question": "Warum erstarrte die Westfront?",
+    "intro": "Auf der Landkarte bleiben zwei Linien fast am selben Ort. Wie viel Veränderung kann eine Karte verbergen?",
+    "source": "A School History of the Great War",
+    "locator": "S. 82 · Kapitel VIII, Trench Warfare",
+    "creator": "Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson",
+    "url": "https://www.gutenberg.org/cache/epub/17211/pg17211-images.html",
+    "observation": "Die Autoren beschreiben gegenüberliegende Stellungssysteme zwischen Küste und Schweizer Grenze. Manche Abschnitte änderten ihre Lage über Jahre kaum.",
+    "task": "Auf welchen Raum bezieht sich die Aussage über die fast unveränderte Lage?",
+    "options": [
+      "Auf Teile der Westfront",
+      "Auf alle Kriegsschauplätze",
+      "Auf die gesamte Westfront ohne Ausnahme"
+    ],
+    "correct": 0,
+    "feedback": "Die Autoren schränken ihre Beobachtung räumlich ein. Ein Blick auf die anderen Schauplätze macht diese Einschränkung wichtig.",
+    "answer": "Im Herbst 1914 konnte keine Seite im Westen eine Entscheidung erzwingen. Mit der Ausdehnung der zusammenhängenden Front und dem Ausbau der Stellungen wurde der Stillstand dauerhaft. Hinter kleinen Verschiebungen auf der Karte konnten schwere Verluste und massive Zerstörung stehen.",
+    "debate": "Was verändert sich an der Erzählung vom Stillstand, wenn wir statt der Frontlinie die Erfahrungen der Verwundeten betrachten?",
+    "research": "Jonathan Krause · Western Front",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959252/pdf/1914-1918-Online-western_front-2015-11-11.pdf#page=1",
+    "terms": [
+      "fr",
+      "be",
+      "krankenpflege"
+    ],
+    "passages": [
+      "t93"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Globaler Krieg",
+    "question": "Warum kämpften Menschen aus aller Welt?",
+    "intro": "Ein Soldat aus Britisch-Indien schreibt an einen Freund in Indien. In seiner Erklärung für den Dienst spielt eine lange Beziehung eine Rolle.",
+    "source": "Feldpost von Jan Phuman Singh",
+    "locator": "Dezember 1915 · British Library, IOR MSS EUR F 143/86, Brief 30 · englische Transkription",
+    "creator": "Jan Phuman Singh, 31st Punjabis, den 47th Sikhs zugeteilt",
+    "url": "https://www.nationalarchives.gov.uk/education/resources/loyalty-dissent/praising-government/",
+    "observation": "Der Schreiber erinnert daran, seit achtzehn Jahren vom Kaiser versorgt worden zu sein. Daraus leitet er die Pflicht ab, sich jetzt loyal zu zeigen.",
+    "task": "Was zeigt diese Selbstauskunft?",
+    "options": [
+      "Die Haltung aller Menschen in Britisch-Indien",
+      "Die Bedingungen sämtlicher Anwerbungen von 1914 bis 1918",
+      "Wie der Schreiber seine eigene Loyalität vor einem Freund begründet"
+    ],
+    "correct": 2,
+    "feedback": "Die englische Wiedergabe vermittelt die Stimme eines einzelnen Soldaten. Seine Wortwahl beantwortet eine andere Frage als eine Statistik zur Rekrutierung.",
+    "answer": "Imperien bezogen ihre Kolonien und deren Bevölkerung in den Krieg ein. Im britisch-indischen Heer konnten Loyalität und Einkommen zusammenwirken. Gegen Kriegsende übten Behörden in Indien zunehmend Druck aus, um weitere Männer zu rekrutieren.",
+    "debate": "Wie lässt sich über Freiwilligkeit sprechen, wenn der Militärdienst zugleich ein Auskommen für die Familie sicherte? Suche eine Stimme, die Singh widersprechen würde.",
+    "research": "1914–1918 Online · Non-European Soldiers",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/article/non-european-soldiers/?format=pdf#page=4",
+    "terms": [
+      "gb"
+    ],
+    "passages": []
+  },
+  {
+    "id": 7,
+    "title": "Heimatfront",
+    "question": "Wie veränderte der Krieg den Alltag?",
+    "intro": "Ein Mann im Krankenhaus sieht seit Monaten vor allem eine Mauer. Welche Veränderung könnte ihm ein Stück Alltag zurückgeben?",
+    "source": "A Diary Without Dates",
+    "locator": "S. 92–93 · Gespräch über Mr. Wicks, London 1918",
+    "creator": "Enid Bagnold",
+    "url": "https://www.gutenberg.org/cache/epub/31124/pg31124-images.html",
+    "observation": "Die Erzählerin schlägt vor, das Bett zu drehen. Der Patient könnte dann die Straßenbahnen sehen und am Verkehrsaufkommen den Rhythmus der Woche erkennen.",
+    "task": "Welche Information bleibt offen?",
+    "options": [
+      "Was die Erzählerin vorschlägt",
+      "Ob der Patient selbst die Wirkung genauso einschätzt",
+      "Was vor dem Fenster vorbeifährt"
+    ],
+    "correct": 1,
+    "feedback": "Das Gespräch macht den Vorschlag der Erzählerin hörbar. Eine Antwort von Mr. Wicks auf diesen Vorschlag fehlt in der Passage.",
+    "answer": "Der Krieg veränderte auch die Arbeit von Frauen in Großbritannien und Irland. Viele übernahmen Aufgaben in der Versorgung Verwundeter. In Bagnolds Szene geht es um Aufmerksamkeit für den Einzelnen. Das US-Schulbuch stellt dagegen die spätere berufliche Selbstständigkeit in den Mittelpunkt.",
+    "debate": "Wie verändert sich das Bild guter Fürsorge, wenn die Betroffenen selbst sprechen? Die beiden Bücher schildern verschiedene Länder und Situationen.",
+    "research": "1914–1918 Online · Women’s Mobilization for War (Great Britain and Ireland)",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/pdf/1914-1918-Online-womens_mobilization_for_war_great_britain_and_ireland-2014-10-08.pdf#page=6",
+    "terms": [
+      "bagnold",
+      "krankenpflege",
+      "rehabilitation"
+    ],
+    "passages": [
+      "t93",
+      "s169"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Kriegsende",
+    "question": "Warum verloren die Mittelmächte?",
+    "intro": "Wann endeten die Kämpfe? Und warum konnten die Mittelmächte den Krieg nicht länger fortsetzen? Die beiden Fragen verlangen unterschiedliche Quellen.",
+    "source": "Waffenstillstand mit Deutschland, 11. November 1918",
+    "locator": "Artikel I · FRUS, Paris Peace Conference 1919, Band II, Dokument 1",
+    "creator": "Vertreter der Alliierten und der deutschen Regierung",
+    "url": "https://history.state.gov/historicaldocuments/frus1919Parisv02/d1",
+    "observation": "Die Parteien vereinbaren, die Kämpfe an Land und in der Luft sechs Stunden nach der Unterzeichnung einzustellen.",
+    "task": "Wofür ist dieser Artikel ein unmittelbarer Beleg?",
+    "options": [
+      "Für den vereinbarten Zeitpunkt der Einstellung der Kämpfe",
+      "Für die Stimmung in allen Armeen",
+      "Für die Gründe des Zusammenbruchs Österreich-Ungarns"
+    ],
+    "correct": 0,
+    "feedback": "Artikel I trifft eine verbindliche Regelung. Für die Erklärung der Niederlage müssen wir über den Vertrag hinausblicken.",
+    "answer": "Die militärischen Niederlagen des Jahres 1918 trafen auf Hunger und Kriegsmüdigkeit. In Österreich-Ungarn zerfiel zugleich der politische Zusammenhalt. Die Niederlage hatte in jedem verbündeten Staat eine eigene Vorgeschichte. Der 11. November betrifft hier das Abkommen mit Deutschland.",
+    "debate": "Welches Gewicht hatten militärische und gesellschaftliche Erschöpfung jeweils? Vergleiche zunächst, wie unterschiedlich das Schulbuch dasselbe Abkommen bezeichnet.",
+    "research": "Graydon A. Tunstall · The Military Collapse of the Central Powers",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959268/pdf/1914-1918-Online-the_military_collapse_of_the_central_powers-2015-04-30.pdf#page=1",
+    "terms": [
+      "waffenstillstand",
+      "kapitulation",
+      "reich",
+      "oeu"
+    ],
+    "passages": [
+      "v1",
+      "s151",
+      "s189"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Nachkriegsordnung",
+    "question": "Was blieb vom alten Europa?",
+    "intro": "Eine Grenze wird als Folge von Ortsnamen und Entfernungen beschrieben. Welche politischen Veränderungen stecken in diesem Text?",
+    "source": "Friedensvertrag von Versailles, 28. Juni 1919",
+    "locator": "Teil III, Abschnitt VIII, Artikel 87 · englische Fassung",
+    "creator": "Vertragsparteien von Versailles",
+    "url": "https://avalon.law.yale.edu/Imt/partiii.asp",
+    "observation": "Deutschland erkennt die Unabhängigkeit Polens an und verzichtet zugunsten Polens auf Rechte an näher bezeichneten Gebieten. Für die Beschreibung verweist der Vertrag auch auf andere Artikel.",
+    "task": "Welche Schlussfolgerung lässt der Wortlaut zu?",
+    "options": [
+      "Jeder Grenzabschnitt war von allen Anwohnern gebilligt worden.",
+      "Polen entstand erst durch die deutsche Unterschrift unter den Vertrag.",
+      "Der Vertrag regelt, welche Rechte Deutschland gegenüber Polen aufgibt."
+    ],
+    "correct": 2,
+    "feedback": "Eine Anerkennung ist von der Entstehung eines Staates zu unterscheiden. Auch die Zustimmung der Bevölkerung lässt sich aus einem Vertragstext allein nicht ablesen.",
+    "answer": "Mit dem Ende der Imperien wurden Staaten und Grenzen neu geordnet. Polen hatte seine Unabhängigkeit bereits 1918 wiedererlangt. An seiner Westgrenze wirkten lokale Konflikte und die internationale Friedenskonferenz zusammen.",
+    "debate": "Welche Rolle spielte das Selbstbestimmungsrecht in mehrsprachigen Regionen? Vergleiche die Linien des Vertrags mit den Lebensräumen der Menschen.",
+    "research": "1914–1918 Online · Polish-German Border Conflict",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/article/polish-german-border-conflict/?format=pdf#page=3",
+    "terms": [
+      "reich",
+      "waffenstillstand"
+    ],
+    "passages": [
+      "v1"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Erinnerung",
+    "question": "Wer prägte das Bild vom Krieg?",
+    "intro": "Eine Schulaufgabe kann schon vor der ersten Antwort festlegen, wonach eine Klasse suchen soll.",
+    "source": "A School History of the Great War",
+    "locator": "S. 76 · Kapitel VII, Suggestions for Study, Aufgabe 7",
+    "creator": "Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson",
+    "url": "https://www.gutenberg.org/cache/epub/17211/pg17211-images.html",
+    "observation": "Die Aufgabe lenkt den Blick auf die Friedensbemühungen der britischen Regierung. Bei Österreich, Russland, Frankreich und Deutschland sollen die Lernenden jeweils die Haltung erklären.",
+    "task": "Woran erkennt man die Lenkung der Aufmerksamkeit?",
+    "options": [
+      "An einem Protokoll der Antworten aus der Klasse",
+      "An den unterschiedlichen Arbeitsaufträgen für die Regierungen",
+      "An der Zahl verkaufter Exemplare"
+    ],
+    "correct": 1,
+    "feedback": "Der Vergleich der Aufträge zeigt, dass für Großbritannien bereits eine positive Handlung benannt wird. Wie die Klasse reagierte, bleibt offen.",
+    "answer": "Schulbuchautoren prägten Erinnerung durch Auswahl, Wortwahl und Fragen. In den USA bemühten sich auch staatliche Stellen, die Themen des Unterrichts zu beeinflussen. Daraus allein folgt keine direkte Anweisung für dieses konkrete Buch.",
+    "debate": "Wie würdest du Aufgabe 7 so umformulieren, dass für alle Regierungen dieselben Fragen gelten? Vergleiche deine Fassung mit der Darstellung vom 5. Juli.",
+    "research": "1914–1918 Online · Propaganda at Home (USA)",
+    "researchUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959801/pdf/1914-1918-Online-propaganda_at_home_usa-2014-10-08.pdf#page=5",
+    "terms": [
+      "usa",
+      "gb",
+      "julikrise"
+    ],
+    "passages": [
+      "s70",
+      "s181"
+    ]
+  }
+]
