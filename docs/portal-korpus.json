@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "checked": "2026-12-15",
+  "sources": [
+    {
+      "id": "schule",
+      "title": "A School History of the Great War",
+      "creator": "Albert E. McKinley, Charles A. Coulomb, Armand J. Gerson",
+      "edition": "US-Schulbuch, Copyright 1918, Project Gutenberg 17211",
+      "url": "https://www.gutenberg.org/cache/epub/17211/pg17211-images.html",
+      "limit": "Lehrabsicht und Auswahl untersuchen. Kapitel und Chronik hängen zusammen. Die Reaktion der Klasse bleibt unbekannt.",
+      "language": "en",
+      "use": "paraphrase-only"
+    },
+    {
+      "id": "london",
+      "title": "My Mission to London, 1912–1914",
+      "creator": "Karl Max Fürst von Lichnowsky",
+      "edition": "Englische Übersetzung, New York, George H. Doran, Vorwort Gilbert Murray, Project Gutenberg 39457",
+      "url": "https://www.gutenberg.org/cache/epub/39457/pg39457-images.html",
+      "limit": "Laut Vorwort im August 1916 verfasst. Der Autor berichtet nachträglich über den 5. Juli. Übersetzung und Vorwort getrennt behandeln.",
+      "language": "en",
+      "use": "paraphrase-only"
+    },
+    {
+      "id": "tagebuch",
+      "title": "A Diary Without Dates",
+      "creator": "Enid Bagnold",
+      "edition": "London, William Heinemann, 1918, Project Gutenberg 31124",
+      "url": "https://www.gutenberg.org/cache/epub/31124/pg31124-images.html",
+      "limit": "Literarisch gestaltete Krankenhausszene. Die Erzählerin deutet einen Patienten. Seine eigene Einschätzung und der genaue Tag bleiben offen.",
+      "language": "en",
+      "use": "paraphrase-only"
+    },
+    {
+      "id": "bericht",
+      "title": "Bericht an Leopold Graf von Berchtold",
+      "creator": "Ladislaus Graf von Szögyény-Marich",
+      "edition": "Berlin, 5. Juli 1914, German History in Documents and Images",
+      "url": "https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/der-blankoscheck-ladislaus-graf-von-szoegyeny-marich-berlin-an-leopold-graf-von-berchtold-5-juli-1914.pdf",
+      "limit": "Der Botschafter berichtet nach Wien, wie er Wilhelm II. verstanden hat. Die redaktionelle Einführung steht außerhalb des Berichts.",
+      "language": "de",
+      "use": "paraphrase-only"
+    },
+    {
+      "id": "vertrag",
+      "title": "Terms of the Armistice With Germany",
+      "creator": "Waffenstillstandsparteien",
+      "edition": "11. November 1918, FRUS, Paris Peace Conference 1919, Bd. II, Dok. 1",
+      "url": "https://history.state.gov/historicaldocuments/frus1919Parisv02/d1",
+      "limit": "Englischer Editionstext. Eine Vertragsbestimmung regelt Handlungen. Sie erklärt die Wahrnehmung in der Öffentlichkeit nur begrenzt.",
+      "language": "en",
+      "use": "paraphrase-only"
+    }
+  ],
+  "passages": [
+    {
+      "id": "s70",
+      "source": "schule",
+      "locator": "S. 70, The Decision for War",
+      "summary": "Das Kapitel vermutet einen Beschluss gegen Serbien. Es verbindet eine sprachliche Einschränkung mit einem sehr bestimmten Urteil."
+    },
+    {
+      "id": "s181",
+      "source": "schule",
+      "locator": "S. 181, 5. Juli",
+      "summary": "Die Chronik nennt eine Konferenz in Potsdam und verweist zurück auf Seite 70. Was bleibt von der Unsicherheit des Kapitels?"
+    },
+    {
+      "id": "l33",
+      "source": "london",
+      "locator": "S. 33, nach der Rückkehr aus Schlesien",
+      "summary": "Lichnowsky schreibt, er habe erst später von der Zustimmung erfahren. Er verweist auf ein österreichisches Protokoll."
+    },
+    {
+      "id": "b5",
+      "source": "bericht",
+      "locator": "PDF S. 1, Abschnitt nach dem Déjeuner",
+      "summary": "Der Botschafter schildert eine Zusage deutscher Unterstützung. Er erwähnt auch die noch ausstehende Rücksprache mit dem Reichskanzler."
+    },
+    {
+      "id": "s169",
+      "source": "schule",
+      "locator": "S. 169, The Care of the Wounded",
+      "summary": "Die Autoren sehen die Nation in der Pflicht, Verwundeten eine neue berufliche Perspektive zu eröffnen."
+    },
+    {
+      "id": "t93",
+      "source": "tagebuch",
+      "locator": "S. 92–93, Mr. Wicks und das Fenster",
+      "summary": "Die Erzählerin schlägt vor, das Bett zu drehen. Der Patient könnte dann Straßenbahnen beobachten und am wechselnden Verkehr die Wochentage erkennen."
+    },
+    {
+      "id": "s151",
+      "source": "schule",
+      "locator": "S. 151, 11. November",
+      "summary": "Das Kapitel deutet die Bedingungen als praktisch gleichbedeutend mit einer Kapitulation."
+    },
+    {
+      "id": "s189",
+      "source": "schule",
+      "locator": "S. 189, 11. November",
+      "summary": "Die Chronik meldet die Unterzeichnung und bezeichnet das Geschehen ohne Einschränkung als Kapitulation."
+    },
+    {
+      "id": "v1",
+      "source": "vertrag",
+      "locator": "Art. I",
+      "summary": "Die Bestimmung sieht die Einstellung der Kampfhandlungen zu Land und in der Luft sechs Stunden nach der Unterzeichnung vor."
+    }
+  ],
+  "paths": [
+    {
+      "id": "juli",
+      "title": "Was wusste wer am 5. Juli 1914?",
+      "passages": [
+        "s70",
+        "s181",
+        "l33",
+        "b5"
+      ],
+      "topics": [
+        "Wilhelm II.",
+        "Deutsches Kaiserreich",
+        "Österreich-Ungarn",
+        "Serbien",
+        "Blankoscheck",
+        "Julikrise",
+        "Lichnowsky",
+        "Szögyény-Marich"
+      ],
+      "question": "Welche Aussage betrifft eine Unterstützungszusage und welche einen Beschluss zum Krieg? Prüfe, wer beim Gespräch anwesend war."
+    },
+    {
+      "id": "pflege",
+      "title": "Was heißt es, für Verwundete zu sorgen?",
+      "passages": [
+        "s169",
+        "t93"
+      ],
+      "topics": [
+        "Enid Bagnold",
+        "Krankenpflege",
+        "Rehabilitation"
+      ],
+      "question": "Woran misst das Schulbuch gelungene Hilfe? Was würde sich für Mr. Wicks schon heute ändern? Die beiden Texte beschreiben unterschiedliche Einrichtungen und Länder."
+    },
+    {
+      "id": "november",
+      "title": "Was endete am 11. November 1918?",
+      "passages": [
+        "s151",
+        "s189",
+        "v1"
+      ],
+      "topics": [
+        "Waffenstillstand",
+        "Kapitulation",
+        "Deutsches Kaiserreich"
+      ],
+      "question": "Welche Aussage kannst du mit Artikel I belegen? Markiere die zusätzliche Wertung der Schulbuchautoren."
+    }
+  ]
+}
