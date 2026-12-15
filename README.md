@@ -6,7 +6,9 @@ Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my 
 
 [Konzept und Abnahme](docs/Quellenportal.md) · [Quellenkorpus](docs/portal-korpus.json) · [Startauftrag für Codex](docs/Portal-Codex.md)
 
-Die neue Fassung ist konzipiert. Drei Bücher und zwei Dokumente erschließen die Julikrise, den Alltag Verwundeter und den Waffenstillstand. Die bisherige Website bleibt während der Entwicklung erreichbar.
+[Lokale Vorschau](portal/Vorschau.html) · [Start und Prüfbericht](portal/README.md) · [Bildprotokoll](portal/Bildprotokoll.html)
+
+Auf dem Branch `feature/quellenportal` ist die eigenständige Arbeitsfassung verfügbar. Drei Bücher und zwei Dokumente erschließen die Julikrise, den Alltag Verwundeter und den Waffenstillstand. Die bisherige Website bleibt während der Entwicklung erreichbar.
 
 ## Wer wollte diesen Krieg?
 
