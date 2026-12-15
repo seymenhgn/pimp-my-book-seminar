@@ -1,12 +1,12 @@
 # Pimp my Book Seminar
 
-Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my Book**. Der aktuelle Arbeitsstand liegt auf dem Branch `main`.
+Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my Book**. Die immersive Arbeitsfassung liegt auf dem Branch `feature/immersive-quellenportal`.
 
 ## Der Große Krieg – Ein digitales Quellenportal
 
 [Konzept und Abnahme](docs/Quellenportal.md) · [Quellenkorpus](docs/portal-korpus.json) · [Startauftrag für Codex](docs/Portal-Codex.md)
 
-[Lokale Vorschau](portal/Vorschau.html) · [Start und Prüfbericht](portal/README.md) · [Bildprotokoll](portal/Bildprotokoll.html)
+[Lokale Vorschau](portal/Vorschau.html) · [Start und Prüfbericht](portal/README.md) · [Bildprotokoll](portal/Bildprotokoll.html) · [Quellenmatrix](portal/Quellenmatrix.md) · [Medienbericht](portal/Medienbericht.md)
 
 Auf dem Branch `feature/quellenportal` ist die eigenständige Arbeitsfassung verfügbar. Drei Bücher und zwei Dokumente erschließen die Julikrise, den Alltag Verwundeter und den Waffenstillstand. Die bisherige Website bleibt während der Entwicklung erreichbar.
 

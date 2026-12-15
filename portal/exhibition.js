@@ -33,8 +33,9 @@ function chapterView(id){
  <div class="negative">${link('medien/'+c.id,`${photo(c.id).title} · ${photo(c.id).year} ↗`)}</div>
  <div class="investigate"><div>${tag(era[c.id-1]+'  /  '+c.title)}<p class="summary">${c.intro}</p><div class="chips">${c.terms.map(chip).join('')}</div>
  ${c.id===3?`<h3>Vier Stimmen zum 5. Juli</h3>${link('weg/juli','Bericht, Erinnerung und Schulbuch vergleichen →')}<p>${link('vergleich/b5/l33','Bericht und Rückblick nebeneinander ↗')}</p>`:''}
+ ${c.id===6?`<h3>Brief oder Tagebuch?</h3><p>Singhs Brief konnte kontrolliert werden. Was schreibt ein Soldat, der seine Gedanken für sich behält?</p>${link("vergleich/k6/jerusalem","Singh und Turjman vergleichen →")}`:''}
  ${c.passages.length?`<h3>Im Leseraum</h3>${c.passages.map(passageLink).join(' ')}`:''}</div>
- <article class="paper">${tag('Quellenprobe · eigene Zusammenfassung')}<h2>${c.source}</h2><small>${c.creator} · ${c.locator}</small><p>${c.observation}</p>${external(c.url,'Fundstelle in der Edition')}<p>${link('vergleich/k'+c.id+'/'+(c.id===3?'l33':c.id===7?'s169':c.id===8?'s151':'k3'),'Mit einer anderen Stelle vergleichen →','readLink')}</p>
+ <article class="paper">${tag('Quellenprobe · eigene Zusammenfassung')}<h2>${c.source}</h2><small>${c.creator} · ${c.locator}</small><p>${c.observation}</p>${external(c.url,'Fundstelle in der Edition')}<p>${link('vergleich/k'+c.id+'/'+(c.id===6?'jerusalem':c.id===3?'l33':c.id===7?'s169':c.id===8?'s151':'k3'),'Mit einer anderen Stelle vergleichen →','readLink')}</p>
  <h3>${c.task}</h3><div class="answers">${c.options.map((o,i)=>`<button data-answer="${i}" aria-pressed="false">${String.fromCharCode(65+i)} &nbsp; ${o}</button>`).join('')}</div><p role="status" id="feedback"></p>
  <details id="reason"><summary>Antwort und offene Fragen</summary><p>${c.answer}</p><p><em>${c.debate}</em></p>${external(c.researchUrl,c.research)}</details></article></div>
  <div class="actions band">${link('kapitel','← Kapitelübersicht')}${c.id<10?link('kapitel/'+(c.id+1),'Weiter zu '+chapters[c.id].title+' →','gold'):link('bibliothek','Im Archiv weiterforschen →','gold')}</div>`

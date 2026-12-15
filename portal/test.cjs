@@ -12,7 +12,7 @@ const passages = {
 }
 const pages = [
   'start','kapitel',...Array.from({length:10},(_,i)=>'kapitel/'+(i+1)),'welt','netz','personen','medien','film','staaten','lexikon/flaggen','bibliothek', 'werk/schule', 'weg/juli', 'weg/pflege', 'weg/november',
-  'vergleich/s70/l33', 'vergleich/s169/t93', 'vergleich/s151/v1',
+  'vergleich/k6/jerusalem','vergleich/s70/l33', 'vergleich/s169/t93', 'vergleich/s151/v1',
   'lexikon', 'lexikon/wilhelm-ii', 'atlas', 'methode',
   ...Object.keys(passages).map(id => 'stelle/' + id)
 ]
@@ -60,7 +60,8 @@ async function run(browser, width) {
       }))
       if (overflow > 1) fail('Horizontales Überlaufen um ' + overflow + 'px')
       if (content.includes('\uFFFD') || content.includes('undefined')) fail('Fehler im sichtbaren Text')
-      if (/^(stelle|vergleich)\//.test(hash)) {
+      if(hash==='vergleich/k6/jerusalem'){if(!content.includes('Turjman')||!content.includes('Singh'))fail('Jerusalem fehlt')}
+      else if (/^(stelle|vergleich)\//.test(hash)) {
         for (const id of hash.split('/').slice(1)) {
           if (!content.includes(passages[id])) fail('Fundstelle fehlt ' + id)
         }

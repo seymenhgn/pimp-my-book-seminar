@@ -1,12 +1,28 @@
-# Der Große Krieg – Ein digitales Quellenportal
+# Der Große Krieg · Interaktive Ausstellung
 
-Lokale Arbeitsfassung · 15. Dezember 2026 · [Konzept](../docs/Quellenportal.md) · [Bildprotokoll](Bildprotokoll.html)
+[Vorschau öffnen](Vorschau.html) · [Bildprotokoll](Bildprotokoll.html) · [Quellenmatrix](Quellenmatrix.md) · [Forschungscheck](Forschungscheck.md) · [Medien und Rechte](Medienbericht.md)
 
-## Einstieg
+Die HTML-Datei herunterladen und im Browser öffnen. Die Ausstellung funktioniert lokal ohne Internet. Externe Editionen, Forschungsaufsätze und Kataloge benötigen eine Verbindung.
 
-[Vorschau.html](Vorschau.html) herunterladen und im Browser öffnen. Auf GitHub wird zunächst der Quelltext angezeigt. Alle Kernfunktionen arbeiten offline. Die Nachweise zu Originalausgaben und Fachliteratur benötigen eine Internetverbindung. Keine Veröffentlichung und kein Zugriff auf den öffentlichen Webauftritt erforderlich.
+## Ein Rundgang in zehn Minuten
 
-**Seminarrundgang**. Die schwarz-weiß-rote Flagge über dem Buch öffnet den Eintrag zum Reich. Die Karte von Preußen zeigt die Provinzen vor 1914. Über Wilhelm II. und die Frage zum 5. Juli gelangt man zu vier Textstellen. Erst den Bericht aus Berlin lesen, dann mit Lichnowsky vergleichen. Wer hat das Gespräch selbst geführt? Zurück führt zum Quellenweg. Zum Schluss die Chronik neben das Schulbuchkapitel stellen. Derselbe Verweis kann in zwei Textsorten unterschiedlich sicher klingen.
+1. Über „Geschichte entdecken“ nach Sarajevo gehen. Wer bewertet in Penfields Telegramm die Antwort Serbiens?
+2. Unter „Julikrise“ den 5. Juli auswählen. Die Linien unterscheiden zeitliche Folge, Entscheidungen und Deutungen. Auf kleinen Bildschirmen zeigt „Übersicht“ das gesamte Netz.
+3. Im dritten Kapitel den Bericht aus Berlin neben Lichnowskys Rückblick legen. Wer konnte das Gespräch selbst beobachten?
+4. In Kapitel 06 Feldpost mit der historischen Auswertung eines Tagebuchs vergleichen. Welche Rolle spielen Adressaten und Zensur?
+5. Im Archiv das Titelblatt des Schulbuchs ansehen. In welchen historischen Moment fällt seine Veröffentlichung?
+
+## Gestaltungsentscheidung
+
+Die frühere Buchansicht rückte die Edition in den Mittelpunkt. Vor der ersten Frage standen viele gleichwertige Navigationsziele. Für den Einstieg wurden drei Ansätze nach denselben Kriterien abgewogen. Die Einschätzung ist redaktionell, eine Nutzungsstudie steht aus.
+
+| Einstieg | Atmosphäre | Orientierung | Wissenschaftlicher Nutzen | Aufwand | Zugänglichkeit |
+|---|---|---|---|---|---|
+| Lesetisch | Nähe zum Druck | Werk zuerst | Herkunft sofort sichtbar | gering | kleine Schrift im Scan |
+| Atlas | räumlicher Überblick | viele Ebenen | Vergleiche über Zeit und Raum, Gefahr falscher Grenzgenauigkeit | hoch | benötigt Textalternative |
+| Foto und Leitfrage | konkrete menschliche Situation | ein Haupteinstieg | datierte Aufnahmen mit Nachweis, mögliche Entkontextualisierung | mittel | ohne Ton nutzbar, Bewegung pausierbar |
+
+Die Fotofassung eröffnet die Ausstellung. Das Bild ist datiert, da es aus einem anderen Kriegsjahr stammen kann als das Ereignis der Leitfrage. Zehn Kapitel, Personen, Lexikon, Flaggen, Weltkarte, Kartenfilm, Archiv und Filmkritik erschließen unterschiedliche Perspektiven. Auf dem Lesetisch stehen das Buch und seine Überlieferung im Mittelpunkt.
 
 ## Entwickeln
 
@@ -33,12 +49,16 @@ Für die Weiterentwicklung mit Live-Vorschau dient npm run dev. Die statische Au
 - [Anwendung](app.js), [Atlas](atlas.js), [Flaggen](flags.js) und [Gestaltung](style.css) werden beim Build über [Astro](src/pages/index.astro) eingebunden. Kuratierte Texte werden als HTML gerendert. Nur redaktionell kontrollierte Inhalte importieren. Keine Eingaben aus Fremdquellen als HTML übernehmen.
 - [Prüfung](src/validate.ts) kontrolliert IDs, Fundstellen, Themen, Flaggenziele und die Prüfsummen der zugelassenen Bilder. Neue Bilder erst in [Methode](method.html) dokumentieren, dann in die Freigabeliste eintragen. Angaben zu Herkunft und Vereinfachungen der Flaggen und Karten stehen zusätzlich im jeweiligen Bereich.
 
-## Prüfbericht
 
-- Astro-Build mit Node 24.22.3 erfolgreich. Chrome unter Windows, 22 Ansichten jeweils bei 320, 390, 768 und 1440 CSS-Pixeln. [Browserprüfung](test.cjs) umfasst neun Stellen, drei Vergleichspaare, den Flaggenrundgang, Tastatur, Zurück, Escape, Fokus, Hell/Dunkel, reduzierte Bewegung, Druckansicht und horizontales Überlaufen. Die mobile Navigation wurde nach Sichtprüfung korrigiert und erneut getestet.
-- Separater Offline-Test mit der lokalen Datei. 28 Flaggen führen zu 27 Staaten. Karte auf 1250 Pixel vergrößert, Buch geöffnet, zwei Direktlinks im Lesetext gefunden. Vergleich t93 und s169 sowie Suche nach William II mit Rückkehr zum Suchbegriff geprüft.
-- 17 Atlasstationen und neun Szenen im Modul bei 320 Pixeln durchgeschaltet. Das Bildprotokoll zeigt sechs Ausschnitte des Browserlaufs. Keine Untersuchung des Lernerfolgs.
+## Prüfbericht vom 15. Dezember 2026
 
-## Vor einer Freigabe
+Astro 5.16.6 mit Node 24.22.3 erzeugte eine statische Einzeldatei. Datenprüfung im Build und [Browserprüfung](test.cjs) mit Chrome unter Windows bestanden. Direkter Aufruf der lokalen Vorschau mit 41 Routen bei 320, 390, 768, 1440, 1920 und 2560 CSS-Pixeln, insgesamt 246 Aufrufe. Geprüft wurden unter anderem horizontales Überlaufen, JavaScript-Fehler, Rückmeldung in allen zehn Kapiteln, Filmstart und Pause, Vergleich Singh und Turjman, Tastaturbedienung einzelner Schalter, Verlauf, reduzierte Bewegung und Direktaufruf. Die Druckprüfung kontrolliert die Sichtbarkeit des Inhalts.
 
-Originalstellen einschließlich der Seitenmarken, Sprecher, Fachnachweise und historischen Flaggenformen redaktionell gegenprüfen. Einige Fachportale beschränken automatisierte Zugriffe. Frontskizzen mit datierten Karten abgleichen. Eine osmanische und eine außereuropäische Eigenperspektive ergänzen. Das Korpus enthält eigene Zusammenfassungen. Eine Freigabe fremder Volltexte oder Übersetzungen wurde nicht vorausgesetzt. Für eine Veröffentlichung zusätzlich Browser außerhalb von Chrome, echte Mobilgeräte, Screenreader, Druckausgabe und Kontraste prüfen. Die Wortstatistik der alten Einzelfassung bleibt im ursprünglichen Untersuchungskontext verfügbar.
+Die unabhängige Sichtprüfung ergab zu kleine Knotenbeschriftungen auf schmalen Geräten. Nach der Korrektur startet das Netz dort vergrößert. Die Kartenlegende weist auf heutige Küsten und die zwei statischen Grenzskizzen hin. Startseite, Weltkarte, Netz und Lesetisch wurden anschließend in der [Bildübersicht](Bilder/Rundblick.jpg) gesichtet.
+
+## Offene Arbeiten
+
+- Die Karte rekonstruiert keine flächendeckenden historischen Staatsgebiete. Die Ebene der Kriegsparteien bleibt auf Ende 1915 fixiert. Grenzen, Frontverläufe, Flaggenvarianten und die noch lückenhaften Staatsprofile fachlich prüfen und erweitern.
+- Vergleichstexte sind redaktionelle Paraphrasen. Die neun Kernstellen, Übersetzungen und die übrigen Editionen einzeln gegenprüfen. Ein direkt ediertes osmanisches Selbstzeugnis sowie weitere afrikanische, russische und kindliche Perspektiven fehlen.
+- Bildrechte und Herkunft einschließlich Film, Datierung und Urheberschaft nach Medienbericht einzeln abschließen. Keine Freigabe zur Veröffentlichung.
+- Sämtliche externen Links und Bedienpfade, echte Mobilgeräte, Screenreader, Kontrast, Druckbild, weitere Browser, Ladezeiten und Lernerfolg sind noch nicht umfassend geprüft. Die eingebetteten Medien laden mit der HTML-Datei.
