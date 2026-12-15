@@ -17,7 +17,7 @@ const cover=(b,i)=>`<div aria-hidden="true" class="cover c${i}"><span>${b.title}
 const genres=['Schulbuch','Diplomatie','Tagebuch','Diplomatie','Abkommen']
 const shelves=()=>sources.map((b,i)=>link('werk/'+b.id,`<div class="shelf">${cover(b,i)}</div>${tag(genres[i])}<h3>${b.title}</h3><span>${b.creator}</span>`,'volume')).join('')
 const pathCards=()=>`<div class="grid">${paths.map((p,i)=>link('weg/'+p.id,`${tag(['01  /  Julikrise','02  /  Kriegsalltag','03  /  Waffenstillstand'][i])}<h3>${p.title}</h3><span>${p.passages.length} Fundstellen &nbsp; ⟶</span>`,'path')).join('')}</div>`
-function home(){return `<div class="hero"><section>${tag('Ein digitales Quellenportal · 1914 – 1918')}<h1>Der Große<br><em>Krieg</em></h1><p>Wessen Blick auf den Krieg möchtest du kennenlernen?</p><div class="actions">${link('bibliothek','Bibliothek öffnen &nbsp; ↗','primary')}${link('atlas','Karte erkunden →')}</div>
+function nations(){return `<div class="hero"><section>${tag('Ein digitales Quellenportal · 1914 – 1918')}<h1>Der Große<br><em>Krieg</em></h1><p>Wähle eine Flagge am Buch, um das zugehörige Länderprofil zu öffnen.</p><div class="actions">${link('bibliothek','Bibliothek öffnen &nbsp; ↗','primary')}${link('atlas','Karte erkunden →')}</div>
 <a class="person" href="#lexikon/wilhelm-ii">${portrait('wilhelm','')}<span>${tag('Eine Person entdecken')}Wilhelm II. ↗</span></a></section>
 <figure><div id="flagStage"><a id="openBook" href="#werk/schule" aria-label="US-Schulbuch öffnen">${cover(sources[0],0)}<span>Zum Buch →</span></a></div><figcaption>Buch öffnen oder Flagge wählen · ${link('lexikon/flaggen','Länderliste')}</figcaption></figure></div>
 <section class="band">${tag('Drei Wege durch die Quellen')}<h2>Ein Krieg, viele Stimmen</h2>${pathCards()}<p class="fine">Die Auswahl umfasst drei Bücher und zwei Dokumente. Europäische und US-amerikanische Perspektiven überwiegen. ${link('methode','Zur Auswahl →')}</p></section>`}
@@ -27,9 +27,12 @@ function work(b){const i=sources.indexOf(b);return `<div class="work"><div class
 function pathView(p){const n=notes[p.id];return head('Quellenweg · '+p.passages.length+' Stellen',p.title,p.question)+`<div class="chips">${p.topics.map(topic).join('')}</div><div class="duo">${excerpts(p.passages)}</div>${link('vergleich/'+p.passages.slice(0,2).join('/'),'Zwei Stellen vergleichen →','primary')}<details><summary>Lesart und Forschungsstand</summary><p>${n.reading}</p><p>${n.research}</p>${external(n.url,'Forschung nachschlagen')}</details>${pathCards()}`}
 function panel(p){let b=book(p.source),n=notes[p.id];return `<article class="paper">${tag('Eigene Zusammenfassung · '+(b.language==='en'?'englische Ausgabe':'deutsche Ausgabe'))}<h2>${link('werk/'+b.id,b.title)}</h2><small>${b.creator} · ${p.locator}</small><p class="summary">${p.summary}</p><b>${n.speaker}</b><p>${n.context}</p><p><em>${n.question}</em></p><details><summary>Lesart einblenden</summary><p>${n.reading}</p></details><details><summary>Nachweis und Grenzen</summary><p>${b.edition} · ${p.locator}</p><p>${b.limit}</p>${external(b.url,'Externe Edition')}</details>${link('stelle/'+p.id,'Im Leseraum öffnen ↗','readLink')}</article>`}
 function reader(p){let seq=passages.filter(x=>x.source===p.source),i=seq.indexOf(p),path=paths.find(w=>w.passages.includes(p.id));return `<div class="reader"><section>${tag('Leseraum · Auswahl '+(i+1)+' / '+seq.length)}${panel(p)}<div class="actions">${i?link('stelle/'+seq[i-1].id,'← Vorige Stelle'):''}${i<seq.length-1?link('stelle/'+seq[i+1].id,'Nächste Stelle →'):''}</div></section><aside>${tag('Im Zusammenhang')}<h2>${link('weg/'+path.id,path.title+' ↗')}</h2><div class="chips">${path.topics.map(topic).join('')}</div>${link('vergleich/'+p.id+'/'+path.passages.find(x=>x!==p.id),'Vergleichen →','primary')}<h3>Im selben Quellenweg</h3>${path.passages.filter(x=>x!==p.id).map(passageLink).join(' ')}</aside></div>`}
-function compare(a,b){return head('Quellenwerkstatt','Zwei Stellen vergleichen')+`<div class="duo">${[a,b].map((p,i)=>`<section id="side${i}"><label>${i?'B':'A'} · Fundstelle<select data-side="${i}">${passages.map(q=>`<option value="${q.id}" ${q===p?'selected':''}>${label(q)}</option>`).join('')}</select></label>${panel(p)}<button class="switch" data-scroll="side${1-i}">Zur Gegenseite ${i?'A':'B'}</button></section>`).join('')}</div><p class="notice">${a===b?'Beide Felder zeigen dieselbe Stelle. Wähle eine zweite aus.':a.source===b.source?'Gemeinsame Herkunft. Beide Stellen gehören zum selben Werk und sind keine unabhängigen Belege.':'Wer konnte das Geschehen selbst beobachten? Vergleiche die Rolle der Verfassenden und den Zeitpunkt ihrer Darstellung.'}</p>`}
+const more=chapters.map((c,i)=>({id:'k'+c.id,source:['zweibund','telegramm','bericht','schule','schule','singh','tagebuch','vertrag','versailles','schule'][i],chapter:c}))
+const matchPassage=id=>loc(id)||pick(more,id)
+function chapterPanel(c){return `<article class="paper">${tag('Kapitel '+num(c.id)+' · Eigene Zusammenfassung')}<h2>${link('kapitel/'+c.id,c.source)}</h2><small>${c.creator} · ${c.locator}</small><p class="summary">${c.observation}</p><p><em>${c.task}</em></p><details><summary>Lesart einblenden</summary><p>${c.answer}</p><p>${c.debate}</p>${external(c.researchUrl,c.research)}</details>${external(c.url,'Externe Edition')}</article>`}
+function compare(a,b){return head('Quellenwerkstatt','Zwei Stellen vergleichen')+`<div class="duo">${[a,b].map((p,i)=>`<section id="side${i}"><label>${i?'B':'A'} · Fundstelle<select data-side="${i}">${[...passages,...more].map(q=>`<option value="${q.id}" ${q===p?'selected':''}>${q.chapter?'Kap. '+num(q.chapter.id)+' · '+q.chapter.title:label(q)}</option>`).join('')}</select></label>${p.chapter?chapterPanel(p.chapter):panel(p)}<button class="switch" data-scroll="side${1-i}">Zur Gegenseite ${i?'A':'B'}</button></section>`).join('')}</div><p class="notice">${a===b?'Beide Felder zeigen dieselbe Stelle. Wähle eine zweite aus.':a.source===b.source?'Gemeinsame Herkunft. Beide Stellen gehören zum selben Werk und sind keine unabhängigen Belege.':'Wer konnte das Geschehen selbst beobachten? Vergleiche die Rolle der Verfassenden und den Zeitpunkt ihrer Darstellung.'}</p>`}
 
-function indexView(flags){return head('Nachschlagen · '+lex.length+' Einträge','Lexikon')+`<div class="actions"><input id="query" type="search" aria-label="Lexikon durchsuchen" placeholder="Name, Staat oder Begriff …"><select aria-label="Kategorie" id="category">${['Alle',...new Set(lex.map(x=>x.type))].map(x=>`<option>${x}</option>`).join('')}</select></div><details id="directory" ${flags?'open':''}><summary>Flaggen und Länder</summary>${flagList()}</details><div id="results"></div>`}
+function indexView(flags){return head('Nachschlagen · '+lex.length+' Einträge','Lexikon')+`<div class="actions"><input id="query" type="search" aria-label="Lexikon durchsuchen" placeholder="Name, Staat oder Begriff …"><select aria-label="Kategorie" id="category">${['Alle',...new Set(lex.map(x=>x.type))].map(x=>`<option>${x}</option>`).join('')}</select></div><details id="directory" ${flags?'open':''}><summary>Flaggen und Länder</summary>${link('staaten','Zum animierten Flaggenbuch →','primary')}${flagList()}</details><div id="results"></div>`}
 const simplify=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 function filter(){let q=simplify($('#query').value),c=$('#category').value
 let res=lex.filter(x=>(c==='Alle'||x.type===c)&&simplify([x.title,...x.aliases,x.text].join(' ')).includes(q)).sort((a,b)=>a.title.localeCompare(b.title,'de'))
@@ -55,7 +58,7 @@ function annotate(){
  }
 }
 function entry(e){let list=paths.filter(p=>p.topics.includes(e.title))
-return `<div class="actions"><button id="closeEntry">← Zurück</button>${link('lexikon','Alle Einträge')}</div>${e.id==='wilhelm-ii'?portrait('wilhelm','Wilhelm II., 1914'):e.id==='oeu'?portrait('joseph','Franz Joseph I., 1910'):''}${tag(e.type+' · '+e.period)}<h2 id="entryTitle">${e.title}</h2><p>${e.text}</p><p>${e.meaning}</p>${e.id==='reich'?'<div class="political">Deutsches Kaiserreich · 1914<span>Preußen · Bundesstaat des Reichs</span><span>Weitere Bundesstaaten</span><p>Die Farben der historischen Karte unterscheiden preußische Provinzen. Auch das Gebiet am Rhein gehörte zu Preußen. Das Königreich Bayern südlich davon gehörte zum Reich, lag aber außerhalb Preußens.</p><details open><summary>Preußen um 1900</summary><div tabindex="0" style="overflow:auto"><img style="display:block;width:100%;max-width:none;cursor:zoom-in" id="province" src="'+DATA.prussia+'" alt="Provinzen Preußens vom Rheinland bis Ostpreußen"></div><button id="enlarge">Karte vergrößern</button><p>Meyers Konversationslexikon, 5. Auflage (1893–97). Historische Orientierung vor 1914. <a href="#methode">Nachweis</a></p></details></div>':''}${e.id==='oeu'?'<small>Porträt von Franz Joseph I. · Die beiden Flaggen stehen für die Reichshälften.</small>':''}<h3>Verknüpfte Einträge</h3>${e.links.map(chip).join(' ')}${list.map(p=>`<p>${link('weg/'+p.id,p.title+' →','primary')}</p>`).join('')}<h3>Belege</h3>${e.refs.map(passageLink).join(' ')||'<p>Ergänzendes Länderprofil außerhalb der neun ausgewählten Stellen.</p>'}<p>${external(e.url,'Zum Fachnachweis')}</p>${link('methode','Zur Methode und den Bildern')}`}
+return `<div class="actions"><button id="closeEntry">← Zurück</button>${link('lexikon','Alle Einträge')}</div>${e.id==='wilhelm-ii'?portrait('wilhelm','Wilhelm II., 1914'):e.id==='oeu'?portrait('joseph','Franz Joseph I., 1910'):faceThumb(e.id)}${tag(e.type+' · '+e.period)}<h2 id="entryTitle">${e.title}</h2><div class="stateFlags">${stateFlags(e.id)}</div><p>${e.text}</p>${stateFacts(e.id)}<p>${e.meaning}</p>${e.id==='reich'?'<div class="political">Deutsches Kaiserreich · 1914<span>Preußen · Bundesstaat des Reichs</span><span>Weitere Bundesstaaten</span><p>Die Farben der historischen Karte unterscheiden preußische Provinzen. Auch das Gebiet am Rhein gehörte zu Preußen. Das Königreich Bayern südlich davon gehörte zum Reich, lag aber außerhalb Preußens.</p><details open><summary>Preußen um 1900</summary><div tabindex="0" style="overflow:auto"><img style="display:block;width:100%;max-width:none;cursor:zoom-in" id="province" src="'+DATA.prussia+'" alt="Provinzen Preußens vom Rheinland bis Ostpreußen"></div><button id="enlarge">Karte vergrößern</button><p>Meyers Konversationslexikon, 5. Auflage (1893–97). Historische Orientierung vor 1914. <a href="#methode">Nachweis</a></p></details></div>':''}${e.id==='oeu'?'<small>Porträt von Franz Joseph I. · Die beiden Flaggen stehen für die Reichshälften.</small>':''}${relatedChapters(e.id)}<h3>Verknüpfte Einträge</h3>${e.links.map(chip).join(' ')}${list.map(p=>`<p>${link('weg/'+p.id,p.title+' →','primary')}</p>`).join('')}<h3>Belege</h3>${e.refs.map(passageLink).join(' ')||'<p>Ergänzendes Länderprofil außerhalb der neun ausgewählten Stellen.</p>'}<p>${external(e.url,'Zum Fachnachweis')}</p>${link('methode','Zur Methode und den Bildern')}`}
 const pref=matchMedia('(prefers-reduced-motion: reduce)')
 let loadPref=k=>{try{return localStorage.getItem('portal-'+k)==='1'}catch{return false}}
 function option(id,active){const theme=id==='theme',el=$('#'+id)
@@ -65,7 +68,7 @@ function option(id,active){const theme=id==='theme',el=$('#'+id)
  el.setAttribute('aria-label',el.title)
  try{localStorage.setItem('portal-'+id,+active)}catch{}
 }
-for(let id of ['theme','motion']){option(id,loadPref(id));$('#'+id).onclick=()=>{option(id,!root.hasAttribute(id==='theme'?'data-dark':'data-still'));fade()}}
+for(let id of ['theme','motion']){option(id,id==='theme'?(()=>{try{return localStorage.getItem('portal-theme')!=='0'}catch{return true}})():loadPref(id));$('#'+id).onclick=()=>{option(id,!root.hasAttribute(id==='theme'?'data-dark':'data-still'));fade()}}
 let last='',opener,items=[],frame
 history.scrollRestoration='manual'
 function remember(){let s=history.state||{}
@@ -83,29 +86,41 @@ function render(){
  let entity=r==='lexikon'&&pick(lex,id)
  let state=history.state||{},view=entity?(state.under||'lexikon'):(location.hash.slice(1)||'start')
  let restore=entity?state.base||{}:state
- if(last.startsWith('atlas')&&view.startsWith('atlas')&&entity)last=view
+ if(['atlas','welt','netz'].includes(last.split('/')[0])&&view.split('/')[0]===last.split('/')[0]&&entity)last=view
  let same=last===view&&(entity||modal.open)
  if(!entity&&modal.open){modal.close();if(same&&opener?.isConnected)opener.focus({preventScroll:true})}
  if(!same){
- if(last==='start')stopFlags()
+ if(last==='staaten')stopFlags()
+ if(last.startsWith('netz'))networkCleanup()
+ if(last.startsWith('welt'))worldCleanup()
+ if(last==='bibliothek')window.archiveCleanup?.()
+ if(last.startsWith('personen'))window.peopleCleanup?.()
+ $('#menu').setAttribute('aria-expanded','false')
+ $('#nav').classList.remove('shown')
  if(last.startsWith('atlas'))atlasCleanup()
  last=view
  const [v,x,y]=view.split('/')
- app.innerHTML=({start:home,bibliothek:library,werk:()=>work(book(x)),weg:()=>pathView(pick(paths,x)),stelle:()=>reader(loc(x)),vergleich:()=>compare(loc(x)||loc('s70'),loc(y)||loc('l33')),lexikon:()=>indexView(x==='flaggen'),atlas:()=>atlasView(x),methode:()=>head('Dokumentation','Quellen und Methode')+`<div class="method">${method}</div>`}[v]||home)()
+ app.innerHTML=({start:opening,staaten:nations,kapitel:()=>chapterView(x),welt:()=>worldView(x),netz:()=>networkView(x),personen:()=>peopleView(),medien:creditsView,film:filmView,bibliothek:()=>archiveView(),werk:()=>work(book(x)),weg:()=>pathView(pick(paths,x)),stelle:()=>reader(loc(x)),vergleich:()=>compare(matchPassage(x)||loc('s70'),matchPassage(y)||loc('l33')),lexikon:()=>indexView(x==='flaggen'),atlas:()=>atlasView(x),methode:()=>head('Dokumentation','Quellen und Methode')+`<div class="method">${method}</div>`}[v]||opening)()
  annotate()
- if(v==='start')startFlags()
+ root.dataset.page=v
+ if(v==='staaten')startFlags()
+ if(v==='welt')worldMount()
+ if(v==='netz')networkMount()
+ if(v==='bibliothek')window.archiveMount?.()
+ if(v==='personen')window.peopleMount?.()
+ exhibitionMount(v,x)
  if(v==='atlas')atlasMount()
  if(v==='lexikon'){$('#query').value=restore.q||'';$('#category').value=restore.c||'Alle';filter()}
- if(v==='bibliothek'&&restore.genre)genre(restore.genre)
+ 
  app.querySelectorAll('details').forEach((d,i)=>d.open=restore.opened?.[i]??d.open)
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+({werk:'bibliothek',stelle:'bibliothek',weg:'start'}[v]||v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  app.focus({preventScroll:true});scrollTo(0,restore.y||0)
- items=[...app.querySelectorAll('h1,h2,h3,p,.tag')].filter(el=>!el.closest('#flagStage,summary,button,svg'))
+ items=[...app.querySelectorAll('h1,h2,h3,p,.tag')].filter(el=>!el.closest('#flagStage,summary,button,svg,.stillText,#chrono'))
  }
  if(entity){if(!modal.open)opener=state.trigger?document.getElementById(state.trigger):opener
  modal.innerHTML=entry(entity);if(!modal.open)modal.showModal()
  modal.scrollTop=0;$('#closeEntry').focus({preventScroll:true})}
- document.title=(entity?.title||$('main h1')?.innerText||'Entdecken').replace(/\n/g,' ')+' · Der Große Krieg'
+ document.title=view==='start'?'Der Große Krieg · 1914 — 1918':(entity?.title||$('main h1')?.innerText||'Entdecken').replace(/\n/g,' ')+' · Der Große Krieg'
  fade()
 }
 function genre(g){document.querySelectorAll('[data-genre]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.genre===g));document.querySelectorAll('.volume').forEach((el,i)=>el.hidden=g!=='Alle'&&genres[i]!==g)}
@@ -118,6 +133,7 @@ document.addEventListener('click',e=>{
  img.style.width=small?'1250px':'100%';img.style.cursor=small?'zoom-out':'zoom-in'
  $('#enlarge').textContent=small?'Karte verkleinern':'Karte vergrößern';return
  }
+ if(e.defaultPrevented)return
  if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
  e.preventDefault();if(!modal.open)opener=a
  if(a.id==='openBook'&&!pref.matches&&!root.hasAttribute('data-still')){
