@@ -1,0 +1,17 @@
+{
+  "name": "quellenportal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "test": "node test.cjs"
+  },
+  "dependencies": {
+    "astro": "5.16.6"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}
