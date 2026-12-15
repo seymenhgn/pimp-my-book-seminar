@@ -130,7 +130,7 @@ window.networkMount=()=>{
    const [,,date,title,,text,ask,answer,topics,pass,page]=nodes[i]
    all('.npoint').forEach((p,j)=>p.setAttribute('aria-pressed',j===i))
    find('[data-n="prev"]').disabled=i===0;find('[data-n="next"]').disabled=i===nodes.length-1
-   lines();position(!initial||view.clientWidth<540,initial)
+   lines();position(!initial,initial)
    const doc=DATA.passages.find(p=>p.id===pass)
    side.innerHTML=`<div class="nt" aria-live="polite">${i+1} / 11 · ${date}</div><h2>${title}</h2>
    ${edge<0?'':`<div class="npaper">${dash(edges[edge][2])} ${types[edges[edge][2]][0]} · ${edges[edge][3]}</div>`}
