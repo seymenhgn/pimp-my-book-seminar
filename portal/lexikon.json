@@ -34,7 +34,7 @@
       "Wilhelm II"
     ],
     "type": "Person",
-    "period": "1888–1918 im Amt",
+    "period": "1859–1941",
     "text": "Deutscher Kaiser und König von Preußen. Im Gespräch vom 5. Juli 1914 stellte er dem österreichisch-ungarischen Botschafter deutsche Unterstützung in Aussicht.",
     "meaning": "Wer von diesem Gespräch liest, hört zunächst die Stimme des Botschafters. Welche Rücksprache stand laut seinem Bericht noch aus?",
     "refs": [
@@ -45,7 +45,10 @@
       "reich",
       "blankoscheck",
       "szoegyeny",
-      "julikrise"
+      "julikrise",
+      "nikolaus",
+      "bethmann",
+      "franz-joseph"
     ],
     "url": "https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/"
   },
@@ -67,6 +70,8 @@
       "s70"
     ],
     "links": [
+      "franz-joseph",
+      "franz-ferdinand",
       "reich",
       "serbien",
       "szoegyeny",
@@ -151,7 +156,7 @@
       "Lichnovsky"
     ],
     "type": "Person",
-    "period": "1912–1914 in London",
+    "period": "1860–1928",
     "text": "Karl Max Fürst von Lichnowsky vertrat das Deutsche Reich in London. Im Rückblick schilderte er, wie er von der deutschen Zustimmung zu Wiens Vorgehen erfuhr.",
     "meaning": "Sein zeitlicher Abstand zählt. Er verweist auf ein Protokoll, dessen Identität mit dem hier gezeigten Bericht offenbleibt.",
     "refs": [
@@ -173,7 +178,7 @@
       "Szogyeny"
     ],
     "type": "Person",
-    "period": "5. Juli 1914",
+    "period": "1841–1916",
     "text": "Der österreichisch-ungarische Botschafter in Berlin berichtete Außenminister Berchtold über seine Unterredung mit dem Kaiser.",
     "meaning": "Als Gesprächspartner war er nahe am Ereignis. Welche Nachricht wollte er nach Wien übermitteln? Auch ein Bericht am selben Tag enthält seine Auswahl.",
     "refs": [
@@ -201,7 +206,8 @@
     ],
     "links": [
       "krankenpflege",
-      "gb"
+      "gb",
+      "cavell"
     ],
     "url": "https://encyclopedia.1914-1918-online.net/article/literature-great-britain-and-ireland/"
   },
@@ -367,7 +373,9 @@
     "links": [
       "waffenstillstand",
       "bg",
-      "reich"
+      "reich",
+      "mehmed",
+      "enver"
     ],
     "url": "https://encyclopedia.1914-1918-online.net/article/mudros-armistice-of/"
   },
@@ -724,5 +732,332 @@
       "ni"
     ],
     "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "nikolaus",
+    "title": "Nikolaus II.",
+    "aliases": [
+      "Nikolai II.",
+      "Nicholas II"
+    ],
+    "type": "Person",
+    "period": "1868–1918",
+    "text": "Als Zar genehmigte Nikolaus II. Ende Juli 1914 die russische Generalmobilmachung. Im März 1917 dankte er ab.",
+    "meaning": "Wie weit reichte der persönliche Austausch mit Wilhelm II., als die Regierungen bereits militärische Entscheidungen trafen?",
+    "links": [
+      "ru",
+      "wilhelm-ii",
+      "julikrise"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957652/pdf/1914-1918-Online-nicholas_ii_emperor_of_russia-2014-10-08.pdf#page=1"
+  },
+  {
+    "id": "georg",
+    "title": "Georg V.",
+    "aliases": [
+      "George V"
+    ],
+    "type": "Person",
+    "period": "1865–1936",
+    "text": "Der britische König besuchte Soldaten an der Front und Verwundete in Krankenhäusern. 1917 nahm die Dynastie den Namen Windsor an.",
+    "meaning": "Wie zeigte das Königshaus seine Verbundenheit mit der Bevölkerung? Welche Entscheidungen traf dagegen die Regierung?",
+    "links": [
+      "gb",
+      "lloyd-george",
+      "krankenpflege"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2022/12/ams/950428/pdf/1914-1918-Online-george_v_king_of_great_britain-2017-08-04.pdf#page=1"
+  },
+  {
+    "id": "franz-ferdinand",
+    "title": "Franz Ferdinand",
+    "aliases": [
+      "Francis Ferdinand"
+    ],
+    "type": "Person",
+    "period": "1863–1914",
+    "text": "Der österreichisch-ungarische Thronfolger und seine Frau Sophie wurden am 28. Juni 1914 in Sarajevo von Gavrilo Princip erschossen.",
+    "meaning": "Die Tat löste eine diplomatische Krise aus. Welche späteren Entscheidungen trennten das Attentat von der Kriegserklärung an Serbien?",
+    "links": [
+      "oeu",
+      "franz-joseph",
+      "princip",
+      "julikrise"
+    ],
+    "refs": [
+      "s70"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957538/pdf/1914-1918-Online-franz_ferdinand_archduke_of_austria-este-2014-10-08.pdf#page=1"
+  },
+  {
+    "id": "princip",
+    "title": "Gavrilo Princip",
+    "aliases": [
+      "Princip"
+    ],
+    "type": "Person",
+    "period": "1894–1918",
+    "text": "Der bosnische Serbe gehörte zum Umfeld der Bewegung Junges Bosnien. In Sarajevo erschoss er Franz Ferdinand und Sophie. Er starb 1918 in Haft.",
+    "meaning": "Zwischen dem Attentäter, seinen Unterstützern und der serbischen Regierung muss unterschieden werden. Welche Ebene spricht das Schulbuch an?",
+    "links": [
+      "franz-ferdinand",
+      "serbien",
+      "julikrise"
+    ],
+    "refs": [
+      "s70"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/sarajevo-incident-1-1/?format=pdf#page=2"
+  },
+  {
+    "id": "bethmann",
+    "title": "Theobald von Bethmann Hollweg",
+    "aliases": [
+      "Bethmann Hollweg",
+      "Reichskanzler"
+    ],
+    "type": "Person",
+    "period": "1856–1921",
+    "text": "Als Reichskanzler von 1909 bis 1917 trug er im Juli 1914 die deutsche Unterstützung für Österreich-Ungarn mit.",
+    "meaning": "Der Botschafter berichtet am 5. Juli, was Wilhelm II. vom Kanzler erwartete. Ist damit schon eine Äußerung des Kanzlers selbst überliefert?",
+    "links": [
+      "reich",
+      "blankoscheck",
+      "wilhelm-ii"
+    ],
+    "refs": [
+      "b5"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957468/pdf/1914-1918-Online-bethmann_hollweg_theobald_von-2016-09-28.pdf#page=1"
+  },
+  {
+    "id": "bismarck",
+    "title": "Otto von Bismarck",
+    "aliases": [
+      "Bismarck"
+    ],
+    "type": "Person",
+    "period": "1815–1898",
+    "text": "Der erste Reichskanzler schloss 1879 mit Österreich-Ungarn den Zweibund. 1890 verlor er sein Amt, lange vor der Julikrise.",
+    "meaning": "Die Existenz des Bündnisses erklärt noch keine einzelne Entscheidung von 1914. Welche Handlungsspielräume blieben den Nachfolgern?",
+    "links": [
+      "reich",
+      "oeu",
+      "wilhelm-ii"
+    ],
+    "refs": [],
+    "url": "https://www.dhm.de/lemo/biografie/otto-bismarck"
+  },
+  {
+    "id": "wilson",
+    "title": "Woodrow Wilson",
+    "aliases": [
+      "Wilson"
+    ],
+    "type": "Person",
+    "period": "1856–1924",
+    "text": "Der US-Präsident bat im April 1917 den Kongress um eine Kriegserklärung gegen Deutschland. Im Januar 1918 stellte er seine Vierzehn Punkte vor.",
+    "meaning": "Welche Erwartungen an einen Frieden weckte Wilson? Vergleiche seine politischen Ziele mit dem engeren Gegenstand des Waffenstillstands.",
+    "links": [
+      "usa",
+      "waffenstillstand",
+      "clemenceau"
+    ],
+    "refs": [
+      "v1"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957564/pdf/1914-1918-Online-wilson_woodrow-2014-10-08.pdf#page=1"
+  },
+  {
+    "id": "clemenceau",
+    "title": "Georges Clemenceau",
+    "aliases": [
+      "Clemenceau"
+    ],
+    "type": "Person",
+    "period": "1841–1929",
+    "text": "Der Journalist und Politiker wurde im November 1917 erneut französischer Ministerpräsident. 1919 vertrat er Frankreich auf der Pariser Friedenskonferenz.",
+    "meaning": "Welche Sicherheitsinteressen verfolgte Frankreich nach Jahren des Krieges auf eigenem Gebiet?",
+    "links": [
+      "fr",
+      "wilson",
+      "lloyd-george"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957668/pdf/1914-1918-Online-clemenceau_georges-2015-12-17.pdf#page=1"
+  },
+  {
+    "id": "lloyd-george",
+    "title": "David Lloyd George",
+    "aliases": [
+      "Lloyd George"
+    ],
+    "type": "Person",
+    "period": "1863–1945",
+    "text": "Ab Dezember 1916 leitete Lloyd George die britische Regierung. 1919 verhandelte er in Paris über die Friedensordnung.",
+    "meaning": "Unterscheide die Rolle des Regierungschefs von der öffentlichen Rolle Georgs V. Wer konnte in Paris verhandeln?",
+    "links": [
+      "gb",
+      "georg",
+      "wilson",
+      "clemenceau"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957464/pdf/1914-1918-Online-lloyd_george_david-2014-10-08.pdf#page=1"
+  },
+  {
+    "id": "mehmed",
+    "title": "Mehmed V.",
+    "aliases": [
+      "Mehmed Reşad"
+    ],
+    "type": "Person",
+    "period": "1844–1918",
+    "text": "Mehmed Reşad regierte ab 1909 als osmanischer Sultan. In seiner Regierungszeit trat das Osmanische Reich 1914 in den Krieg ein.",
+    "meaning": "Ein Herrscherbild sagt wenig über die Machtverteilung aus. Vergleiche seine Funktion mit der Stellung des Kriegsministers.",
+    "links": [
+      "osman",
+      "enver"
+    ],
+    "refs": [],
+    "url": "https://islamansiklopedisi.org.tr/mehmed-v"
+  },
+  {
+    "id": "enver",
+    "title": "Enver Pascha",
+    "aliases": [
+      "Enver Pasha"
+    ],
+    "type": "Person",
+    "period": "1881–1922",
+    "text": "Der osmanische Kriegsminister gehörte zur jungtürkischen Führung. Er setzte sich 1914 für das Bündnis mit Deutschland ein.",
+    "meaning": "Welche Akteure verschwinden aus dem Blick, wenn ein Text nur vom Sultan spricht?",
+    "links": [
+      "osman",
+      "mehmed",
+      "reich"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957534/pdf/1914-1918-Online-enver_pasha_ismail-2015-09-18.pdf#page=1"
+  },
+  {
+    "id": "lenin",
+    "title": "Wladimir Lenin",
+    "aliases": [
+      "Lenin",
+      "Vladimir Lenin"
+    ],
+    "type": "Person",
+    "period": "1870–1924",
+    "text": "Nach der Oktoberrevolution 1917 drängte der Vorsitzende der bolschewistischen Regierung auf einen Friedensschluss. Im März 1918 folgte der Vertrag von Brest-Litowsk.",
+    "meaning": "Für wen war der Krieg schon vor November 1918 zu Ende? Wo dauerten Kämpfe an?",
+    "links": [
+      "ru",
+      "waffenstillstand"
+    ],
+    "refs": [
+      "v1"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957944/pdf/1914-1918-Online-lenin_vladimir_ilich-2014-10-08.pdf#page=1"
+  },
+  {
+    "id": "foch",
+    "title": "Ferdinand Foch",
+    "aliases": [
+      "Foch"
+    ],
+    "type": "Person",
+    "period": "1851–1929",
+    "text": "Der französische General übernahm im Frühjahr 1918 die Koordination der alliierten Kräfte an der Westfront. Am 11. November unterzeichnete er den Waffenstillstand.",
+    "meaning": "Lies den Vertrag und die Chronik nebeneinander. Was wird geregelt und wie bewertet das Schulbuch das Ergebnis?",
+    "links": [
+      "fr",
+      "waffenstillstand",
+      "kapitulation"
+    ],
+    "refs": [
+      "v1",
+      "s151",
+      "s189"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/958119/pdf/1914-1918-Online-foch_ferdinand-2015-11-18.pdf#page=1"
+  },
+  {
+    "id": "hindenburg",
+    "title": "Paul von Hindenburg",
+    "aliases": [
+      "Hindenburg"
+    ],
+    "type": "Person",
+    "period": "1847–1934",
+    "text": "Nach der Schlacht bei Tannenberg 1914 wurde der General in Deutschland zum öffentlichen Helden stilisiert. 1916 übernahm er mit Erich Ludendorff die Führung der dritten Obersten Heeresleitung.",
+    "meaning": "Wie verändern Personenkult und Bildauswahl die Erinnerung an eine Schlacht?",
+    "links": [
+      "reich",
+      "wilhelm-ii"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957648/pdf/1914-1918-Online-hindenburg_paul_von-2015-04-07.pdf#page=1"
+  },
+  {
+    "id": "cavell",
+    "title": "Edith Cavell",
+    "aliases": [
+      "Cavell"
+    ],
+    "type": "Person",
+    "period": "1865–1915",
+    "text": "Die britische Krankenschwester arbeitete in Brüssel und half alliierten Soldaten bei der Flucht. Ein deutsches Militärgericht verurteilte sie zum Tod. Sie wurde 1915 hingerichtet.",
+    "meaning": "In der alliierten Öffentlichkeit wurde sie zur Symbolfigur. Welche Teile ihres Lebens geraten durch die Konzentration auf ihren Tod in den Hintergrund?",
+    "links": [
+      "krankenpflege",
+      "be",
+      "gb",
+      "bagnold"
+    ],
+    "refs": [],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/960849/pdf/1914-1918-Online-cavell_edith_louisa-2017-01-24-V1.1.pdf#page=1"
+  },
+  {
+    "id": "khudadad",
+    "title": "Khudadad Khan",
+    "aliases": [
+      "Khudadad"
+    ],
+    "type": "Person",
+    "period": "1888–1971",
+    "text": "Khudadad Khan stammte aus dem damaligen Britisch-Indien. 1914 diente er in Belgien und erhielt als erster indischer Soldat das Victoria Cross.",
+    "meaning": "Die Auszeichnung zeigt, was die britische Führung würdigte. Welche Quelle könnte Auskunft über seine eigenen Motive geben?",
+    "links": [
+      "gb",
+      "be",
+      "georg"
+    ],
+    "refs": [],
+    "url": "https://collection.nam.ac.uk/detail.php?acc=1956-02-273-1"
+  },
+  {
+    "id": "franz-joseph",
+    "title": "Franz Joseph I.",
+    "aliases": [
+      "Franz Josef I.",
+      "Francis Joseph"
+    ],
+    "type": "Person",
+    "period": "1830–1916",
+    "text": "Als Kaiser von Österreich und König von Ungarn stand Franz Joseph an der Spitze der Doppelmonarchie. Am 28. Juli 1914 erklärte Österreich-Ungarn Serbien den Krieg.",
+    "meaning": "Im Bericht an Berchtold sind zwei Kaiser gemeint. Wer gibt eine Zusage, und für wen ist die Nachricht bestimmt?",
+    "links": [
+      "oeu",
+      "serbien",
+      "franz-ferdinand",
+      "wilhelm-ii"
+    ],
+    "refs": [
+      "b5"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957740/pdf/1914-1918-Online-francis_joseph_i_emperor_of_austria-2015-03-27.pdf#page=1"
   }
 ]
