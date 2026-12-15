@@ -1,0 +1,71 @@
+{
+  "s70": {
+    "speaker": "Das Autorenteam des US-Schulbuchs",
+    "context": "Auf das Attentat in Sarajevo folgt im Kapitel ein Schauplatzwechsel nach Potsdam. Die Autoren schreiben deutschen und österreichischen Entscheidungsträgern ein gemeinsames Ziel zu.",
+    "question": "Wie sicher sind sich die Autoren, dass das Treffen stattfand und was dort beschlossen wurde?",
+    "reading": "Die Autoren führen Hinweise auf ein Treffen an. Beim Inhalt gehen sie einen Schritt weiter. Sie vermuten, dass die Beteiligten sich endgültig darauf festlegten, das Attentat als Vorwand gegen Serbien zu nutzen. Der Satz klingt entschieden, obwohl die Autoren den Beschluss nur vermuten."
+  },
+  "s181": {
+    "speaker": "Die Chronik im selben US-Schulbuch",
+    "context": "Zwischen den datierten Einträgen steht ein kurzer Hinweis auf Potsdam. Eine Seitenzahl führt zum ausführlicheren Kapitel zurück.",
+    "question": "Was könntest du allein anhand des Kalendereintrags über das Ergebnis dieses Treffens sagen?",
+    "reading": "Die Chronik setzt das Treffen voraus. Über einen Beschluss schweigt sie. Der Rückverweis zeigt, wo man die Deutung nachlesen kann. Wer Kapitel und Chronik als zwei Belege zählt, zählt dieselbe Darstellung doppelt."
+  },
+  "l33": {
+    "speaker": "Karl Max von Lichnowsky im Rückblick",
+    "context": "Der deutsche Botschafter in London erinnert sich an einen kurzen Aufenthalt in Berlin. Im Rückblick bedauert er, damals die Tragweite der Nachrichten unterschätzt zu haben.",
+    "question": "Was hat Lichnowsky in Berlin selbst erfahren und was ordnet er erst später ein?",
+    "reading": "In Berlin hörte er von einem geplanten Vorgehen Wiens gegen Serbien. Von der Zustimmung der deutschen Führung erfuhr er nach eigener Aussage später. Für seine Darstellung beruft er sich auf ein österreichisches Protokoll. Ob es sich um den hier gezeigten Botschafterbericht handelt, bleibt offen."
+  },
+  "b5": {
+    "speaker": "Ladislaus von Szögyény-Marich an Außenminister Leopold von Berchtold",
+    "context": "Der österreichisch-ungarische Botschafter berichtet am Tag des Gesprächs nach Wien. Er schildert, wie er Wilhelm II. nach dem Essen erneut auf den Ernst der Lage ansprach.",
+    "question": "Wer gibt die Zusage, wer übermittelt sie und wessen Meinung steht noch aus?",
+    "reading": "Dem Bericht zufolge ermächtigt Wilhelm II. den Botschafter, dem österreichischen Kaiser deutsche Unterstützung zuzusichern. Wilhelm erwartet die Zustimmung des Reichskanzlers. Was der Kanzler selbst sagte, lässt sich an dieser Stelle nicht ablesen."
+  },
+  "s169": {
+    "speaker": "Das Autorenteam des US-Schulbuchs",
+    "context": "Auf Überlegungen zur Heimkehr der Soldaten folgt die Frage, wie Verwundete künftig ihren Lebensunterhalt verdienen können. Das Kapitel richtet den Blick über die medizinische Versorgung hinaus.",
+    "question": "Welche Vorstellung von einem gelungenen Leben liegt dem Versprechen einer neuen Ausbildung zugrunde?",
+    "reading": "Die Autoren verknüpfen Erwerbsarbeit mit Unabhängigkeit und Anerkennung. Sie beschreiben bereits begonnene Programme und entwerfen zugleich eine Zukunft für die Teilnehmer. Ob die Betroffenen diese Ziele teilten, erfahren wir hier nicht."
+  },
+  "t93": {
+    "speaker": "Die Erzählerin in Enid Bagnolds Krankenhausaufzeichnungen",
+    "context": "Die Erzählerin wendet sich an die leitende Schwester. Vom Bett aus sieht Mr. Wicks seit Monaten auf eine Mauer. Zum Fenster mit Blick auf die Straßenbahn kehrt er den Rücken.",
+    "question": "Warum könnte es für die Schwester schwierig sein, ein einziges Bett zu drehen?",
+    "reading": "Ein Platz am Fenster könnte Mr. Wicks helfen, die Tage voneinander zu unterscheiden. Die Erzählerin stellt sich vor, wie ein gedrehtes Bett die Ordnung des Saals stören würde. Sie spricht für den Patienten. Ob er sich diesen Wechsel selbst wünscht, bleibt offen."
+  },
+  "s151": {
+    "speaker": "Das Autorenteam des US-Schulbuchs",
+    "context": "Das Kapitel verbindet die militärische Lage in Frankreich und Belgien mit der Annahme der Bedingungen durch die deutschen Unterhändler.",
+    "question": "Wo wechselt die Darstellung vom berichteten Vorgang zur Einschätzung seiner Folgen?",
+    "reading": "Die Annahme des Waffenstillstands ist der berichtete Vorgang. Die Autoren bewerten anschließend die Wirkung der Bedingungen. Aus ihrer Sicht kam die Lage Deutschlands damit praktisch einer Kapitulation gleich."
+  },
+  "s189": {
+    "speaker": "Die Chronik im selben US-Schulbuch",
+    "context": "Der Eintrag zum 11. November schließt die Chronik ab. Er stellt zwei kurze Aussagen unmittelbar nebeneinander.",
+    "question": "Wie würdest du den Eintrag umformulieren, damit die Einschätzung der Autoren erkennbar bleibt?",
+    "reading": "Auf die Unterzeichnung folgt im Text die Meldung der Kapitulation. Durch die Kürzung erhält das Urteil denselben sprachlichen Rang wie die Unterzeichnung. Das Kapitel auf Seite 151 lässt den Vergleich noch erkennen."
+  },
+  "v1": {
+    "speaker": "Die Vertragsparteien in der englischen Dokumentenedition",
+    "context": "Artikel I eröffnet die Bestimmungen zur Westfront. Er legt fest, wann die Kampfhandlungen zu Land und in der Luft einzustellen sind.",
+    "question": "Welche zusätzliche Quelle bräuchtest du, um zu erfahren, wann die Kämpfe an einem bestimmten Ort tatsächlich endeten?",
+    "reading": "Die Frist beginnt mit der Unterschrift. Ob eine Einheit die Anordnung rechtzeitig erhielt und umsetzte, ließe sich etwa mit ihrem Kriegstagebuch prüfen. Für ein Urteil über die Tragweite des Abkommens müssen weitere Artikel hinzukommen."
+  },
+  "juli": {
+    "reading": "Szögyény-Marich schildert eine Zusage, die er selbst übermitteln sollte. Lichnowsky erfuhr später davon. Das Schulbuch vermutet einen gemeinsamen Beschluss gegen Serbien. Diese vier Stellen belegen die Rückendeckung für Wien, lassen aber offen, ob Wilhelm II. einen europäischen Krieg anstrebte.",
+    "research": "William Mulligan erläutert in 1914–1918 Online zwei gegensätzliche Deutungen. Wollte die deutsche Führung eine Eskalation fördern oder den Krieg auf den Balkan begrenzen? In beiden Lesarten stärkte die Zusage in Wien die Befürworter eines Krieges.",
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959036/pdf/1914-1918-Online-germanys_blank_cheque_to_austria-hungary-2015-07-01.pdf"
+  },
+  "pflege": {
+    "reading": "Im US-Schulbuch reicht die Verantwortung der Gesellschaft bis zum nächsten Arbeitsplatz. Bei Bagnold beginnt Fürsorge mit der Frage, was ein Patient vom Bett aus sehen kann. Beide Texte entwerfen Möglichkeiten für Verwundete. Die Wünsche der Betroffenen sind in diesen Passagen nur indirekt zugänglich.",
+    "research": "Jordan McIntire und Jeffrey Seiken zeigen anhand der US-Berufsschulen für Veteranen, wie die Behörden Erfolg maßen. Sobald ein Teilnehmer seinen Lebensunterhalt verdienen konnte, galt die berufliche Rehabilitation als abgeschlossen. Was entgeht einer solchen Statistik?",
+    "url": "https://department.va.gov/history/object-96-postcard-of-veterans-vocational-school/"
+  },
+  "november": {
+    "reading": "Artikel I setzt eine Frist für das Ende der Kampfhandlungen zu Land und in der Luft. Das Schulbuch beurteilt die Folgen des gesamten Abkommens. Seine Chronik verkürzt dieses Urteil so stark, dass die Kapitulation wie ein zweiter, eigenständiger Vorgang erscheint.",
+    "research": "Arnulf Scriba zieht im Deutschen Historischen Museum ebenfalls einen Vergleich mit einer Kapitulation. Er begründet ihn unter anderem mit den erzwungenen Rückzügen und der Abgabe von Transportmitteln. Diese Argumentation reicht über Artikel I hinaus.",
+    "url": "https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/waffenstillstand-1918"
+  }
+}
