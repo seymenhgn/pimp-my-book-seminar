@@ -1,8 +1,8 @@
-// node test.cjs http://localhost:4173/
+// node test.cjs http://localhost:4188/
 const { chromium } = require('playwright')
 const fs = require('node:fs')
 const path = require('node:path')
-const url = new URL(process.argv[2] || 'http://localhost:4173/')
+const url = new URL(process.argv[2] || 'http://localhost:4188/')
 const output = path.resolve(__dirname, '../portal-screenshots')
 const passages = {
   s70: 'Beschluss gegen Serbien', s181: 'Konferenz in Potsdam',
@@ -11,7 +11,7 @@ const passages = {
   s151: 'praktisch gleichbedeutend', s189: 'ohne Einschränkung', v1: 'sechs Stunden'
 }
 const pages = [
-  'start', 'bibliothek', 'werk/schule', 'weg/juli', 'weg/pflege', 'weg/november',
+  'start','kapitel',...Array.from({length:10},(_,i)=>'kapitel/'+(i+1)),'welt','netz','personen','medien','film','staaten','lexikon/flaggen','bibliothek', 'werk/schule', 'weg/juli', 'weg/pflege', 'weg/november',
   'vergleich/s70/l33', 'vergleich/s169/t93', 'vergleich/s151/v1',
   'lexikon', 'lexikon/wilhelm-ii', 'atlas', 'methode',
   ...Object.keys(passages).map(id => 'stelle/' + id)
@@ -66,7 +66,16 @@ async function run(browser, width) {
         }
       }
       if (hash === 'lexikon/wilhelm-ii' && !content.includes('Wilhelm II')) fail('Person fehlt')
-      if (['start','vergleich/s70/l33','atlas','lexikon/wilhelm-ii'].includes(hash)) {
+      if(hash.startsWith('kapitel/')){
+        await p.locator('[data-answer]').first().click()
+        if(!await p.locator('#feedback').innerText())fail('Kein Feedback')
+      }
+      if(hash==='film'){
+        await p.locator('video').evaluate(el=>el.play())
+        await p.waitForFunction(()=>document.querySelector('video').currentTime>.25)
+        await p.locator('video').evaluate(el=>el.pause())
+      }
+      if (['start','welt','personen','bibliothek','netz','kapitel','film','vergleich/s70/l33','atlas','lexikon/wilhelm-ii'].includes(hash)) {
         await screenshot(hash.split('/').at(-1))
       }
     }
@@ -87,6 +96,7 @@ async function run(browser, width) {
       await frames(p)
     }
     const panel = p.locator('dialog[open], [role="dialog"]:visible')
+    await jump('staaten')
     await visit(p.locator('#wind-link-1'), '#lexikon/reich')
     await visit(panel.locator('a[href="#lexikon/wilhelm-ii"]:visible'), '#lexikon/wilhelm-ii')
     await visit(panel.locator('a[href="#weg/juli"]:visible'), '#weg/juli')
@@ -134,7 +144,7 @@ async function main() {
   fs.mkdirSync(output, {recursive:true})
   const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'chrome'})
   try {
-    for (const width of [1440,390,320,768]) await run(browser, width)
+    for (const width of [1440,390,320,768,1920,2560]) await run(browser, width)
   } finally { await browser.close() }
   console.log('Screenshots', output)
   if (failures.size) {
