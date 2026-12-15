@@ -5,7 +5,9 @@
     "ruler": "Kaiser Wilhelm II.",
     "year": "1914",
     "population": "ca. 67 Mio.",
-    "url": "https://nzhistory.govt.nz/war/germany-facts"
+    "url": "https://nzhistory.govt.nz/war/germany-facts",
+    "context": "Die Novemberrevolution beendete 1918 die Monarchie. Anfang 1919 trat in Weimar eine Nationalversammlung zusammen, um eine republikanische Verfassung auszuarbeiten.",
+    "contextUrl": "https://nzhistory.govt.nz/war/germany-facts"
   },
   "oeu": {
     "capital": "Wien und Budapest (Reichshälften)",
@@ -14,7 +16,9 @@
     "year": "1914",
     "population": "ca. 51,4 Mio. (Volkszählung 1910)",
     "url": "https://nzhistory.govt.nz/war/austria-hungary-facts",
-    "populationUrl": "https://ww1.habsburger.net/en/chapters/masses-people-development-population"
+    "populationUrl": "https://ww1.habsburger.net/en/chapters/masses-people-development-population",
+    "context": "In der Doppelmonarchie lebten 1910 über 51 Millionen Menschen. Rund acht Millionen Männer wurden über den gesamten Krieg hinweg mobilisiert.",
+    "contextUrl": "https://nzhistory.govt.nz/war/austria-hungary-facts"
   },
   "osman": {
     "capital": "Konstantinopel (heute Istanbul)",
@@ -22,7 +26,9 @@
     "ruler": "Sultan Mehmed V.",
     "year": "1914",
     "population": "ca. 22 Mio.",
-    "url": "https://nzhistory.govt.nz/war/ottoman-empire-facts"
+    "url": "https://nzhistory.govt.nz/war/ottoman-empire-facts",
+    "context": "1915 und 1916 verübte die osmanische Führung einen Völkermord an den Armenierinnen und Armeniern. Zu den Verbrechen gehörten Massaker und Deportationen in die syrische Wüste.",
+    "contextUrl": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth"
   },
   "ru": {
     "capital": "Sankt Petersburg (ab Ende August Petrograd)",
@@ -30,7 +36,9 @@
     "ruler": "Zar Nikolaus II.",
     "year": "1914",
     "population": "ca. 167 Mio.",
-    "url": "https://nzhistory.govt.nz/war/russian-empire-facts"
+    "url": "https://nzhistory.govt.nz/war/russian-empire-facts",
+    "context": "1917 verlor der Zar seinen Thron. In Petrograd stritten die Provisorische Regierung und der Sowjet um Einfluss, bevor die Bolschewiki die Macht übernahmen.",
+    "contextUrl": "https://nzhistory.govt.nz/war/russian-empire-facts"
   },
   "fr": {
     "capital": "Paris",
@@ -38,7 +46,9 @@
     "ruler": "Präsident Raymond Poincaré",
     "year": "1914",
     "population": "ca. 39,6 Mio.",
-    "url": "https://nzhistory.govt.nz/war/republic-france-facts"
+    "url": "https://nzhistory.govt.nz/war/republic-france-facts",
+    "context": "Frauen hielten die landwirtschaftliche Produktion aufrecht. Bis 1918 arbeiteten etwa 430.000 Frauen in der Munitionsindustrie.",
+    "contextUrl": "https://encyclopedia.1914-1918-online.net/article/womens-mobilization-for-war-france/?format=pdf#page=4"
   },
   "gb": {
     "capital": "London",
@@ -46,7 +56,9 @@
     "ruler": "König Georg V.",
     "year": "1914",
     "population": "ca. 46 Mio. einschließlich Irlands (Kriegsbeginn, Jahr im Zahlenfeld nicht ausgewiesen)",
-    "url": "https://nzhistory.govt.nz/war/united-kingdom-facts"
+    "url": "https://nzhistory.govt.nz/war/united-kingdom-facts",
+    "context": "Auch in England starben Zivilpersonen bei deutschen Angriffen. Die geografische Entfernung zur Westfront bot keinen vollständigen Schutz.",
+    "contextUrl": "https://nzhistory.govt.nz/war/united-kingdom-facts"
   },
   "serbien": {
     "capital": "Belgrad",
@@ -54,7 +66,9 @@
     "ruler": "König Peter I. mit Prinzregent Alexander ab Juni",
     "year": "1914",
     "population": "ca. 4,5 Mio.",
-    "url": "https://nzhistory.govt.nz/war/kingdom-of-serbia-facts"
+    "url": "https://nzhistory.govt.nz/war/kingdom-of-serbia-facts",
+    "context": "Beim Rückzug 1915 flohen auch Zivilpersonen. Die Alliierten brachten Überlebende auf die griechische Insel Korfu, wo viele an den Folgen der Flucht starben.",
+    "contextUrl": "https://nzhistory.govt.nz/war/kingdom-of-serbia-facts"
   },
   "it": {
     "capital": "Rom",
@@ -62,7 +76,9 @@
     "ruler": "König Viktor Emanuel III.",
     "year": "1915",
     "population": "ca. 36 Mio.",
-    "url": "https://nzhistory.govt.nz/war/kingdom-italy-facts"
+    "url": "https://nzhistory.govt.nz/war/kingdom-italy-facts",
+    "context": "Nach der Niederlage bei Caporetto im Herbst 1917 gerieten Teile Nordostitaliens unter österreichisch-ungarische und deutsche Besatzung.",
+    "contextUrl": "https://encyclopedia.1914-1918-online.net/article/occupation-during-and-after-the-war-italy/?format=pdf#page=1"
   },
   "be": {
     "capital": "Brüssel",
@@ -70,7 +86,9 @@
     "ruler": "König Albert I.",
     "year": "1914",
     "population": "ca. 7,64 Mio.",
-    "url": "https://nzhistory.govt.nz/war/kingdom-belgium-facts"
+    "url": "https://nzhistory.govt.nz/war/kingdom-belgium-facts",
+    "context": "Ab Herbst 1914 lebte der Großteil der Bevölkerung unter deutscher Besatzung. Nur ein schmaler Streifen westlich der Yser blieb unter belgischer Kontrolle.",
+    "contextUrl": "https://nzhistory.govt.nz/war/kingdom-belgium-facts"
   },
   "bg": {
     "capital": "Sofia",
@@ -78,7 +96,9 @@
     "ruler": "Ferdinand I.",
     "year": "1915",
     "population": "ca. 4,58 Mio.",
-    "url": "https://nzhistory.govt.nz/war/bulgaria-facts"
+    "url": "https://nzhistory.govt.nz/war/bulgaria-facts",
+    "context": "Wenige Tage nach dem Waffenstillstand vom 29. September 1918 folgte Boris III. seinem Vater Ferdinand auf den Thron.",
+    "contextUrl": "https://nzhistory.govt.nz/war/bulgaria-facts"
   },
   "jp": {
     "capital": "Tokio",
@@ -86,7 +106,9 @@
     "ruler": "Kaiser Yoshihito (Taishō)",
     "year": "1914",
     "population": "ca. 52 Mio.",
-    "url": "https://nzhistory.govt.nz/war/japan-facts"
+    "url": "https://nzhistory.govt.nz/war/japan-facts",
+    "context": "Der Krieg führte japanische Truppen nach Qingdao in China. Dort lag ein deutsches Pachtgebiet. Die Kämpfe betrafen damit auch Menschen außerhalb der beteiligten Staaten.",
+    "contextUrl": "https://nzhistory.govt.nz/war/japan-facts"
   },
   "ro": {
     "capital": "Bukarest",
@@ -94,7 +116,9 @@
     "ruler": "König Ferdinand I.",
     "year": "1916",
     "population": "ca. 8 Mio.",
-    "url": "https://nzhistory.govt.nz/war/kingdom-of-romaina-facts"
+    "url": "https://nzhistory.govt.nz/war/kingdom-of-romaina-facts",
+    "context": "Der Rückzug Russlands aus dem Krieg isolierte die rumänische Regierung in der Moldau. Im Dezember 1917 schloss sie einen Waffenstillstand.",
+    "contextUrl": "https://nzhistory.govt.nz/war/kingdom-of-romaina-facts"
   },
   "pt": {
     "capital": "Lissabon",
@@ -102,7 +126,9 @@
     "ruler": "Präsident Bernardino Machado",
     "year": "1916",
     "population": "ca. 6,2 Mio.",
-    "url": "https://nzhistory.govt.nz/war/republic-portugal-facts"
+    "url": "https://nzhistory.govt.nz/war/republic-portugal-facts",
+    "context": "In Angola und Mosambik dienten afrikanische Soldaten unter europäischen Offizieren. Portugal verstärkte diese Kolonialtruppen bereits 1914.",
+    "contextUrl": "https://nzhistory.govt.nz/war/republic-portugal-facts"
   },
   "me": {
     "capital": "Cetinje",
@@ -110,7 +136,9 @@
     "ruler": "König Nikola I.",
     "year": "1914",
     "population": "ca. 436.000",
-    "url": "https://nzhistory.govt.nz/war/kingdom-montenegro-facts"
+    "url": "https://nzhistory.govt.nz/war/kingdom-montenegro-facts",
+    "context": "Nach der Besetzung 1916 stritten montenegrinische Exilgruppen in Paris über die Zukunft des Landes. Die Regierung des Königs lehnte die Vereinigung mit Serbien ab.",
+    "contextUrl": "https://nzhistory.govt.nz/war/kingdom-montenegro-facts"
   },
   "usa": {
     "capital": "Washington, D.C.",
@@ -118,7 +146,9 @@
     "ruler": "Präsident Woodrow Wilson",
     "year": "1917",
     "population": "ca. 103 Mio.",
-    "url": "https://nzhistory.govt.nz/war/united-states-america-facts"
+    "url": "https://nzhistory.govt.nz/war/united-states-america-facts",
+    "context": "Die USA mobilisierten während des Krieges rund 4,7 Millionen Menschen. Nach dem Kriegseintritt baute die Regierung eine große Expeditionsarmee für den Einsatz in Frankreich auf.",
+    "contextUrl": "https://nzhistory.govt.nz/war/united-states-america-facts"
   },
   "cn": {
     "capital": "Peking",
@@ -126,6 +156,151 @@
     "ruler": "Präsident Feng Guozhang in Peking ab August",
     "year": "1917",
     "population": "ca. 456 Mio.",
-    "url": "https://nzhistory.govt.nz/war/republic-china-facts"
+    "url": "https://nzhistory.govt.nz/war/republic-china-facts",
+    "context": "Schon im August 1916 kamen chinesische Arbeiter nach Frankreich. Private Firmen organisierten die Anwerbung, während China offiziell neutral blieb.",
+    "contextUrl": "https://nzhistory.govt.nz/war/republic-china-facts"
+  },
+  "cu": {
+    "capital": "Havanna",
+    "government": "Republik",
+    "ruler": "Präsident Mario García Menocal",
+    "year": "1917",
+    "population": "ca. 2,81 Mio. (1917 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1917&country=~CUB",
+    "rulerUrl": "https://history.state.gov/historicaldocuments/frus1917/d555",
+    "context": "1917 griffen die USA auf Kuba ein. Die sogenannte Zuckerintervention dauerte über das Kriegsende hinaus bis 1922.",
+    "contextUrl": "https://encyclopedia.1914-1918-online.net/pdf/1914-1918-Online-making_sense_of_the_war_latin_america-2015-08-24.pdf#page=6"
+  },
+  "pa": {
+    "capital": "Panama-Stadt",
+    "government": "Republik",
+    "ruler": "Präsident Ramón Maximiliano Valdés",
+    "year": "1917",
+    "population": "ca. 417.000 (1917 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1917&country=~PAN",
+    "rulerUrl": "https://history.state.gov/historicaldocuments/frus1917Supp01v01/d549",
+    "context": "Die Nationalversammlung bestätigte die Maßnahmen des Präsidenten im Krieg gegen Deutschland. Ein US-Diplomat berichtete auch über Beratungen mit der Führung der Kanalzone.",
+    "contextUrl": "https://history.state.gov/historicaldocuments/frus1917Supp01v01/d549"
+  },
+  "gr": {
+    "capital": "Athen",
+    "government": "Königreich",
+    "ruler": "König Alexander ab Juni",
+    "year": "1917",
+    "population": "ca. 5,64 Mio. (1917 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1917&country=~GRC",
+    "rulerUrl": "https://www.lse.ac.uk/Hellenic-Observatory/Assets/Documents/Publications/GreeSE-Papers/GreeSE-No158.pdf#page=32",
+    "context": "Der Streit um den Kriegseintritt spaltete das Land. Im Juni 1917 erzwangen Frankreich und Großbritannien den Abgang Konstantins I. Sein Sohn Alexander bestieg den Thron.",
+    "contextUrl": "https://www.lse.ac.uk/Hellenic-Observatory/Assets/Documents/Publications/GreeSE-Papers/GreeSE-No158.pdf#page=32"
+  },
+  "siam": {
+    "capital": "Bangkok",
+    "government": "Königreich",
+    "ruler": "König Vajiravudh (Rama VI.)",
+    "year": "1917",
+    "population": "ca. 9,46 Mio. (1917 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1917&country=~THA",
+    "rulerUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/960827/pdf/1914-1918-Online-centenary_thailand-2019-11-07.pdf#page=1",
+    "context": "Siam entsandte Freiwillige nach Europa. Wie erinnert man an diesen Einsatz, wenn die letzten Zeitzeugen nicht mehr selbst erzählen können?",
+    "contextUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/960827/pdf/1914-1918-Online-centenary_thailand-2019-11-07.pdf#page=1"
+  },
+  "lr": {
+    "capital": "Monrovia",
+    "government": "Republik",
+    "ruler": "Präsident Daniel E. Howard",
+    "year": "1917",
+    "population": "ca. 562.000 (1917 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1917&country=~LBR",
+    "rulerUrl": "https://history.state.gov/historicaldocuments/frus1917/d1080",
+    "context": "In Verhandlungen über den Kriegseintritt ging es auch um die Auflösung deutscher Firmen und die Internierung deutscher Männer im wehrpflichtigen Alter.",
+    "contextUrl": "https://history.state.gov/historicaldocuments/frus1917Supp01v01/d691"
+  },
+  "br": {
+    "capital": "Rio de Janeiro",
+    "government": "Republik",
+    "ruler": "Präsident Venceslau Brás",
+    "year": "1917",
+    "population": "ca. 25,92 Mio. (1917 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1917&country=~BRA",
+    "rulerUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957392/pdf/1914-1918-Online-bras_venceslau-2014-10-08.pdf#page=1",
+    "context": "Die Regierung griff in den Kaffeemarkt ein. 1917 begann eine neue Phase staatlicher Preisstützung, die über das Kriegsende hinausreichte.",
+    "contextUrl": "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/wenceslau-braz/biografia"
+  },
+  "gt": {
+    "capital": "Guatemala-Stadt",
+    "government": "Republik",
+    "ruler": "Präsident Manuel Estrada Cabrera",
+    "year": "1918",
+    "population": "ca. 1,63 Mio. (1918 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1918&country=~GTM",
+    "rulerUrl": "https://www.guatemala.com/aprende/historia/personajes/presidente-manuel-estrada-cabrera-1898-1920",
+    "context": "Anfang 1918 erschütterten Erdbeben die Hauptstadt. Ein US-Diplomat berichtete über Hilfslieferungen und eine Kommission aus Panama.",
+    "contextUrl": "https://history.state.gov/historicaldocuments/frus1918/d471"
+  },
+  "ni": {
+    "capital": "Managua",
+    "government": "Republik",
+    "ruler": "Präsident Emiliano Chamorro",
+    "year": "1918",
+    "population": "ca. 751.000 (1918 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1918&country=~NIC",
+    "rulerUrl": "https://sites.usc.edu/latinamerica/files/2022/04/Nicaragua.-A-Country-Study-1993.pdf#page=63",
+    "context": "Der 1916 ratifizierte Bryan-Chamorro-Vertrag sicherte den USA das alleinige Recht, in Nicaragua einen Kanal zu bauen.",
+    "contextUrl": "https://escholarship.org/content/qt64s8v661/qt64s8v661.pdf?t=pzewcy#page=59"
+  },
+  "cr": {
+    "capital": "San José",
+    "government": "Republik",
+    "ruler": "Präsident Federico Tinoco Granados",
+    "year": "1918",
+    "population": "ca. 445.000 (1918 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1918&country=~CRI",
+    "rulerUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957384/pdf/1914-1918-Online-tinoco_granados_federico-2014-10-08.pdf#page=1",
+    "context": "Tinoco kam 1917 durch einen Staatsstreich an die Macht. Seine Regierung blieb international umstritten.",
+    "contextUrl": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/957384/pdf/1914-1918-Online-tinoco_granados_federico-2014-10-08.pdf#page=1"
+  },
+  "ht": {
+    "capital": "Port-au-Prince",
+    "government": "Republik",
+    "ruler": "Präsident Philippe Sudré Dartiguenave",
+    "year": "1918",
+    "population": "ca. 2,15 Mio. (1918 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1918&country=~HTI",
+    "rulerUrl": "https://www.everycrsreport.com/reports/94-459.html",
+    "context": "Haiti stand seit 1915 unter US-Besatzung. Unter Druck unterzeichnete der Präsident 1917 die Auflösung des Parlaments.",
+    "contextUrl": "https://www.everycrsreport.com/reports/94-459.html"
+  },
+  "hn": {
+    "capital": "Tegucigalpa",
+    "government": "Republik",
+    "ruler": "Präsident Francisco Bertrand",
+    "year": "1918",
+    "population": "ca. 756.000 (1918 · Schätzung für heutige Landesgrenzen)",
+    "url": "https://nzhistory.govt.nz/war/other-states-facts",
+    "capitalUrl": "https://icr.ethz.ch/data/cshapes/",
+    "populationUrl": "https://ourworldindata.org/grapher/population?tab=table&time=1918&country=~HND",
+    "rulerUrl": "https://chepes.sedesol.gob.hn/wp-content/uploads/2025/09/LB016_La_guerra_civil_1924_en_Honduras_CHEPES_24-09-2025.pdf#page=83",
+    "context": "Der Streit um Bertrands Nachfolge mündete 1919 in einen Bürgerkrieg. Bananenunternehmen unterstützten rivalisierende Bewerber.",
+    "contextUrl": "https://chepes.sedesol.gob.hn/wp-content/uploads/2025/09/LB016_La_guerra_civil_1924_en_Honduras_CHEPES_24-09-2025.pdf#page=83"
   }
 }

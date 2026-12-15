@@ -34,10 +34,48 @@ const anchors={255:[11.4,50.7],220:[1.9,46.3],300:[20.4,46.6],365:[33.5,53.6],20
 const palette=['#365960','#67544c','#464e66','#4b6153','#765c44','#4b6375','#62556a','#3e6561','#666443']
 const tint={255:1,300:0,365:2,220:5,200:6,640:4,325:3,340:6,355:8,360:3,211:8,210:3,225:8,230:1,350:5}
 const regions=[[18,3,83],[43,31,49],[116,36,72],[80,21,54],[-82,9,147],[135,-18,91]]
+const central=['oeu','reich','osman','bg']
+const triple=['oeu','reich','it'],entente=['gb','fr','ru']
+const prewar=d=>d<'1914-07-28'
+const camp=(id,d)=>{
+ if(prewar(d))return triple.includes(id)?1:entente.includes(id)?2:0
+ const term=DATA.participation[id]
+ if(!term||d<term[0]||d>='1918-11-11'||(term[2]&&d>=term[2]&&(!term[3]||d<term[3])))return 0
+ return central.includes(id)?1:2
+}
+const groupNames=d=>prewar(d)?['Keine Zuordnung','Dreibund','Triple Entente']:['Keine Zuordnung','Mittelmächte','Alliierte und assoziierte Mächte']
+const partyTitle=id=>DATA.lex.find(o=>o.id===id).title
+const momentList=Object.entries(DATA.participation).flatMap(([id,[start,,end,again]])=>[[start,partyTitle(id)],[end,partyTitle(id)+' · Zäsur'],[again,partyTitle(id)+' · Wiedereintritt']]).filter(row=>row[0])
+momentList.push(['1914-06-28','Bündnisse vor dem Krieg'],['1918-11-11','Waffenstillstand im Westen'])
+const milestones=Object.entries(momentList.reduce((a,x)=>{(a[x[0]]??=[]).push(x);return a},{})).sort(([a],[b])=>a.localeCompare(b))
+const landmarks={
+ Westfront:[['Reims',4.03,49.26],['Arras',2.78,50.29],['Verdun',5.38,49.16],['Ypern',2.89,50.85],['Amiens',2.30,49.89],['Metz',6.18,49.12],['Straßburg',7.75,48.58]],
+ Ostfront:[['Warschau',21.01,52.23],['Brest-Litowsk',23.69,52.1],['Luzk',25.33,50.75],['Pinsk',26.10,52.12],['Lemberg',24.03,49.84],['Dünaburg',26.53,55.87]],
+ Italienfront:[['Venedig',12.34,45.44],['Triest',13.77,45.65],['Karfreit',13.58,46.25],['Asiago',11.51,45.88],['Trient',11.12,46.07]],
+ Salonikifront:[['Saloniki',22.94,40.64],['Monastir',21.34,41.03],['Doiransee',22.75,41.19]],
+ 'Rumänische Front':[['Bukarest',26.1,44.43],['Focșani',27.18,45.7],['Iași',27.59,47.16]],
+ Palästinafront:[['Jerusalem',35.22,31.78],['Gaza',34.47,31.5],['Beerscheba',34.79,31.25],['Jaffa',34.75,32.05]]
+}
+const frontData=DATA.fronts
+const layerPanel=()=>`<div data-w="alliances" class="layers" hidden>
+<div class="wbar"><select data-w="moment" aria-label="Bündniswechsel und Kriegseintritte"><option value="">Zeitpunkt wählen</option>${milestones.map(([d,items])=>'<option value="'+d+'">'+date(d)+' · '+items.map(a=>a[1]).join(' / ')+'</option>').join('')}</select><div data-w="key"></div></div>
+<details><summary>Wer gehört dazu? · Grenzen der Zuordnung</summary><div data-w="members"></div>
+<p>Die Einfärbung zeigt eine Auswahl von 27 Profilen. Grau bedeutet keine Zuordnung in dieser Auswahl. Kolonien und Dominions bleiben separat, soweit die Karte sie unterscheidet. Die Entente verband Abkommen mit unterschiedlichen Verpflichtungen. Die britischen Absprachen bedeuteten keine automatische Kriegspflicht.</p>
+<p>Ab dem 28. Juli zählen Kriegsbeteiligung und politische Seite. Die Farben unterscheiden weder militärische Stärke noch gleichzeitige Kampfhandlungen. Für Austritte dienen ausgewählte Abkommen und Waffenstillstände als Stichtage. Am 11. November 1918 endet die Darstellung der Koalitionen. Friedensverträge folgten später.</p>
+<a href="https://encyclopedia.1914-1918-online.net/article/alliance-system-1914/" target="_blank" rel="noopener">Bündnisse 1914 ↗</a> · <a href="https://encyclopedia.1914-1918-online.net/article/latin-america/" target="_blank" rel="noopener">Lateinamerika ↗</a> · <a href="#staaten">Alle Staatenprofile →</a></details></div>
+<div data-w="frontPanel" class="layers" hidden><div class="wbar"><button data-w="frontBack" aria-label="Früherer Kartenstand">←</button><select data-w="frontChoice" aria-label="Front und Kartenstand auswählen">${frontData.map((f,i)=>'<option value="'+i+'">'+date(f.date)+' · '+f.name+'</option>').join('')}</select><button data-w="frontNext" aria-label="Späterer Kartenstand">→</button><button data-w="frontFit">Zur Front</button><button data-w="previousLine" aria-pressed="false">Vergleichslinie</button></div><div data-w="frontNote"></div></div>`
 const grid=Array.from({length:37},(_,i)=>'M'+i*1000+' 0v36000'+(i<17?'M0 '+cart(0,10*i-80)[1]+'h36000':'')).join('')
 const style=`
+#world .places{position:absolute;inset:0;pointer-events:none}
+#world .places span{position:absolute;color:#fff4d8;background:#091921db;font:14px Georgia;padding:2px 6px;transform:translate(-50%,7px);white-space:nowrap;border-radius:2px}
+#world .places span:before{content:'';position:absolute;top:-9px;left:calc(50% - 3px);width:6px;height:6px;background:#fff2cd;border-radius:50%;box-shadow:0 0 0 2px #12222d}
+#world .layers{padding:6px 14px 12px;border-left:3px solid #bc9159;background:var(--card);margin-bottom:10px;overflow-wrap:anywhere}
+#world .layers summary{cursor:pointer;font:15px Georgia}
+#world .layers .sideA{color:#dc7151}#world .layers .sideB{color:#589ed5}
+#world .layers [data-w=frontNote]{font-size:14px}
+#world .layers select{min-width:0;max-width:100%}
 #world .country{cursor:pointer;stroke:#e6d5aa;stroke-width:.84;vector-effect:non-scaling-stroke;fill-rule:evenodd}
-#world .country:hover,#world .country.selected{fill:#946037;stroke:#ffe1a0;stroke-width:1.6}
+#world .country:hover,#world .country.selected{filter:brightness(1.22);stroke:#ffe1a0;stroke-width:1.9}
 #world .names{pointer-events:none;position:absolute;inset:0;overflow:hidden}
 #world .names span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.055em;font:small-caps 14px Georgia;color:#fff4d8;text-shadow:0 1px 3px #03181c,0 0 5px #03181c}
 #world .wcaption{font-size:14px;max-width:calc(100% - 85px)}
@@ -82,13 +120,12 @@ const date=d=>d.split('-').reverse().join('.')
 window.worldView=id=>{
  current=Math.max(0,events.findIndex(e=>e[0]===id))
  return `<section id="world"><style>${style}</style><h1 class="wnum" style="margin:0">Weltatlas · 1914 – 1918</h1>
- <div class="wbar"><button data-cam="global">Welt</button><button data-cam="europe">Europa</button><select data-w="region" aria-label="Weitere Regionen"><option value="">Weitere Regionen</option><option value="0">Afrika</option><option value="1">Naher Osten</option><option value="2">Ostasien</option><option value="3">Südasien</option><option value="4">Amerika</option><option value="5">Ozeanien</option></select><button data-cam="focus">Zum Ort</button><button data-layer="capitals" aria-pressed="false">Hauptstädte</button><button data-layer="edges" aria-pressed="true">Grenzen</button><button data-layer="blocs" aria-pressed="false">Kriegsparteien 1915</button><a href="#netz">Beziehungsnetz ↗</a><a href="#atlas/front-1">Westfront ↗</a></div>
- <div class="wbar"><button data-w="back" aria-label="Vorige Station">←</button><button data-w="play">▶ Abspielen</button><button data-w="next" aria-label="Nächste Station">→</button><input data-w="time" type="range" aria-label="Zeitachse" min="0" max="${events.length-1}" value="${current}"><select data-w="list" aria-label="Station wählen">${events.map(([d,t],i)=>'<option value="'+i+'">'+date(d)+' · '+t+'</option>').join('')}</select></div>
+ <div class="wbar"><button data-cam="global">Welt</button><button data-cam="europe">Europa</button><select data-w="region" aria-label="Weitere Regionen"><option value="">Weitere Regionen</option><option value="0">Afrika</option><option value="1">Naher Osten</option><option value="2">Ostasien</option><option value="3">Südasien</option><option value="4">Amerika</option><option value="5">Ozeanien</option></select><button data-cam="focus">Zum Ort</button><button data-layer="capitals" aria-pressed="false">Hauptstädte</button><button data-layer="edges" aria-pressed="true">Grenzen</button><button data-layer="blocs" aria-pressed="false">Bündnisse</button><button data-layer="fronts" aria-pressed="false">Fronten</button><a href="#atlas/front-1">Westfront ↗</a><a href="#staaten">Staaten ↗</a></div>
+ <div class="wbar" data-w="eventbar"><button data-w="back" aria-label="Vorige Station">←</button><button data-w="play">▶ Abspielen</button><button data-w="next" aria-label="Nächste Station">→</button><input data-w="time" type="range" aria-label="Zeitachse" min="0" max="${events.length-1}" value="${current}"><select data-w="list" aria-label="Station wählen">${events.map(([d,t],i)=>'<option value="'+i+'">'+date(d)+' · '+t+'</option>').join('')}</select></div>
  <div class="wbar"><label>Grenzstand <input type="date" min="1914-06-28" max="1918-12-31" data-w="date"></label><button data-w="sync" aria-pressed="true">Mit Zeitachse</button><button data-w="early">Juni 1914</button><button data-w="late">Dez. 1918</button><select data-w="country" aria-label="Staat oder Gebiet erkunden"></select></div>
- <div class="wgrid"><div class="wmap"><svg tabindex="0" aria-label="Weltkarte · Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen" xmlns="http://www.w3.org/2000/svg"><g data-w="camera"><path d="${grid}" fill="none" stroke="#77a8b8" stroke-opacity=".29" stroke-width=".65" vector-effect="non-scaling-stroke"/><path d="${DATA.geo.land}" fill="#485059" fill-rule="evenodd"/><g data-w="edges"></g></g></svg><div class="names"></div>
+ ${layerPanel()}<div class="wgrid"><div class="wmap"><svg tabindex="0" aria-label="Weltkarte · Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen" xmlns="http://www.w3.org/2000/svg"><g data-w="camera"><path d="${grid}" fill="none" stroke="#77a8b8" stroke-opacity=".29" stroke-width=".65" vector-effect="non-scaling-stroke"/><path d="${DATA.geo.land}" fill="#485059" fill-rule="evenodd"/><g data-w="edges"></g><g data-w="lines" pointer-events="none"></g></g></svg><div class="names"></div><div class="places"></div>
  <div data-w="points"></div><div class="wcaption"></div><div class="wctrl"><button data-w="plus" aria-label="Vergrößern">+</button><button data-w="minus" aria-label="Verkleinern">−</button><button data-w="full" aria-label="Vollbild">⛶</button></div></div><div class="winfo" aria-live="polite"></div></div>
- <div class="wmeta">● Ereignis · ◆ Hauptstadt · Farben unterscheiden Gebiete ohne Aussage über Unabhängigkeit. Grau zeigt Land ohne Zuordnung. Für einen Vergleich denselben Ausschnitt behalten und zwischen Juni 1914 und Dezember 1918 wechseln.<br>Grenzen nach <a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes 2.0</a> · Schvitz u. a. · bearbeitet · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Ziehen zum Verschieben, Strg + Mausrad zum Zoomen.</div>
- <div data-w="alliances" hidden>Stichtag Ende 1915 · Auswahl nach Kriegspartei, unabhängig vom Zeitregler. <b style="color:var(--red)">●</b> Mittelmächte (Berlin, Wien, Sofia, Konstantinopel) · ◆ Gegenseite (London, Paris, Rom, Petrograd, Belgrad, Brüssel und Tokio). Italien trat trotz seiner früheren Bindung an den Dreibund 1915 an der Seite der Entente in den Krieg ein. <a target="_blank" rel="noopener" href="${refs.g[1]}">GHDI ↗</a></div>
+ <div class="wmeta">● Ereignis · ◆ Hauptstadt · Ohne Bündnisebene unterscheiden Farben Gebiete unabhängig von ihrer Souveränität. Grau zeigt Land ohne Zuordnung. Für einen Vergleich denselben Ausschnitt behalten und zwischen Juni 1914 und Dezember 1918 wechseln.<br>Grenzen nach <a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes 2.0</a> · Schvitz u. a. · bearbeitet · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Ziehen zum Verschieben, Strg + Mausrad zum Zoomen.</div>
  <details><summary>Kartenkritik und Bildnachweis</summary>
  <p>Die Grenzstände folgen den Gültigkeitsdaten von CShapes 2.0 (Schvitz, Rüegger, Girardin, Cederman, Weidmann und Gleditsch, 2022). Eigene deutsche Gebietsbezeichnungen, Mercator-Projektion, gerundete Koordinaten und abgeschnittene Polarregionen. Die graue Grundkarte zeigt heutige Küsten. Kleine Abweichungen zwischen Küstenlinien sind möglich.</p>
  <p>Die Karte unterscheidet Verwaltungseinheiten, Kolonien und Staaten nicht nach Rechtsstatus. Grenzlinien sind keine Fronten. Auch bei einer Besetzung kann der Umriss unverändert bleiben. Die Ereignisleiste steuert standardmäßig den Grenzstand. Ein von Hand gewähltes Datum bleibt für Vergleiche fixiert, bis „Mit Zeitachse“ wieder aktiviert wird.</p>
@@ -102,14 +139,15 @@ window.worldMount=()=>{
  const W=()=>box.clientWidth,H=()=>box.clientHeight,unit=()=>W()*z/36000
  const pts=[...events.map((e,i)=>[e[1],...cart(e[2],e[3]),i]),...cities.map(([t,x,y,id])=>[t,...cart(x,y),id])]
  field('points').innerHTML=pts.map(([t,x,y,k])=>typeof k==='string'?'<a class="wmark city" aria-label="'+t+'" href="#lexikon/'+k+'"><span>'+t+'</span></a>':'<button class="wmark" aria-label="'+t+'"><span>'+t+'</span></button>').join('')
- const marks=[...owner.querySelectorAll('.wmark')],bloc1=['reich','oeu','osman','bg'],bloc2=['gb','fr','it','ru','serbien','be','jp']
+ const marks=[...owner.querySelectorAll('.wmark')]
  let stamp='',sync=true,selected=null,visible=true,active=[]
  function caption(){
- q('.wcaption').textContent=visible?'Grenzen · '+date(stamp):'Küstenkarte'
+ field('list').title='Ereigniszeit · unabhängig bei festem Grenzstand';q('.wcaption').textContent=visible?'Grenzen · '+date(stamp):'Küstenkarte'
  field('sync').setAttribute('aria-pressed',String(sync))
  }
  function draw(day){
  field('date').value=day
+ if(frontOn&&(sync||day!==frontData[+field('frontChoice').value].date))toggleFront(false)
  if(day!==stamp){
  stamp=day
  active=rows.filter(r=>r.from<=day&&r.to>=day).sort((a,b)=>a.name.localeCompare(b.name,'de'))
@@ -120,8 +158,9 @@ window.worldMount=()=>{
  }))
  }
   caption()
+ colorMap(day)
  const north=marks[events.length+6]
- const capital=blocs?'Petrograd':day<'1914-08-31'?'Sankt Petersburg':day<'1918-03-12'?'Petrograd':'Moskau'
+ const capital=day<'1914-08-31'?'Sankt Petersburg':day<'1918-03-12'?'Petrograd':'Moskau'
  north.setAttribute('aria-label',capital);north.firstElementChild.textContent=capital
  const xy=capital==='Moskau'?cart(37.62,55.75):cart(30.32,59.94)
  pts[events.length+6]=[capital,...xy,'ru']
@@ -137,7 +176,7 @@ window.worldMount=()=>{
  const [l,t,bottomX,bottomY]=r.box
  const related=profile[id],previous=rows.find(x=>x.id===id&&x.from<='1914-06-28'&&x.to>='1914-06-28')
  const detail=!previous?'Im Juni 1914 war dieses Gebiet im Modell noch nicht separat ausgewiesen.':previous.path===r.path?'Der Umriss entspricht dem Stand vom 28. Juni 1914. Auch bei einer Besetzung kann eine Grenze unverändert bleiben.':'Der Umriss weicht vom Stand am 28. Juni 1914 ab. Wechsle zwischen den Grenzständen und suche die veränderte Linie.'
- q('.winfo').innerHTML='<div class="wnum">Gebiet · '+date(stamp)+'</div><h2>'+r.name+'</h2><p>'+detail+'</p><p class="wmeta">CShapes · GW '+id+' · Datenintervall im Atlas '+date(r.from<'1914-06-28'?'1914-06-28':r.from)+' – '+date(r.to>'1918-12-31'?'1918-12-31':r.to)+'</p>'+(related?'<a href="#lexikon/'+related+'">Zum historischen Profil →</a><br>':'')+'<a href="#kapitel/6">Globaler Krieg →</a><div class="wbar"><button data-w="resume">Zurück zum Ereignis</button></div>'
+ q('.winfo').innerHTML='<div class="wnum">Gebiet · '+date(stamp)+'</div><h2>'+r.name+'</h2><p>'+(blocs?groupNames(stamp)[camp(related,stamp)]+' · ':'')+detail+'</p><p class="wmeta">CShapes · GW '+id+' · Datenintervall im Atlas '+date(r.from<'1914-06-28'?'1914-06-28':r.from)+' – '+date(r.to>'1918-12-31'?'1918-12-31':r.to)+'</p>'+(related?'<a href="#lexikon/'+related+'">Zum historischen Profil →</a><br>':'')+'<a href="#kapitel/6">Globaler Krieg →</a><div class="wbar"><button data-w="resume">Zurück zum Ereignis</button></div>'
  field('resume').onclick=()=>show(current)
  if(move)camera((l+bottomX)/2,(t+bottomY)/2,.77*Math.min(36000/(bottomX-l),36000*H()/W()/(bottomY-t)))
  else paint()
@@ -179,11 +218,17 @@ window.worldMount=()=>{
  field('camera').setAttribute('transform','translate('+w/2+' '+h/2+') scale('+s+') translate('+-cx+' '+-cy+')')
  const occupied=[];pts.forEach(([t,x,y,k],i)=>{
  const a=marks[i],city=typeof k==='string',X=(x-cx)*s+w/2,Y=(y-cy)*s+h/2
- a.hidden=!!(X<0||Y<0||X>w||Y>h||(city&&!capitals&&!(blocs&&(bloc1.includes(k)||bloc2.includes(k)))))
+ a.hidden=!!((frontOn&&!city)||X<0||Y<0||X>w||Y>h||(city&&!capitals&&!(blocs&&camp(k,stamp))))
  if(a.hidden)return;occupied.push([X-7,Y-7,X+7,Y+7]);if(k===current&&sync&&!selected||city&&z>14)occupied.push([X-65,Y-50,X+65,Y-10])
  a.style.left=X+'px';a.style.top=Y+'px';a.classList.toggle('active',k===current&&sync&&!selected)
- if(city){a.classList.toggle('cityLabel',z>14);a.style.color=blocs&&bloc1.includes(k)?'#ff8c63':'#bde7ff'}
+ if(city){a.classList.toggle('cityLabel',z>14);a.style.color=blocs&&camp(k,stamp)===1?'#ff8c63':'#bde7ff'}
  })
+ const places=q('.places')
+ for(const label of places.children){
+ const [x,y]=label.xy,X=(x-cx)*s+w/2,Y=(y-cy)*s+h/2,L=label.textContent.length*3.7+7
+ label.hidden=X<L||X>w-L||Y<8||Y>h-32||occupied.some(([l,t,r,b])=>X+L>l&&X-L<r&&Y+29>t&&Y-5<b)
+ if(!label.hidden){label.style.left=X+'px';label.style.top=Y+'px';occupied.push([X-L,Y-6,X+L,Y+30])}
+ }
  const names=q('.names')
  names.hidden=!visible
  if(visible)for(const el of names.children){
@@ -213,12 +258,12 @@ window.worldMount=()=>{
  if(move){history.replaceState(history.state,'','#welt/'+d);focus()}else paint()
  if(i===events.length-1)stop()
  }
- const choose=i=>{stop();show(i)}
+ const choose=i=>{stop();if(frontOn){toggleFront(false);sync=true}show(i)}
  events.forEach((_,i)=>marks[i].onclick=()=>choose(i))
  field('next').onclick=()=>choose(current+1);field('back').onclick=()=>choose(current-1)
  field('time').oninput=field('list').onchange=e=>choose(+e.target.value)
  field('play').onclick=()=>{
- if(timer)return stop();show(current,false)
+ if(timer)return stop();if(frontOn)toggleFront(false);sync=true;show(current,false)
  if(current===events.length-1)show(0);else focus()
  timer=setInterval(()=>show(current+1),7500);field('play').textContent='Ⅱ Pause'
  }
@@ -226,13 +271,14 @@ window.worldMount=()=>{
  field('minus').onclick=()=>{stop();camera(cx,cy,z/1.6)}
  field('full').hidden=!document.fullscreenEnabled
  field('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():owner.requestFullscreen()
- owner.querySelectorAll('[data-cam]').forEach(btn=>btn.onclick=()=>{stop();const k=btn.dataset.cam;if(k==='focus')show(current);else if(k==='global')camera(...cart(0,20),1);else camera(...cart(14,49),Math.min(6.6,360*H()/W()/54))})
+ owner.querySelectorAll('[data-cam]').forEach(btn=>btn.onclick=()=>{stop();const k=btn.dataset.cam;if(k==='focus')choose(current);else if(k==='global')camera(...cart(0,20),1);else camera(...cart(14,49),Math.min(6.6,360*H()/W()/54))})
  owner.querySelectorAll('[data-layer]').forEach(btn=>btn.onclick=()=>{
  const k=btn.dataset.layer,on=btn.getAttribute('aria-pressed')!=='true'
  btn.setAttribute('aria-pressed',String(on))
  if(k==='capitals')capitals=on
- if(k==='blocs'){blocs=on;field('alliances').hidden=!on;draw(stamp)}
- if(k==='edges'){visible=on;field('edges').style.display=on?'':'none';if(!on){selected=null;show(current,false)}caption()}
+ if(k==='fronts'){toggleFront(on);if(!on)setDay(stamp)}
+ if(k==='blocs'){if(on)enable();blocs=on;field('alliances').hidden=!on;draw(stamp);if(selected)inspect(selected,false)}
+ if(k==='edges'){if(!on&&frontOn)toggleFront(false);if(!on&&blocs)q('[data-layer=blocs]').click();visible=on;field('edges').style.display=on?'':'none';if(!on){selected=null;show(current,false)}caption()}
  paint()
  })
  const touches=new Map()
@@ -263,11 +309,77 @@ window.worldMount=()=>{
  let dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],'+':[0,0,1.6],'-':[0,0,1/1.6]}[e.key]
  if(!dir)return;e.preventDefault();stop();camera(cx+dir[0]*80/unit(),cy+dir[1]*80/unit(),z*(dir[2]||1),true)
  }
+ let frontOn=false,compareLines=false
+ const earlier=f=>frontData.filter(a=>a.name===f.name&&a.date<f.date).sort((a,b)=>b.date.localeCompare(a.date))[0]
+ function trace(f,old){
+ const path=f.lines.map(line=>'M'+line.map(p=>cart(...p).join(' ')).join('L')).join('')
+ const stroke=(color,w)=>'<path d="'+path+'" stroke="'+color+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(old?'stroke-dasharray="6 6"':'')+'/>'
+ return stroke('#111d22',5)+stroke(old?'#f7f3e8':'#ffce61',2.8)
+ }
+ function renderFront(fit=false){
+ const f=frontData[+field('frontChoice').value]
+ const old=earlier(f)
+ q('.places').replaceChildren(...landmarks[f.name].map(([name,x,y])=>{const el=document.createElement('span');el.xy=cart(x,y);el.textContent=name;return el}))
+ field('frontBack').disabled=+field('frontChoice').value===0
+ field('frontNext').disabled=+field('frontChoice').value===frontData.length-1
+ field('previousLine').disabled=!old
+ field('previousLine').setAttribute('aria-pressed',String(!!old&&compareLines))
+ field('lines').innerHTML=(old&&compareLines?trace(old,true):'')+trace(f,false)
+ field('frontNote').innerHTML='<b>Gold · '+f.name+' · '+date(f.date)+'</b> '+f.note+' '+external(f.url,'Kartenvorlage')+(old&&compareLines?' · Weiß gestrichelt · '+date(old.date)+' '+external(old.url,'Vorlage'):'')
+ if(fit){
+ const points=[...f.lines,...(old&&compareLines?old.lines:[])].flat().map(p=>cart(...p)),xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+ const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys)
+ camera((l+r)/2,(t+b)/2,.72*Math.min(36000/(r-l||1),36000*H()/W()/(b-t||1)))
+ }
+ }
+ function toggleFront(on){
+ frontOn=on
+ field('frontPanel').hidden=!on;field('eventbar').style.display=on?'none':''
+ q('[data-layer="fronts"]').setAttribute('aria-pressed',String(on))
+ if(!on){field('lines').innerHTML='';q('.places').replaceChildren();return}
+ chooseFront()
+ }
+ function chooseFront(){
+ const f=frontData[+field('frontChoice').value]
+ selected=null;setDay(f.date)
+ renderFront(true)
+ q('.winfo').innerHTML='<div class="wnum">Kartenlektüre · '+date(f.date)+'</div><h2>'+f.name+'</h2><p>Die goldene Linie fasst einen historischen Kartenstand zusammen. Wo kreuzt sie eine Staatsgrenze? Welche Orte liegen trotz unveränderter Grenzen auf der anderen Seite der Front?</p><p class="wmeta">Die Skizze ist stark vereinfacht. Zwischen den belegten Ständen wird kein täglicher Verlauf berechnet.</p><a href="#atlas/front-1">Westfront im Schulbuch →</a>'
+ }
+ field('frontChoice').onchange=chooseFront
+ for(const [key,delta] of [['frontBack',-1],['frontNext',1]])field(key).onclick=()=>{field('frontChoice').selectedIndex+=delta;chooseFront()}
+ field('frontFit').onclick=()=>renderFront(true)
+ field('previousLine').onclick=()=>{compareLines=!compareLines;renderFront(true)}
+ field('moment').onchange=e=>{
+ if(!e.target.value)return
+ const d=e.target.value
+ selected=null;setDay(d)
+ const items=milestones.find(m=>m[0]===d)[1]
+ q('.winfo').innerHTML='<div class="wnum">Bündnisse · '+date(d)+'</div><h2>'+items.map(a=>a[1]).join(' · ')+'</h2>'+Object.entries(DATA.participation).filter(([,term])=>term.includes(d)).map(([id,t])=>'<p>'+link('lexikon/'+id,partyTitle(id))+' · '+(d===t[0]?t[1]:d===t[3]?'Erneuter Kriegseintritt':ends[id])+'</p>').join('')+(prewar(d)?'<p>Vergleiche Italien mit dem Mai 1915. Welche Bindung hat den Kriegseintritt bestimmt?</p>':d==='1918-11-11'?'<p>Die Einfärbung endet mit dem Waffenstillstand im Westen.</p>':'')
+ }
+ function colorMap(day){
+ const names=groupNames(day)
+ field('moment').value=milestones.some(x=>x[0]===day)?day:''
+ field('key').innerHTML='<b class="sideA">■</b> '+names[1]+' &nbsp; <b class="sideB">■</b> '+names[2]
+ const sides=Object.keys(DATA.participation)
+ field('members').innerHTML=[1,2].map(n=>'<p><b>'+names[n]+'</b> · '+(sides.filter(id=>camp(id,day)===n).map(id=>link('lexikon/'+id,partyTitle(id))).join(', ')||'Kein Eintrag')+'</p>').join('')
+ for(const p of field('edges').children){
+ const code=+p.dataset.code
+ const side=camp(profile[code],day)
+ p.setAttribute('fill',blocs?['#47575b','#a84e38','#326e95'][side]:palette[tint[code]??code%palette.length])
+ }
+ }
  const obs=new ResizeObserver(paint);obs.observe(box)
  const pause=()=>{if(document.hidden||owner.closest('[data-still]')||document.querySelector('dialog[open]'))stop()}
  const toggles=new MutationObserver(pause);toggles.observe(document.documentElement,{attributeFilter:['data-still']});const modal=document.querySelector('dialog');if(modal)toggles.observe(modal,{attributeFilter:['open']})
  document.addEventListener('visibilitychange',pause)
- show(current,false);if(location.hash.startsWith('#welt/'))focus()
+ show(current,false)
+ const target=location.hash.split('/')[1]
+ if(target==='fronten')toggleFront(true)
+ else if(target==='buendnisse')q('[data-layer=blocs]').click()
+ else if(target?.startsWith('staat-')){
+ const id=target.slice(6),code=Object.keys(profile).find(k=>profile[k]===id)
+ if(code){q('[data-layer=blocs]').click();setDay(DATA.participation[id][0]);inspect(+code,true)}
+ }else if(target)focus()
  dispose=()=>{stop();cancelAnimationFrame(frame);obs.disconnect();toggles.disconnect();document.removeEventListener('visibilitychange',pause)}
 }
 window.worldCleanup=()=>{dispose();dispose=()=>{}}

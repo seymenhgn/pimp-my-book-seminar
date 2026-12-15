@@ -4,6 +4,12 @@
 
 Die HTML-Datei herunterladen und im Browser öffnen. Die Ausstellung funktioniert lokal ohne Internet. Externe Editionen, Forschungsaufsätze und Kataloge benötigen eine Verbindung.
 
+## Weltatlas und Hoheitszeichen
+
+[Bündnisse](Buendnisse.html) · [Fronten](Fronten.html) · [Staaten](Staaten.html) · [Kartenquellen](Kartenquellen.md) · [Wappenverzeichnis](Wappen.md)
+
+Die drei Direktlinks greifen auf die benachbarte Vorschau.html zu. Im ZIP zuerst den Ordner entpacken. Als Einzeldatei genügt die Vorschau.html. Zum Vergleich der Fronten unter „Fronten“ einen späteren Stand wählen und „Vergleichslinie“ aktivieren. Frühere Stände werden gestrichelt dargestellt. Die Profile sind über den Flaggenkranz, das Lexikon und die Karte erreichbar.
+
 ## Ein Rundgang in zehn Minuten
 
 1. Über „Geschichte entdecken“ nach Sarajevo gehen. Wer bewertet in Penfields Telegramm die Antwort Serbiens?
@@ -58,7 +64,7 @@ Die unabhängige Sichtprüfung ergab zu kleine Knotenbeschriftungen auf schmalen
 
 ## Offene Arbeiten
 
-- Die [Lücken der Grenzdaten](Kartenquellen.md) insbesondere für Kleinstaaten, Pachtgebiete und Grenzkonflikte abgleichen. Die Ebene der Kriegsparteien bleibt auf Ende 1915 fixiert. Grenzen, Frontverläufe, Flaggenvarianten und die noch lückenhaften Staatsprofile fachlich prüfen und erweitern.
+- Die [Lücken der Grenzdaten](Kartenquellen.md) insbesondere für Kleinstaaten, Pachtgebiete und Grenzkonflikte abgleichen. Weitere Frontabschnitte, Flaggenvarianten, Bevölkerungsbezüge und abweichende Eintrittsdaten fachlich prüfen. Die 27 Profile bilden eine Auswahl.
 - Vergleichstexte sind redaktionelle Paraphrasen. Die neun Kernstellen, Übersetzungen und die übrigen Editionen einzeln gegenprüfen. Ein direkt ediertes osmanisches Selbstzeugnis sowie weitere afrikanische, russische und kindliche Perspektiven fehlen.
 - Bildrechte und Herkunft einschließlich Film, Datierung und Urheberschaft nach Medienbericht einzeln abschließen. Keine Freigabe zur Veröffentlichung.
 - Sämtliche externen Links und Bedienpfade, echte Mobilgeräte, Screenreader, Kontrast, Druckbild, weitere Browser, Ladezeiten und Lernerfolg sind noch nicht umfassend geprüft. Die eingebetteten Medien laden mit der HTML-Datei.

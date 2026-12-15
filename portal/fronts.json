@@ -1,0 +1,440 @@
+[
+  {
+    "id": "west-1915",
+    "name": "Westfront",
+    "date": "1915-01-01",
+    "lines": [
+      [
+        [2.72,51.15],
+        [2.85,51.04],
+        [2.87,50.96],
+        [2.98,50.87],
+        [2.9,50.78],
+        [2.82,50.68],
+        [2.79,50.51],
+        [2.82,50.36],
+        [2.76,50.27],
+        [2.61,50.15],
+        [2.7,50],
+        [2.81,49.88],
+        [2.76,49.65],
+        [2.99,49.52],
+        [3.23,49.46],
+        [3.59,49.45],
+        [3.91,49.36],
+        [4.12,49.29],
+        [4.45,49.2],
+        [4.85,49.19],
+        [5.29,49.27],
+        [5.52,49.24],
+        [5.67,49.17],
+        [5.55,48.91],
+        [5.85,48.96],
+        [6.28,48.95],
+        [6.56,48.8],
+        [7.04,48.56],
+        [7.01,48.34],
+        [7.16,48.12],
+        [7.1,47.87],
+        [7.15,47.56]
+      ]
+    ],
+    "note": "Der Jahresanfang steht hier für die Übersicht von 1915. Zwischen Nordsee und Schweizer Grenze blieben die großen Frontbögen trotz der Kämpfe bestehen. Wo verläuft die Linie östlich von Reims?",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne11-01.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 11 · Stabilized Front, January–December 1915"
+  },
+  {
+    "id": "ost-mai",
+    "name": "Ostfront",
+    "date": "1915-05-01",
+    "lines": [
+      [
+        [22.86,55.08],
+        [23.07,54.82],
+        [22.95,54.45],
+        [22.64,54.14],
+        [22.69,53.83],
+        [22.4,53.54],
+        [21.93,53.36],
+        [21.48,53.2],
+        [20.74,53.05],
+        [20.05,52.95],
+        [19.58,52.62],
+        [19.94,52.34],
+        [20.18,52.02],
+        [20,51.68],
+        [20.09,51.24],
+        [20.32,50.87],
+        [20.63,50.51],
+        [20.98,50.11],
+        [21.15,49.68],
+        [21.5,49.43],
+        [22.47,49.13],
+        [23.45,48.79],
+        [24.36,48.61],
+        [25.46,48.46],
+        [26.4,48.41]
+      ]
+    ],
+    "note": "Ausschnitt von Ostpreußen bis zur Bukowina. Anfang Mai verlief die Front westlich von Warschau. Suche beim Wechsel zum September die Stadt zwischen den beiden Linien.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne31.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 31 · Gorlice–Tarnow and Russian Withdrawal, 1 May 1915"
+  },
+  {
+    "id": "ost-september",
+    "name": "Ostfront",
+    "date": "1915-09-30",
+    "lines": [
+      [
+        [26.16,55.55],
+        [26.4,55.18],
+        [26.3,54.71],
+        [26.19,54.3],
+        [26.1,53.79],
+        [26.01,53.26],
+        [25.71,52.92],
+        [25.84,52.69],
+        [26.15,52.34],
+        [26.02,52.12],
+        [25.71,51.83],
+        [25.58,51.46],
+        [25.62,51.17],
+        [25.53,50.83],
+        [25.36,50.46],
+        [25.32,50.11],
+        [25.37,49.8],
+        [25.39,49.48],
+        [25.58,49.08],
+        [25.75,48.69],
+        [26.02,48.47],
+        [26.48,48.42]
+      ]
+    ],
+    "note": "Die Skizze reicht vom Raum südlich von Dünaburg bis zur Bukowina. Nach dem russischen Rückzug lagen Warschau und Brest-Litowsk westlich der Front. Der nördliche Abschnitt bis Riga liegt außerhalb der Vorlage.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne31.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 31 · Russian Withdrawal, 30 September 1915"
+  },
+  {
+    "id": "ost-juni",
+    "name": "Ostfront",
+    "date": "1916-06-04",
+    "lines": [
+      [
+        [26.15,52.34],
+        [26.02,52.12],
+        [25.71,51.83],
+        [25.58,51.46],
+        [25.62,51.17],
+        [25.53,50.83],
+        [25.36,50.46],
+        [25.32,50.11],
+        [25.37,49.8],
+        [25.39,49.48],
+        [25.58,49.08],
+        [25.75,48.69],
+        [26.02,48.47],
+        [26.48,48.42]
+      ]
+    ],
+    "note": "Hier ist nur der Südabschnitt ab Pinsk dargestellt. Die Karte der Brussilow-Offensive zeigt zwei Stände. Achte beim Vergleich besonders auf die Gegend um Luzk.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne35.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 35 · Brusilov Offensive, 4 June 1916"
+  },
+  {
+    "id": "ost-herbst",
+    "name": "Ostfront",
+    "date": "1916-09-20",
+    "lines": [
+      [
+        [26.15,52.34],
+        [26.02,52.12],
+        [25.33,51.92],
+        [25.22,51.66],
+        [24.98,51.34],
+        [24.78,51.16],
+        [24.66,50.96],
+        [24.53,50.71],
+        [24.71,50.5],
+        [24.97,50.22],
+        [25.02,49.93],
+        [24.91,49.61],
+        [24.75,49.31],
+        [24.56,49.08],
+        [24.7,48.74],
+        [24.79,48.42],
+        [24.61,48.08],
+        [24.67,47.79]
+      ]
+    ],
+    "note": "Von Pinsk bis zu den Karpaten. Bei Luzk und in der Bukowina verlagerte sich die Front nach Westen. Wie stark unterscheidet sich die Verschiebung von der bei Pinsk?",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne35.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 35 · Brusilov Offensive, 20 September 1916"
+  },
+  {
+    "id": "saloniki",
+    "name": "Salonikifront",
+    "date": "1916-12-31",
+    "lines": [
+      [
+        [19.32,40.59],
+        [19.65,40.63],
+        [20.04,40.76],
+        [20.53,40.86],
+        [20.96,41.02],
+        [21.35,41.08],
+        [21.66,41.05],
+        [21.93,41.08],
+        [22.32,41.13],
+        [22.68,41.2],
+        [22.93,41.27],
+        [23.31,41.25],
+        [23.58,41.12],
+        [23.7,40.92],
+        [23.87,40.79]
+      ]
+    ],
+    "note": "Jahresende als Orientierung für die Übersicht von 1916. Zwischen der albanischen Küste und dem Golf von Orfano verlief die Front über die Gegend von Monastir und dem Doiransee. Besonders in Albanien ist der Verlauf stark vereinfacht.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne39.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 39 · Salonikan Front, 1915–16"
+  },
+  {
+    "id": "rumaenien",
+    "name": "Rumänische Front",
+    "date": "1917-01-07",
+    "lines": [
+      [
+        [24.75,47.69],
+        [25.08,47.38],
+        [25.55,47.1],
+        [25.68,46.84],
+        [26.07,46.59],
+        [26.32,46.35],
+        [26.43,46.04],
+        [26.66,45.83],
+        [27.12,45.8],
+        [27.55,45.78],
+        [27.92,45.54],
+        [28.12,45.43],
+        [28.49,45.43],
+        [28.78,45.28],
+        [29.24,45.42],
+        [29.65,45.44]
+      ]
+    ],
+    "note": "Nach dem Fall Bukarests im Dezember 1916 verlief die Front Anfang Januar von den Karpaten über den Raum nördlich von Focșani bis ins Donaudelta.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne38.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 38 · Rumanian Campaign, 7 January 1917"
+  },
+  {
+    "id": "italien-isonzo",
+    "name": "Italienfront",
+    "date": "1917-10-24",
+    "lines": [
+      [
+        [12.76,46.6],
+        [13.04,46.55],
+        [13.39,46.57],
+        [13.62,46.44],
+        [13.55,46.33],
+        [13.65,46.22],
+        [13.72,46.17],
+        [13.68,46.09],
+        [13.76,46.01],
+        [13.68,45.95],
+        [13.69,45.88],
+        [13.64,45.79],
+        [13.6,45.77]
+      ]
+    ],
+    "note": "Östlicher Ausschnitt unmittelbar vor dem Durchbruch bei Karfreit. Der Isonzo prägte den Verlauf der Front. Das Stadtgebiet von Triest lag noch östlich der Linie.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne15-01.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 15 · Caporetto, 24 October 1917"
+  },
+  {
+    "id": "palaestina-gaza",
+    "name": "Palästinafront",
+    "date": "1917-10-30",
+    "lines": [
+      [
+        [34.41,31.52],
+        [34.44,31.47],
+        [34.49,31.44],
+        [34.56,31.39],
+        [34.63,31.38],
+        [34.7,31.35],
+        [34.74,31.28],
+        [34.77,31.23],
+        [34.83,31.21]
+      ]
+    ],
+    "note": "Vom Mittelmeer bei Gaza ins Hinterland von Beerscheba. Die Vorlage zeigt auch spätere Bewegungen. Die Skizze beschränkt sich auf die Front vor der dritten Schlacht um Gaza.",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/fww-maps/palestine-campaign.pdf",
+    "source": "NZHistory · Palestine Campaign 1917–18, Karte"
+  },
+  {
+    "id": "italien-piave",
+    "name": "Italienfront",
+    "date": "1917-11-12",
+    "lines": [
+      [
+        [11.33,45.86],
+        [11.48,45.91],
+        [11.62,45.94],
+        [11.76,45.92],
+        [11.82,45.91],
+        [11.95,45.89],
+        [12.02,45.88],
+        [12.06,45.83],
+        [12.15,45.82],
+        [12.23,45.81],
+        [12.28,45.74],
+        [12.41,45.7],
+        [12.54,45.63],
+        [12.62,45.57],
+        [12.73,45.53]
+      ]
+    ],
+    "note": "Der Rückzug führte die italienischen Truppen bis an den Piave. Die Skizze verbindet den Raum von Asiago über den Monte Grappa mit der Adria. Wo liegt Venedig im Verhältnis zur neuen Front?",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne15-01.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 15 · Caporetto, 12 November 1917"
+  },
+  {
+    "id": "west-marz",
+    "name": "Westfront",
+    "date": "1918-03-20",
+    "lines": [
+      [
+        [2.72,51.15],
+        [2.93,50.99],
+        [3.02,50.86],
+        [2.96,50.74],
+        [2.83,50.59],
+        [2.86,50.41],
+        [3.01,50.27],
+        [3.17,50.12],
+        [3.28,50.04],
+        [3.27,49.86],
+        [3.37,49.65],
+        [3.5,49.5],
+        [3.85,49.43],
+        [4.12,49.28],
+        [4.85,49.19],
+        [5.29,49.27],
+        [5.52,49.24],
+        [5.67,49.17],
+        [5.55,48.91],
+        [5.85,48.96],
+        [6.28,48.95],
+        [6.56,48.8],
+        [7.04,48.56],
+        [7.01,48.34],
+        [7.16,48.12],
+        [7.1,47.87],
+        [7.15,47.56]
+      ]
+    ],
+    "note": "Vor den Frühjahrsoffensiven lag die Front im Raum der Somme weiter östlich als 1915. Vergleiche den Bereich zwischen Arras und Reims mit der Karte vom Juli.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne18-01.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 18 · Situation 20 March 1918"
+  },
+  {
+    "id": "palaestina-jordan",
+    "name": "Palästinafront",
+    "date": "1918-03-21",
+    "lines": [
+      [
+        [34.81,32.2],
+        [34.93,32.16],
+        [35.01,32.12],
+        [35.12,32.05],
+        [35.24,32.02],
+        [35.34,32],
+        [35.45,31.94],
+        [35.53,31.86],
+        [35.56,31.77]
+      ]
+    ],
+    "note": "Im März verlief die Front nördlich von Jaffa und Jerusalem zum Jordantal. Vergleiche den Abstand von der Mittelmeerküste bis zum östlichen Ende der Linie mit dem Stand vom Oktober 1917.",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/fww-maps/palestine-campaign.pdf",
+    "source": "NZHistory · Palestine Campaign 1917–18, Karte"
+  },
+  {
+    "id": "west-juli",
+    "name": "Westfront",
+    "date": "1918-07-18",
+    "lines": [
+      [
+        [2.72,51.15],
+        [2.91,50.98],
+        [2.93,50.86],
+        [2.77,50.78],
+        [2.53,50.72],
+        [2.6,50.63],
+        [2.83,50.57],
+        [2.83,50.4],
+        [2.89,50.28],
+        [2.68,50.08],
+        [2.57,49.91],
+        [2.47,49.74],
+        [2.57,49.63],
+        [2.87,49.56],
+        [3.08,49.44],
+        [3.15,49.23],
+        [3.25,49.06],
+        [3.41,48.99],
+        [3.7,49.01],
+        [3.96,49.16],
+        [4.05,49.27],
+        [4.3,49.18],
+        [4.85,49.19],
+        [5.29,49.27],
+        [5.52,49.24],
+        [5.67,49.17],
+        [5.55,48.91],
+        [5.85,48.96],
+        [6.28,48.95],
+        [6.56,48.8],
+        [7.04,48.56],
+        [7.01,48.34],
+        [7.16,48.12],
+        [7.1,47.87],
+        [7.15,47.56]
+      ]
+    ],
+    "note": "Die Schraffuren der Vorlage fassen die deutschen Vorstöße bis zum 18. Juli zusammen. Die Linie skizziert deren äußere Reichweite. Die einzelnen Vorstöße fanden zu verschiedenen Zeiten statt.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne18-01.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 18 · Five German Offensives, March–July 1918"
+  },
+  {
+    "id": "west-nov",
+    "name": "Westfront",
+    "date": "1918-11-11",
+    "lines": [
+      [
+        [3.85,51.2],
+        [3.73,51.05],
+        [3.71,50.83],
+        [3.94,50.6],
+        [3.96,50.45],
+        [4.22,50.29],
+        [4.31,50.05],
+        [4.52,49.93],
+        [4.84,49.84],
+        [5.08,49.71],
+        [5.39,49.54],
+        [5.62,49.26],
+        [5.75,49.12],
+        [6.28,48.95],
+        [6.56,48.8],
+        [7.04,48.56],
+        [7.01,48.34],
+        [7.16,48.12],
+        [7.1,47.87],
+        [7.15,47.56]
+      ]
+    ],
+    "note": "Am Tag des Waffenstillstands lag die Front im Norden wieder weit in Belgien. Vergleiche den Abstand zur Linie vom Juli in Flandern und im Elsass. Die späteren Besatzungszonen am Rhein sind hier ausgeblendet.",
+    "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne23-01.jpg",
+    "source": "US Military Academy · West Point, World War I, Karte 23 · Final Allied Offensive, 11 November 1918"
+  }
+]

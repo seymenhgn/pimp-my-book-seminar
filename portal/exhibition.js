@@ -1,9 +1,22 @@
-
+const ends={ru:'Frieden von Brest-Litowsk',me:'Kapitulation der Armee, die Regierung arbeitet im Exil weiter',bg:'Waffenstillstand von Saloniki',oeu:'Waffenstillstand von Villa Giusti, wirksam am Folgetag',osman:'Waffenstillstand von Mudros',ro:'Frieden von Bukarest'}
+const formatDay=d=>d.split('-').reverse().join('.')
 function stateFacts(id){
- const x=DATA.states?.[id]
+ const x=DATA.states[id]
  if(!x)return ''
- return '<details><summary>Staatsprofil · '+x.year+'</summary>'+Object.entries({capital:'Hauptstadt',government:'Staatsform',ruler:'Staatsoberhaupt',population:'Bevölkerung'}).filter(([k])=>x[k]).map(([k,t])=>'<p><b>'+t+'</b><br>'+x[k]+'</p>').join('')+external(x.url,'Nachweis')+(x.populationUrl?' · '+external(x.populationUrl,'Volkszählung'):'')+'</details>'
+ const [start,why,end,again]=DATA.participation[id],a=DATA.arms[id]
+ const notes={siam:'Trikolore ab Herbst 1917, nach dem Kriegseintritt.',oeu:'Habsburgische Farben und ungarische Trikolore als Zeichen der beiden Reichshälften.',ru:'Trikolore des Zarenreichs. Das Profil bezieht sich auf den Kriegseintritt.',gr:'Landflagge mit weißem Kreuz.',usa:'48 Sterne für die damaligen Bundesstaaten.',cn:'Fünffarbige Flagge der frühen Republik.',br:'21 Sterne in schematischer Anordnung.'}
+ const sources={url:'Staatsdaten',capitalUrl:'Hauptstadt',rulerUrl:'Staatsoberhaupt',populationUrl:'Bevölkerungsnachweis',contextUrl:'Kontext'}
+ const label={oeu:'Dreibund',reich:'Dreibund',it:'Dreibund, bei Kriegsbeginn neutral',fr:'Triple Entente',ru:'Triple Entente',gb:'Triple Entente'}[id]
+ const side=['reich','oeu','bg','osman'].includes(id)?'Mittelmächte':id==='usa'?'Assoziierte Macht':'Alliierte Seite'
+ return `<section class="countryFile">
+ <div class="heraldry">${a?`<a href="${a.url}" target="_blank" rel="noopener"><img src="${a.image}" alt="Historisches Staatszeichen · ${partyTitleSafe(id)}"></a>`:''}<div><b>Flagge und Staatszeichen</b><p>${notes[id]||'Vereinfachte Flagge der Kriegszeit.'} ${a?.note||''}</p></div></div>
+ ${a?`<details><summary>Bildnachweis · Ausgabe oder Nachzeichnung ${a.year}</summary><p>${external(a.url,a.title)} · ${a.author} · ${a.year} · ${a.licenseUrl?external(a.licenseUrl,a.license):a.license} · WebP-Fassung</p></details>`:''}
+ <h3>Staatsprofil · ${x.year}</h3><dl>${Object.entries({capital:'Hauptstadt',government:'Staatsform',ruler:'Staatsoberhaupt',population:'Bevölkerung'}).map(([k,t])=>'<div><dt>'+t+'</dt><dd>'+x[k]+'</dd></div>').join('')}</dl>
+ <h3>${side}</h3>${label?'<p>Vor dem Krieg · '+label+'</p>':''}<p><b>${formatDay(start)}</b> · ${why}${end?'<br><b>'+formatDay(end)+'</b> · '+ends[id]:''}${again?'<br><b>'+formatDay(again)+'</b> · Erneuter Kriegseintritt':''}</p>
+ ${link('welt/staat-'+id,'Im Bündnissystem verorten →')}<p>${x.context}</p>
+ <details><summary>Quellen zum Profil</summary>${Object.entries(sources).filter(([k])=>x[k]).map(([k,v])=>external(x[k],v)).join(' · ')} · ${link('lexikon/flaggen','Flaggenverzeichnis')}</details></section>`
 }
+const partyTitleSafe=id=>DATA.lex.find(o=>o.id===id).title
 const {chapters,faces,scenes}=DATA
 const num=n=>String(n).padStart(2,'0')
 const photo=i=>scenes.find(s=>+s.id===+i)||scenes[i-1]||{image:DATA.prussia,title:'',year:''}
@@ -56,7 +69,7 @@ function creditsView(id){
  <div class="catalogue">${[...scenes,...faces].map(f=>`<div><img loading="lazy" src="${images[f.image]||f.image}" alt="">${item(f)}</div>`).join('')}</div>
  <div class="method"><h2>Weitere Medien</h2>
  <p>${link('bibliothek','Lesetisch')} · Titel und Impressum des Schulbuchs, Library of Congress, 1918, ${external('https://tile.loc.gov/storage-services/public/gdcmassbookdig/schoolhistoryofg01mcki/schoolhistoryofg01mcki.pdf','Digitalisat S. 5–6')}, Public Domain laut Sammlung. Buchgestaltung, Archivmappen und Netzgrafik sind eigene Illustrationen.</p>
- <p>${link('welt','Weltkarte')} · Küstenlinien nach ${external('https://www.naturalearthdata.com/about/terms-of-use/','Natural Earth')}, Public Domain. Gebietsgrenzen nach ${external("https://icr.ethz.ch/data/cshapes/","CShapes 2.0")} · Schvitz u. a. (2022), projiziert und gerundet, ${external("https://creativecommons.org/licenses/by-nc-sa/4.0/","CC BY-NC-SA 4.0")}. ${link('atlas','Westfront')} und ${link('lexikon/flaggen','Flaggen')} mit Einzelnachweisen in den Ansichten. Historische Preußenkarte unter ${link('methode','Methode')}.</p>
+ <p>${link('staaten','Wappen und Hoheitszeichen')} · Historische Tafeln und moderne Nachzeichnungen. Urheber, zeitliche Einordnung und Lizenz stehen direkt beim jeweiligen Profil unter „Bildnachweis“.</p><p>${link('welt','Weltkarte')} · Küstenlinien nach ${external('https://www.naturalearthdata.com/about/terms-of-use/','Natural Earth')}, Public Domain. Gebietsgrenzen nach ${external("https://icr.ethz.ch/data/cshapes/","CShapes 2.0")} · Schvitz u. a. (2022), projiziert und gerundet, ${external("https://creativecommons.org/licenses/by-nc-sa/4.0/","CC BY-NC-SA 4.0")}. ${link('atlas','Westfront')} und ${link('lexikon/flaggen','Flaggen')} mit Einzelnachweisen in den Ansichten. Historische Preußenkarte unter ${link('methode','Methode')}.</p>
  <details><summary>Oswald · SIL Open Font License</summary><pre style="white-space:pre-wrap">${DATA.ofl.replaceAll('<','&lt;')}</pre></details></div>`
 }
 function exhibitionMount(v,id){

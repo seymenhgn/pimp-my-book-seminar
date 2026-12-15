@@ -55,3 +55,7 @@ Wikimedia Commons, Abruf laut Galerie am 15. Dezember 2026. Verkleinerte WebP-Da
 - [Grenzen und Datumswahl](Kartenquellen.md) nach CShapes 2.0, Schvitz u. a. (2022), CC BY-NC-SA 4.0, projiziert und gerundet. Abruf 15. Dezember 2026.
 - Kartenfilm, Netzgrafik, Buchgestaltung, Archivmappen und Flaggen sind eigene vereinfachte Darstellungen des Projekts von 2026. Ein [Flaggenblatt von 1917](https://www.loc.gov/resource/rbpe.24101100/) dient nur zum Vergleich. Die Quellenhinweise in der Karte erläutern den räumlichen und zeitlichen Geltungsbereich.
 - [Oswald](https://github.com/googlefonts/OswaldFont), Copyright 2016 The Oswald Project Authors. Lokal eingebettete Schrift. Der Lizenztext [SIL Open Font License 1.1](OFL.txt) liegt vor und ist im Portal abrufbar. Abrufdatum und genaue Dateiversion offen.
+
+## Staatenprofile und Fronten
+
+[27 Wappen und Hoheitszeichen](Wappen.md) mit Bildnachweisen und Lizenzlinks. [Frontlinien und Kartenbelege](Kartenquellen.md) mit Einordnung der historischen Abdeckung.

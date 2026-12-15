@@ -35,6 +35,9 @@ export function bundle(){
  check(json('film','').startsWith('data:video/webm')&&json('geo',null)&&json('oswald',null),'Film, Karte und Schrift')
  const boundaries=json("boundaries")
  check(boundaries.rows.length===187&&boundaries.rows.every((r:any)=>boundaries.paths[r.path]&&r.from<=r.to),"Gebietsstände")
- return {boundaries,...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,states:json('states',{}),geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
+ const participation=json('participation'),fronts=json('fronts'),arms=json('arms',{}),states=json('states',{})
+ for(const id of new Set(flagTargets||[]))check(states[id]?.context&&participation[id]?.[0]&&arms[id]?.image.startsWith('data:image/webp')&&arms[id]?.license&&arms[id]?.url,id)
+ check(fronts.length>=14&&fronts.every((f:any)=>f.url.startsWith('https://')&&f.lines.flat().every(([x,y]:number[])=>Math.abs(x)<=180&&Math.abs(y)<85)),'Frontstände')
+ return {participation,fronts,arms,boundaries,...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,states:json('states',{}),geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
 }
 
