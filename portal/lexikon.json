@@ -1,0 +1,728 @@
+[
+  {
+    "id": "reich",
+    "title": "Deutsches Kaiserreich",
+    "aliases": [
+      "Deutschland",
+      "Deutsches Reich",
+      "Germany"
+    ],
+    "type": "Staat",
+    "period": "1871–1918",
+    "text": "Das Reich bestand aus mehreren Bundesstaaten. Preußen war einer davon. Sein König war zugleich Deutscher Kaiser, vertrat das Reich nach außen und ernannte den Reichskanzler.",
+    "meaning": "Wenn im Schulbuch „Deutschland“ handelt, frage nach den einzelnen Entscheidungsträgern. Im Bericht vom 5. Juli unterscheidet der Botschafter Kaiser und Kanzler.",
+    "refs": [
+      "b5",
+      "s70",
+      "s151",
+      "s189"
+    ],
+    "links": [
+      "wilhelm-ii",
+      "oeu",
+      "julikrise",
+      "waffenstillstand"
+    ],
+    "url": "https://www.dhm.de/lemo/kapitel/kaiserreich/reich/verfassung"
+  },
+  {
+    "id": "wilhelm-ii",
+    "title": "Wilhelm II.",
+    "aliases": [
+      "William II",
+      "Kaiser Wilhelm",
+      "Wilhelm II"
+    ],
+    "type": "Person",
+    "period": "1888–1918 im Amt",
+    "text": "Deutscher Kaiser und König von Preußen. Im Gespräch vom 5. Juli 1914 stellte er dem österreichisch-ungarischen Botschafter deutsche Unterstützung in Aussicht.",
+    "meaning": "Wer von diesem Gespräch liest, hört zunächst die Stimme des Botschafters. Welche Rücksprache stand laut seinem Bericht noch aus?",
+    "refs": [
+      "b5",
+      "l33"
+    ],
+    "links": [
+      "reich",
+      "blankoscheck",
+      "szoegyeny",
+      "julikrise"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/"
+  },
+  {
+    "id": "oeu",
+    "title": "Österreich-Ungarn",
+    "aliases": [
+      "Österreich",
+      "Ungarn",
+      "Austria-Hungary",
+      "Donaumonarchie"
+    ],
+    "type": "Staat",
+    "period": "1867–1918",
+    "text": "Die Doppelmonarchie verband zwei Reichshälften unter einem Herrscher. Die Außenpolitik war gemeinsam. Deshalb führen das österreichische und das ungarische Motiv am Buch zum selben Staat.",
+    "meaning": "Wien wollte wissen, welche Unterstützung Berlin für ein Vorgehen gegen Serbien zusagte. Schau, welche Antwort der Botschafter nach Wien meldete.",
+    "refs": [
+      "b5",
+      "s70"
+    ],
+    "links": [
+      "reich",
+      "serbien",
+      "szoegyeny",
+      "blankoscheck"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/austria-hungary/"
+  },
+  {
+    "id": "serbien",
+    "title": "Serbien",
+    "aliases": [
+      "Serbia",
+      "Königreich Serbien"
+    ],
+    "type": "Staat",
+    "period": "Juli 1914",
+    "text": "Österreich-Ungarn stellte dem Königreich nach dem Attentat von Sarajevo ein Ultimatum und erklärte ihm am 28. Juli den Krieg.",
+    "meaning": "Im Schulbuch erscheint Serbien als Ziel eines vermuteten Beschlusses. Eine serbische Stellungnahme fehlt in dieser Auswahl.",
+    "refs": [
+      "s70",
+      "b5"
+    ],
+    "links": [
+      "oeu",
+      "julikrise",
+      "me"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914-1-1/"
+  },
+  {
+    "id": "julikrise",
+    "title": "Julikrise",
+    "aliases": [
+      "July Crisis"
+    ],
+    "type": "Ereignis",
+    "period": "Juni bis August 1914",
+    "text": "Nach dem Attentat von Sarajevo am 28. Juni eskalierte der Konflikt zwischen Wien und Belgrad. Die Entscheidungen weiterer Regierungen weiteten den Krieg Anfang August aus.",
+    "meaning": "Ein Kalendereintrag kann eine Vermutung wie eine gesicherte Tatsache wirken lassen. Vergleiche die Wortwahl im Kapitel mit der Chronik.",
+    "refs": [
+      "s70",
+      "s181",
+      "l33",
+      "b5"
+    ],
+    "links": [
+      "blankoscheck",
+      "serbien",
+      "ru",
+      "reich"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914-1-1/"
+  },
+  {
+    "id": "blankoscheck",
+    "title": "Blankoscheck",
+    "aliases": [
+      "Blank Cheque",
+      "Blankovollmacht"
+    ],
+    "type": "Begriff",
+    "period": "5. und 6. Juli 1914",
+    "text": "Bezeichnung für die weitreichende deutsche Rückendeckung für Österreich-Ungarn in der Krise mit Serbien. Der Ausdruck fasst politische Zusagen zusammen.",
+    "meaning": "Ob Berlin mit der Zusage einen lokalen Krieg begrenzen wollte oder eine Ausweitung in Kauf nahm, ist eine Frage nach Motiven. Welchen Teil davon belegt der Bericht?",
+    "refs": [
+      "b5",
+      "l33",
+      "s70"
+    ],
+    "links": [
+      "julikrise",
+      "wilhelm-ii",
+      "oeu"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/"
+  },
+  {
+    "id": "lichnowsky",
+    "title": "Lichnowsky",
+    "aliases": [
+      "Karl Max Fürst von Lichnowsky",
+      "Lichnovsky"
+    ],
+    "type": "Person",
+    "period": "1912–1914 in London",
+    "text": "Karl Max Fürst von Lichnowsky vertrat das Deutsche Reich in London. Im Rückblick schilderte er, wie er von der deutschen Zustimmung zu Wiens Vorgehen erfuhr.",
+    "meaning": "Sein zeitlicher Abstand zählt. Er verweist auf ein Protokoll, dessen Identität mit dem hier gezeigten Bericht offenbleibt.",
+    "refs": [
+      "l33",
+      "b5"
+    ],
+    "links": [
+      "gb",
+      "reich",
+      "szoegyeny"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914-1-1/"
+  },
+  {
+    "id": "szoegyeny",
+    "title": "Szögyény-Marich",
+    "aliases": [
+      "Ladislaus Graf von Szögyény-Marich",
+      "Szogyeny"
+    ],
+    "type": "Person",
+    "period": "5. Juli 1914",
+    "text": "Der österreichisch-ungarische Botschafter in Berlin berichtete Außenminister Berchtold über seine Unterredung mit dem Kaiser.",
+    "meaning": "Als Gesprächspartner war er nahe am Ereignis. Welche Nachricht wollte er nach Wien übermitteln? Auch ein Bericht am selben Tag enthält seine Auswahl.",
+    "refs": [
+      "b5"
+    ],
+    "links": [
+      "wilhelm-ii",
+      "oeu",
+      "lichnowsky"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/"
+  },
+  {
+    "id": "bagnold",
+    "title": "Enid Bagnold",
+    "aliases": [
+      "Bagnold"
+    ],
+    "type": "Person",
+    "period": "1889–1981",
+    "text": "Die britische Schriftstellerin veröffentlichte 1918 A Diary Without Dates. Die Erzählerin beobachtet im Krankenhaus, wie wenig Abwechslung ein Patient vom Bett aus hat.",
+    "meaning": "Sie stellt sich vor, was der Blick auf die Straßenbahn für Mr. Wicks bedeuten könnte. Wo bleibt seine eigene Stimme?",
+    "refs": [
+      "t93"
+    ],
+    "links": [
+      "krankenpflege",
+      "gb"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/literature-great-britain-and-ireland/"
+  },
+  {
+    "id": "krankenpflege",
+    "title": "Krankenpflege",
+    "aliases": [
+      "Pflege",
+      "Lazarett",
+      "Nursing"
+    ],
+    "type": "Begriff",
+    "period": "1914–1918",
+    "text": "Pflege im Krieg umfasste medizinische Betreuung und die Begleitung durch lange Aufenthalte auf der Station. Ausgebildete Kräfte und freiwillige Helferinnen teilten sich die Arbeit.",
+    "meaning": "Der Standort eines Bettes wird bei Bagnold zur Frage der Fürsorge. Was lässt die institutionelle Sicht des Schulbuchs dabei offen?",
+    "refs": [
+      "t93",
+      "s169"
+    ],
+    "links": [
+      "bagnold",
+      "rehabilitation"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/nurses/"
+  },
+  {
+    "id": "rehabilitation",
+    "title": "Rehabilitation",
+    "aliases": [
+      "Wiedereingliederung",
+      "Versehrtenfürsorge"
+    ],
+    "type": "Begriff",
+    "period": "1918",
+    "text": "Rehabilitation soll nach einer Verletzung Selbstständigkeit und gesellschaftliche Teilhabe ermöglichen. Das US-Schulbuch stellt die berufliche Ausbildung in den Mittelpunkt.",
+    "meaning": "Achte beim Lesen auf den Unterschied zwischen einem politischen Versprechen und seiner Einlösung im Leben einzelner Verwundeter.",
+    "refs": [
+      "s169",
+      "t93"
+    ],
+    "links": [
+      "usa",
+      "krankenpflege"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/war-losses-usa/"
+  },
+  {
+    "id": "waffenstillstand",
+    "title": "Waffenstillstand",
+    "aliases": [
+      "Compiègne",
+      "Armistice"
+    ],
+    "type": "Begriff",
+    "period": "11. November 1918",
+    "text": "Ein Waffenstillstand setzt durch Vereinbarung der Beteiligten Kampfhandlungen aus. Artikel I der Vereinbarung mit Deutschland nennt dafür an Land und in der Luft eine Frist von sechs Stunden.",
+    "meaning": "Welche Wertung fügt das Schulbuch dieser Regelung hinzu? Der Zeitpunkt des Waffenstillstands und der spätere Friedensschluss sind zu unterscheiden.",
+    "refs": [
+      "v1",
+      "s151",
+      "s189"
+    ],
+    "links": [
+      "kapitulation",
+      "reich",
+      "fr"
+    ],
+    "url": "https://ihl-databases.icrc.org/assets/treaties/150-IHL-10-EN.pdf#page=6"
+  },
+  {
+    "id": "kapitulation",
+    "title": "Kapitulation",
+    "aliases": [
+      "Surrender"
+    ],
+    "type": "Begriff",
+    "period": "November 1918",
+    "text": "Kapitulation bezeichnet die Aufgabe des Widerstands und die Übergabe an den Gegner. Die Haager Landkriegsordnung behandelt Kapitulation und Waffenstillstand in getrennten Kapiteln.",
+    "meaning": "Das Schulbuch deutet die Bedingungen zunächst als faktische Kapitulation. In der Chronik verschwindet die Einschränkung. Prüfe beides am Vertragstext.",
+    "refs": [
+      "s151",
+      "s189",
+      "v1"
+    ],
+    "links": [
+      "waffenstillstand",
+      "reich"
+    ],
+    "url": "https://ihl-databases.icrc.org/assets/treaties/150-IHL-10-EN.pdf#page=6"
+  },
+  {
+    "id": "fr",
+    "title": "Frankreich",
+    "aliases": [
+      "France"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Frankreich kämpfte auf alliierter Seite. Auch Soldaten aus den französischen Kolonien in Nordafrika dienten in Europa.",
+    "meaning": "Wer verschwindet aus dem Blick, wenn ein ganzes Kolonialreich unter einer Flagge erscheint?",
+    "refs": [],
+    "links": [
+      "be",
+      "gb",
+      "waffenstillstand"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "ru",
+    "title": "Russland",
+    "aliases": [
+      "Zarenreich",
+      "Russia",
+      "Russisches Reich"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Das Zarenreich kämpfte an der Ostfront gegen das Deutsche Reich und Österreich-Ungarn. In Ostpreußen erlitt es bei Tannenberg eine schwere Niederlage.",
+    "meaning": "Lichnowsky erwähnt das Risiko eines Krieges mit Russland. Lies diesen Rückblick vor dem Hintergrund seiner Kenntnis des weiteren Verlaufs.",
+    "refs": [
+      "l33"
+    ],
+    "links": [
+      "reich",
+      "julikrise"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "be",
+    "title": "Belgien",
+    "aliases": [
+      "Belgium"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Der deutsche Einmarsch in das neutrale Belgien im August 1914 trug zum britischen Kriegseintritt bei.",
+    "meaning": "Die Julikrise begann auf dem Balkan. Belgiens Beispiel zeigt die Ausweitung nach Westen.",
+    "refs": [],
+    "links": [
+      "gb",
+      "fr",
+      "reich"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914-1-1/"
+  },
+  {
+    "id": "osman",
+    "title": "Osmanisches Reich",
+    "aliases": [
+      "Turkey",
+      "Türkei",
+      "Ottoman Empire"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Das Osmanische Reich schloss sich den Mittelmächten an. Zu den Kriegsschauplätzen gehörten die Halbinsel Gallipoli und Mesopotamien.",
+    "meaning": "Der Waffenstillstand von Mudros Ende Oktober 1918 ging dem Abkommen mit Deutschland voraus. Welches Kriegsende bezeichnet der 11. November?",
+    "refs": [
+      "v1"
+    ],
+    "links": [
+      "waffenstillstand",
+      "bg",
+      "reich"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/mudros-armistice-of/"
+  },
+  {
+    "id": "usa",
+    "title": "USA",
+    "aliases": [
+      "United States",
+      "Vereinigte Staaten",
+      "Amerika"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Die Vereinigten Staaten traten 1917 gegen das Deutsche Reich in den Krieg ein. Das Schulbuch richtete sich an ein amerikanisches Publikum.",
+    "meaning": "Wenn von der Pflicht der Nation die Rede ist, welche Gemeinschaft und welche Zukunft stellen sich die Autoren vor?",
+    "refs": [
+      "s169"
+    ],
+    "links": [
+      "rehabilitation",
+      "cu",
+      "pa"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "gb",
+    "title": "Großbritannien",
+    "aliases": [
+      "Vereinigtes Königreich",
+      "Great Britain",
+      "Britisches Empire",
+      "UK"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Das Vereinigte Königreich trat 1914 in den Krieg ein. Menschen aus den Dominions und Kolonien des britischen Empire nahmen an unterschiedlichen Fronten teil.",
+    "meaning": "Lichnowsky schreibt aus der Perspektive eines Diplomaten in London. Bagnolds Erzählerin lenkt den Blick in einen Krankensaal.",
+    "refs": [
+      "l33",
+      "t93"
+    ],
+    "links": [
+      "lichnowsky",
+      "bagnold",
+      "be"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "it",
+    "title": "Italien",
+    "aliases": [
+      "Italy"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1915",
+    "text": "Italien war vor dem Krieg mit Deutschland und Österreich-Ungarn verbündet. Im Mai 1915 trat es auf der Gegenseite in den Krieg ein.",
+    "meaning": "Ein Bündnis vor dem Krieg bestimmt nicht automatisch die spätere Kriegspartei. Welchen Stand zeigt eine Karte?",
+    "refs": [],
+    "links": [
+      "oeu",
+      "reich"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "jp",
+    "title": "Japan",
+    "aliases": [
+      "Japanisches Kaiserreich"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Japan kämpfte als Verbündeter Großbritanniens und besetzte deutsche Besitzungen im Pazifik sowie deutsch kontrolliertes Gebiet in China.",
+    "meaning": "Aus Tokio und Peking hatte dieselbe Gebietsverschiebung unterschiedliche politische Bedeutung.",
+    "refs": [],
+    "links": [
+      "cn",
+      "gb",
+      "reich"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "bg",
+    "title": "Bulgarien",
+    "aliases": [
+      "Bulgaria"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1915",
+    "text": "Bulgarien schloss sich den Mittelmächten an und beteiligte sich 1915 am Feldzug gegen Serbien.",
+    "meaning": "Vergleiche das Beitrittsjahr mit dem Ultimatum von 1914. Die Gruppierung auf dem Balkan änderte sich während des Krieges.",
+    "refs": [],
+    "links": [
+      "serbien",
+      "oeu"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "me",
+    "title": "Montenegro",
+    "aliases": [
+      "Königreich Montenegro"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1914",
+    "text": "Das Königreich trat 1914 an der Seite Serbiens in den Krieg ein. Die beiden Balkankriege hatten es bereits stark belastet.",
+    "meaning": "Welche Vorgeschichte blendet ein Zeitstrahl aus, der erst im Sommer 1914 einsetzt?",
+    "refs": [],
+    "links": [
+      "serbien",
+      "oeu"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/montenegro/"
+  },
+  {
+    "id": "pt",
+    "title": "Portugal",
+    "aliases": [
+      "Portugiesische Republik"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1916",
+    "text": "Portugal wurde im März 1916 Kriegspartei. Der Eintritt war im Land lange umstritten.",
+    "meaning": "Die Flagge steht für einen Staat. Wie viel sagt sie über die Meinung seiner Bevölkerung aus?",
+    "refs": [],
+    "links": [
+      "gb",
+      "ro"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/portugal/"
+  },
+  {
+    "id": "ro",
+    "title": "Rumänien",
+    "aliases": [
+      "Romania",
+      "Roumania"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1916",
+    "text": "Rumänien vereinbarte im August 1916 in Bukarest mit den Ententemächten die Bedingungen seines Kriegseintritts.",
+    "meaning": "Vergleiche den Zeitpunkt mit Italiens Entscheidung. Auch nach 1914 verhandelten Regierungen über die Zusammensetzung der Kriegsparteien.",
+    "refs": [],
+    "links": [
+      "it",
+      "ru",
+      "oeu"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/bratianu-ion-ic/"
+  },
+  {
+    "id": "cu",
+    "title": "Kuba",
+    "aliases": [
+      "Cuba"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Kuba trat im April 1917 kurz nach den Vereinigten Staaten in den Krieg gegen Deutschland ein.",
+    "meaning": "Vergleiche Panama. Welche Rolle spielte der politische Einfluss der USA im karibischen Raum?",
+    "refs": [],
+    "links": [
+      "usa",
+      "pa"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "pa",
+    "title": "Panama",
+    "aliases": [
+      "Republik Panama"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Panama und Kuba traten beide im April 1917 auf alliierter Seite in den Krieg ein.",
+    "meaning": "Weshalb sollten wir den Blick über die Vereinigten Staaten hinaus auf die Entscheidungen in Mittelamerika richten?",
+    "refs": [],
+    "links": [
+      "cu",
+      "usa",
+      "gt"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "gr",
+    "title": "Griechenland",
+    "aliases": [
+      "Greece"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Griechenland trat im Juni 1917 offiziell auf alliierter Seite in den Krieg ein. Schon vorher war es in den Konflikt verwickelt.",
+    "meaning": "Ein formelles Eintrittsdatum erzählt nur einen Teil der Geschichte. Welche früheren politischen Konflikte fehlen in der Jahreszahl?",
+    "refs": [],
+    "links": [
+      "bg",
+      "serbien"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959464/pdf/1914-1918-Online-greece-2014-10-08.pdf"
+  },
+  {
+    "id": "siam",
+    "title": "Siam",
+    "aliases": [
+      "Thailand"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Siam erklärte Deutschland und Österreich-Ungarn 1917 den Krieg. Im folgenden Jahr entsandte das Königreich ein Kontingent nach Frankreich.",
+    "meaning": "Der Einsatz verbindet die Geschichte Südostasiens mit der europäischen Westfront.",
+    "refs": [],
+    "links": [
+      "fr",
+      "cn"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/siam/"
+  },
+  {
+    "id": "lr",
+    "title": "Liberia",
+    "aliases": [
+      "Republik Liberia"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Die westafrikanische Republik zählte ab 1917 zu den Kriegsparteien auf alliierter Seite.",
+    "meaning": "In der Staatenliste erhält Liberia einen eigenen Eintrag. Viele andere afrikanische Regionen erscheinen unter europäischen Kolonialmächten. Was macht diese Auswahl sichtbar?",
+    "refs": [],
+    "links": [
+      "fr",
+      "gb"
+    ],
+    "url": "https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html"
+  },
+  {
+    "id": "cn",
+    "title": "China",
+    "aliases": [
+      "Republik China"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "China trat 1917 in den Krieg ein. Ein Ziel seiner Politik war die Rückgewinnung von Rechten in der Provinz Shandong.",
+    "meaning": "Vergleiche Japan. Zwei Staaten auf derselben Kriegsseite konnten in Ostasien konkurrierende Ziele verfolgen.",
+    "refs": [],
+    "links": [
+      "jp",
+      "siam"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/war-aims-and-war-aims-discussions-china/"
+  },
+  {
+    "id": "br",
+    "title": "Brasilien",
+    "aliases": [
+      "Brazil"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1917",
+    "text": "Brasilien beendete 1917 seine Neutralität und erklärte Deutschland den Krieg. Im Folgejahr stellte es einen Marineverband für den Kriegseinsatz auf.",
+    "meaning": "Welche Formen der Beteiligung bleiben unsichtbar, wenn die Karte ausschließlich Landfronten zeigt?",
+    "refs": [],
+    "links": [
+      "usa",
+      "cu"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/brazilian-naval-division-for-war-operations-dnog-1-1/"
+  },
+  {
+    "id": "gt",
+    "title": "Guatemala",
+    "aliases": [
+      "Republik Guatemala"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1918",
+    "text": "Guatemala brach im April 1917 seine Beziehungen zum Deutschen Reich ab. Erst im April 1918 folgte der Kriegseintritt.",
+    "meaning": "Welche der beiden Entscheidungen sollte eine Zeitleiste als Eintritt zählen?",
+    "refs": [],
+    "links": [
+      "pa",
+      "ni"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "ni",
+    "title": "Nicaragua",
+    "aliases": [
+      "Republik Nicaragua"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1918",
+    "text": "Nicaragua beendete im Mai 1917 die diplomatischen Beziehungen zu Deutschland und trat im Mai 1918 in den Krieg ein.",
+    "meaning": "Vergleiche Guatemala und Costa Rica. Welche zeitlichen Muster ergeben sich in der Region?",
+    "refs": [],
+    "links": [
+      "gt",
+      "cr"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "cr",
+    "title": "Costa Rica",
+    "aliases": [],
+    "type": "Staat",
+    "period": "Kriegseintritt 1918",
+    "text": "Costa Rica trennte im September 1917 die diplomatischen Beziehungen zu Deutschland. Im Mai 1918 wurde das Land Kriegspartei.",
+    "meaning": "Welche Handlung belegt ein diplomatischer Bruch, welche erst eine Kriegserklärung?",
+    "refs": [],
+    "links": [
+      "ni",
+      "hn"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "ht",
+    "title": "Haiti",
+    "aliases": [
+      "Republik Haiti"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1918",
+    "text": "Haiti brach im Juni 1917 die Beziehungen zu Deutschland ab. Der Kriegseintritt folgte im Juli 1918.",
+    "meaning": "Kuba gehörte bereits 1917 zu den Kriegsparteien. Auch in der Karibik gab es verschiedene Zeitpunkte politischer Entscheidungen.",
+    "refs": [],
+    "links": [
+      "cu",
+      "hn"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  },
+  {
+    "id": "hn",
+    "title": "Honduras",
+    "aliases": [
+      "Republik Honduras"
+    ],
+    "type": "Staat",
+    "period": "Kriegseintritt 1918",
+    "text": "Honduras beendete im Mai 1917 die Beziehungen zu Deutschland und trat im Juli 1918 in den Krieg ein.",
+    "meaning": "Was verrät der späte Eintritt über die Beteiligung des Landes? Der Umfang seiner Rolle lässt sich aus dem Datum allein nicht ableiten.",
+    "refs": [],
+    "links": [
+      "ht",
+      "ni"
+    ],
+    "url": "https://encyclopedia.1914-1918-online.net/article/latin-america/"
+  }
+]
