@@ -33,5 +33,5 @@ export function bundle(){
  check(scenes.length===10&&scenes.every((f,i)=>f.id===i+1&&f.url&&f.author&&f.image&&f.license),'Kapitelbilder')
  check(faces.every((f:any)=>f.url&&f.license&&ids(lex).has(f.id)),'Gesichter')
  check(json('film','').startsWith('data:video/webm')&&json('geo',null)&&json('oswald',null),'Film, Karte und Schrift')
- return {...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
+ return {...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,states:json('states',{}),geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
 }
