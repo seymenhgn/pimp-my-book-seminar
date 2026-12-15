@@ -71,7 +71,7 @@ let current=0,dispose=()=>{}
 const date=d=>d.split('-').reverse().join('.')
 window.worldView=id=>{
  current=Math.max(0,events.findIndex(e=>e[0]===id))
- return `<section id="world"><style>${style}</style><div class="wnum">Weltatlas · 1914 – 1918</div>
+ return `<section id="world"><style>${style}</style><h1 class="wnum" style="margin:0">Weltatlas · 1914 – 1918</h1>
  <div class="wbar"><button data-cam="global">Welt</button><button data-cam="europe">Europa</button><button data-cam="focus">Zum Ort</button><button data-layer="capitals" aria-pressed="false">Hauptstädte</button><button data-layer="edges" aria-pressed="true">Grenzskizze 1914</button><button data-layer="blocs" aria-pressed="false">Kriegsparteien 1915</button><a href="#netz">Beziehungsnetz ↗</a><a href="#atlas/front-1">Westfront ↗</a></div>
  <div class="wbar"><button data-w="back" aria-label="Vorige Station">←</button><button data-w="play">▶ Abspielen</button><button data-w="next" aria-label="Nächste Station">→</button><input data-w="time" type="range" aria-label="Zeitachse" min="0" max="${events.length-1}" value="${current}"><select data-w="list" aria-label="Station wählen">${events.map(([d,t],i)=>'<option value="'+i+'">'+date(d)+' · '+t+'</option>').join('')}</select></div>
  <div class="wgrid"><div class="wmap"><svg tabindex="0" aria-label="Weltkarte · Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen" xmlns="http://www.w3.org/2000/svg"><g data-w="camera"><path d="${grid}" fill="none" stroke="#77a8b8" stroke-opacity=".29" stroke-width=".65" vector-effect="non-scaling-stroke"/><path d="${DATA.geo.land}" fill="#53645f" fill-rule="evenodd" stroke="#bbbaa2" stroke-width=".75" vector-effect="non-scaling-stroke"/><g data-w="edges">${borders.map(([k,l])=>'<path d="'+edgePath(l)+'" fill="none" stroke="#f8d8a4" stroke-dasharray="4 3" stroke-width="1.25" vector-effect="non-scaling-stroke"/>').join('')}</g></g></svg>
@@ -162,4 +162,3 @@ window.worldMount=()=>{
 }
 window.worldCleanup=()=>{dispose();dispose=()=>{}}
 })()
-
