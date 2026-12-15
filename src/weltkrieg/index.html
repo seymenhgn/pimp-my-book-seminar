@@ -176,26 +176,46 @@ html[data-still] #motion .resume{display:block}
 html[data-still]{scroll-behavior:auto}
 html[data-still] #book .lid{--angle:0deg}
 html[data-still] #book:not(.open) .lid{transform:rotateY(0deg)}
-html{scroll-padding-top:var(--bar-height,95px);--drift:34px}
+html{scroll-padding-top:var(--bar-height,95px);--drift:clamp(64px,7vw,105px);--lift:32px;--side:calc(-.78 * var(--drift));--zoom:.94;--early:-48px}
 @media(min-width:901px) and (max-width:1090px){header nav{gap:12px;font-size:13px;margin:0 auto}header .bar{gap:8px}.brand{font-size:20px;gap:7px}}
-@media(max-width:600px){html{--drift:19px}#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
+@media(max-width:600px){html{--drift:44px;--lift:20px;--early:-32px}#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
 @media(max-width:390px){.brand{font-size:17px}.brand svg{width:25px}#theme{padding:6px 8px;gap:5px}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @keyframes readingFlow{
- 0%{opacity:0;translate:0 var(--drift)}
- 15%,86%{opacity:1;translate:0 0}
- 100%{opacity:0;translate:0 calc(-1 * var(--drift))}
+ 0%{opacity:0;translate:var(--side) var(--lift);scale:var(--zoom)}
+ 6%{opacity:.64}
+ 12%{opacity:1}
+ 18%,79%{opacity:1;translate:0 0;scale:1}
+ 86%{opacity:1}
+ 92%{opacity:.54}
+ 100%{opacity:0;translate:calc(-1 * var(--side)) calc(-1 * var(--lift));scale:var(--zoom)}
 }
 @keyframes galleryFlow{
- 0%,3%{opacity:0;translate:0 var(--drift);scale:.965}
- 20%,87%{opacity:1;translate:0 0;scale:1}
- 100%{opacity:0;translate:0 calc(-1 * var(--drift));scale:.98}
+ 0%{opacity:0;translate:0 var(--drift);scale:.77;rotate:var(--lean,4deg)}
+ 8%{opacity:.86}
+ 13%{opacity:1}
+ 20%,82%{opacity:1;translate:0 0;scale:1;rotate:0deg}
+ 100%{opacity:0;translate:0 calc(-1 * var(--drift));scale:.82;rotate:calc(-1 * var(--lean,4deg))}
 }
-@keyframes inkFlow{0%,4%{scale:0 1}23%,100%{scale:1 1}}
-@keyframes lineFlow{from{scale:0 1}26%,100%{scale:1 1}}
-@keyframes arrival{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes inkFlow{0%,2%{scale:0 1}19%,100%{scale:1 1}}
+@keyframes lineFlow{from{scale:0 1}20%,100%{scale:1 1}}
+@keyframes arrival{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@keyframes welcome{from{opacity:0;translate:calc(-1 * var(--drift)) 14px;scale:.93}to{opacity:1;translate:0 0;scale:1}}
 @media screen and (prefers-reduced-motion:no-preference){
- html:not([data-still]) .hero>div{animation:arrival .7s ease-out}
+ html:not([data-still]) .hero>div{animation:welcome .78s cubic-bezier(.16,.76,.22,1)}
+ main{overflow-x:clip}
+ main :is(h1,h2,.probe h3,#befund h3,#cohead){transform-origin:12% center}
+ main :is(.collection,#atlas) h2{transform-origin:center}
+ main :is(.labIntro,.hero)>small{--side:var(--drift)}
+ main :is(.hero,.labIntro)>small{transform-origin:center}
+ @media(max-width:600px){main :is(h1,h2,.probe h3,#befund h3,#cohead){transform-origin:30% center}}
+ 
+ main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--zoom:.86;--side:calc(-1 * var(--drift));--lift:24px}
+ .pair>div:nth-child(even),.evidence article:nth-child(even),.split>div:nth-child(even),.story,.contextGrid>div:last-child{--side:var(--drift)}
+ main :is(.sheet,.evidence article){--zoom:.89;--lift:40px}
+ #plates>a:nth-child(even){--lean:-4deg}
+ @media(max-width:600px){main :is(h1,h2,.labIntro h3,.probe h3,#befund h3,#cohead){--lift:14px}}
+ 
  html:not([data-still]) main details[open]>p{animation:arrival .32s ease-out}
  @supports (animation-timeline:view()) {
  html:not([data-still]) main :is(
@@ -206,13 +226,13 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:34px}
  #befund>:is(p,h3,small),#methode details[open]>p,#plates>a
  ):not(:focus-within){
  animation:readingFlow 1s linear both;
- animation-timeline:view(block var(--cut,50px) 0px);
+ animation-timeline:view(block var(--cut,50px) var(--early));
  }
  html:not([data-still]) main #plates>a:not(:focus-within){
- animation-name:galleryFlow;
+ animation-name:galleryFlow; animation-timeline:view(block var(--cut,50px) calc(var(--early) * 2));
  animation-range:cover var(--lag,0%) cover 100%;
  }
- #plates>a:nth-child(2){--lag:2%}#plates>a:nth-child(3){--lag:4%}#plates>a:nth-child(4){--lag:6%}#plates>a:nth-child(5){--lag:8%}
+ #plates>a:nth-child(2){--lag:1.2%}#plates>a:nth-child(3){--lag:2.4%}#plates>a:nth-child(4){--lag:3.6%}#plates>a:nth-child(5){--lag:4.8%}
  html:not([data-still]) main #bars u{
  transform-origin:left;animation:inkFlow 1s ease-out both;
  animation-timeline:view(block var(--cut,50px) 0px);
@@ -229,9 +249,9 @@ html{scroll-padding-top:var(--bar-height,95px);--drift:34px}
 
 @media screen and (prefers-reduced-motion:no-preference){
  @supports not (animation-timeline:view()){
- html:not([data-still]) main :is( .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ){transition:opacity .42s ease,translate .48s ease-out}
- html:not([data-still]) main :is(.flowAbove,.flowBelow):not(:focus-within){opacity:0;translate:0 var(--drift)}
- html:not([data-still]) main .flowAbove:not(:focus-within){translate:0 calc(-1 * var(--drift))}
+ html:not([data-still]) main :is( .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ){transition:opacity .35s ease,translate .62s cubic-bezier(.17,.8,.24,1),scale .62s ease-out}
+ html:not([data-still]) main :is(.flowAbove,.flowBelow):not(:focus-within){opacity:0;translate:var(--side) var(--lift);scale:var(--zoom)}
+ html:not([data-still]) main .flowAbove:not(:focus-within){translate:calc(-1 * var(--side)) calc(-1 * var(--lift))}
  }
 }
 @media print{main *{opacity:1!important;translate:none!important;animation:none!important}}
@@ -517,7 +537,7 @@ const motion=$('motion');
 function adjustHeader(){
  const height=Math.ceil(bar.getBoundingClientRect().height);
  root.style.setProperty('--bar-height',(height+12)+'px');
- root.style.setProperty('--cut',Math.max(0,height-24)+'px');
+ root.style.setProperty('--cut',height-(innerWidth<=600?24:28)+'px');
 }
 new ResizeObserver(adjustHeader).observe(bar);adjustHeader();
 function scrollMode(off){
@@ -544,7 +564,7 @@ if(!CSS.supports('animation-timeline:view()')&&'IntersectionObserver' in window)
      e.target.classList.toggle('flowAbove',!e.isIntersecting&&above);
      e.target.classList.toggle('flowBelow',!e.isIntersecting&&!above);
    }
- },{rootMargin:'-65px 0px -24px 0px'});
+ },{rootMargin:'28px 0px 55px 0px'});
  function registerFlow(node){
    if(node.nodeType!==1)return;
    if(node.matches(targets))watch.observe(node);
