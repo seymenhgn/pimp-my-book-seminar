@@ -1,0 +1,30 @@
+import {createHash} from 'node:crypto'
+import prussia from '../preussen.json'
+import fs from 'node:fs'
+import corpus from '../../docs/portal-korpus.json'
+import lex from '../lexikon.json'
+import notes from '../reading.json'
+import images from '../portraits.json'
+export function bundle(){
+ const {sources,passages,paths}=corpus
+ const check=(ok:unknown,label:string)=>{if(!ok)throw new Error('Datenprüfung: '+label)}
+ const ids=(items:{id:string}[])=>new Set(items.map(i=>i.id))
+ const all=[...sources,...passages,...paths,...lex]
+ check(ids(all).size===all.length,'Doppelte ID')
+ for(const s of sources)check(s.use==='paraphrase-only'&&new URL(s.url).protocol==='https:',s.id)
+ for(const p of passages)check(ids(sources).has(p.source)&&p.id in notes,p.id)
+ for(const p of paths)check(p.passages.every(id=>ids(passages).has(id))&&p.id in notes,p.id)
+ for(const e of lex)check(e.links.every(id=>ids(lex).has(id))&&e.refs.every(id=>ids(passages).has(id))&&e.url.startsWith('https://'),e.id)
+ const method=fs.readFileSync('method.html','utf8')
+ for(const [id,image] of Object.entries(images))check(['wilhelm','joseph'].includes(id)&&method.includes(id==='wilhelm'?'Kaiser_Wilhelm2':'Franz_Joseph_I')&&image.startsWith('data:image/webp;'),id)
+ const approved:Record<string,string>={
+   wilhelm:'8e0817e0b05567adacedfccf185f3c4d0cbcee9e995d8209362091c4feb288fb',
+   joseph:'e2fbe77be640c8642a724331db6f98c566ad2c8e28ec30cc1e80a407e6ca2d1c',
+   prussia:'a9f58a3db743e2059d0efc4b7721f1c8d100a963ddbdac9eecb899029ad9bf0d'
+ }
+ for(const [id,img] of Object.entries({...images,prussia}))check(createHash('sha256').update(img).digest('hex')===approved[id],id)
+ for(const path of paths)for(const topic of path.topics)check(lex.some(x=>x.title===topic),topic)
+ const flagTargets=fs.readFileSync('flags.js','utf8').match(/const codes='- ([^']+)'/)?.[1].split(' ')
+ check(flagTargets?.length===28&&flagTargets.every(id=>ids(lex).has(id)),'Flaggenziele')
+ return {...corpus,lex,notes,images,method,prussia}
+}
