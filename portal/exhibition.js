@@ -1,0 +1,85 @@
+
+function stateFacts(id){
+ const x=DATA.states?.[id]
+ if(!x)return ''
+ return '<details><summary>Staatsprofil · '+x.year+'</summary>'+Object.entries({capital:'Hauptstadt',government:'Staatsform',ruler:'Staatsoberhaupt',population:'Bevölkerung'}).filter(([k])=>x[k]).map(([k,t])=>'<p><b>'+t+'</b><br>'+x[k]+'</p>').join('')+external(x.url,'Nachweis')+(x.populationUrl?' · '+external(x.populationUrl,'Volkszählung'):'')+'</details>'
+}
+const {chapters,faces,scenes}=DATA
+const num=n=>String(n).padStart(2,'0')
+const photo=i=>scenes.find(s=>+s.id===+i)||scenes[i-1]||{image:DATA.prussia,title:'',year:''}
+const faceThumb=id=>{let f=faces.find(x=>x.id===id);return f?.image?`<img class="portrait" src="${images[f.image]||f.image}" alt="${pick(lex,id)?.title}">`:''}
+const relatedChapters=id=>chapters.filter(c=>c.terms.includes(id)).map(c=>`<p>${link('kapitel/'+c.id,c.question+' ↗')}</p>`).join('')
+const shotPic=(i,alt='')=>`<img class="scene" src="${photo(i).image}" alt="${alt}">`
+const era=['Vor 1914','Juni 1914','Juli 1914','August 1914','1914 – 1918','1914 – 1918','1914 – 1918','November 1918','1919','Seit 1918']
+function opening(){
+return `<section class="cinema stillText">
+<div id="montage">${shotPic(5)}</div><div class="vignette"></div>
+<div class="movieText"><div class="stamp">1914 <i></i> 1918</div>
+<h1>Der Große<br>Krieg</h1>
+<p>Wie wurde aus einem Attentat ein Weltkrieg?</p>
+<div class="actions">${link('kapitel/2','Geschichte entdecken <span>⟶</span>','gold')}${link('film','<b>▶</b> Film ansehen','playFilm')}</div>
+</div>
+<div class="reel"><div class="reelstep"><button data-reel="-1" aria-label="Vorheriges Foto">←</button><button data-reel="1" aria-label="Nächstes Foto">→</button></div><div id="caption" aria-live="polite"></div>${link('kapitel','Alle 10 Kapitel &nbsp; ↗','allchap')}</div>
+</section>
+<div class="foyer"><div>${tag('Ausstellung erkunden')}<h2>Wer entschied im Juli 1914?</h2><p>Verfolge die Nachrichten zwischen Wien, Berlin und Belgrad. Wechsle vom diplomatischen Netzwerk zum Gesprächsbericht.</p>${link('netz','Verbindungen verfolgen →','gold')}</div>
+<a class="previewGraph" href="#netz" aria-label="Zur Mindmap"><svg viewBox="0 0 500 260" stroke="currentColor" fill="none" stroke-dasharray="4 5"><path d="M50 125Q120 235 241 65T450 170M50 125Q270 310 450 170M240 65L300 210"/></svg>${['franz-joseph','wilhelm-ii','nikolaus'].map(faceThumb).join('')}</a></div>
+<div class="band">${tag('Drei Wege zum Quellenvergleich')}${pathCards()}</div>`}
+function chapterView(id){
+ const c=chapters[+id-1]
+ if(!c)return `<div class="sectionTop">${tag('1914 — 1918  /  Zehn Leitfragen')}<h1>Die Kapitel</h1></div><div class="contact">${chapters.map(q=>link('kapitel/'+q.id,`${shotPic(q.id)}<span>${num(q.id)} &nbsp; / &nbsp; ${era[q.id-1]}</span><h2>${q.title}</h2><p>${q.question}</p>`)).join('')}</div>`
+ const routes=['welt','netz','netz','atlas','atlas/front-1','welt','film','atlas/front-9','welt','bibliothek']
+ const commands=['Bündnisse verorten','Folgen im Netz erkunden','Entscheidungen verfolgen','Zeitstrahl öffnen','Westfront im Film','Weltkarte erkunden','Archivfilm untersuchen','Westfront im November','Europa verorten','An den Lesetisch']
+ return `<div class="chapterBanner stillText" data-photo="${c.id}">${shotPic(c.id)}<div class="vignette"></div><div>${link('kapitel','← Kapitel '+num(c.id)+' / 10')}<h1>${c.question}</h1>${link(routes[c.id-1],commands[c.id-1]+' →','gold')}</div></div>
+ <div class="negative">${link('medien/'+c.id,`${photo(c.id).title} · ${photo(c.id).year} ↗`)}</div>
+ <div class="investigate"><div>${tag(era[c.id-1]+'  /  '+c.title)}<p class="summary">${c.intro}</p><div class="chips">${c.terms.map(chip).join('')}</div>
+ ${c.id===3?`<h3>Vier Stimmen zum 5. Juli</h3>${link('weg/juli','Bericht, Erinnerung und Schulbuch vergleichen →')}<p>${link('vergleich/b5/l33','Bericht und Rückblick nebeneinander ↗')}</p>`:''}
+ ${c.passages.length?`<h3>Im Leseraum</h3>${c.passages.map(passageLink).join(' ')}`:''}</div>
+ <article class="paper">${tag('Quellenprobe · eigene Zusammenfassung')}<h2>${c.source}</h2><small>${c.creator} · ${c.locator}</small><p>${c.observation}</p>${external(c.url,'Fundstelle in der Edition')}<p>${link('vergleich/k'+c.id+'/'+(c.id===3?'l33':c.id===7?'s169':c.id===8?'s151':'k3'),'Mit einer anderen Stelle vergleichen →','readLink')}</p>
+ <h3>${c.task}</h3><div class="answers">${c.options.map((o,i)=>`<button data-answer="${i}" aria-pressed="false">${String.fromCharCode(65+i)} &nbsp; ${o}</button>`).join('')}</div><p role="status" id="feedback"></p>
+ <details id="reason"><summary>Antwort und offene Fragen</summary><p>${c.answer}</p><p><em>${c.debate}</em></p>${external(c.researchUrl,c.research)}</details></article></div>
+ <div class="actions band">${link('kapitel','← Kapitelübersicht')}${c.id<10?link('kapitel/'+(c.id+1),'Weiter zu '+chapters[c.id].title+' →','gold'):link('bibliothek','Im Archiv weiterforschen →','gold')}</div>`
+}
+function filmView(){return `<div class="sectionTop">${tag('Filmarchiv  /  Flucht im Ersten Weltkrieg')}<h1>Was zeigt die Kamera?</h1></div>
+<div class="investigate filmLab"><div><video controls playsinline preload="metadata" aria-label="Stummer Archivausschnitt mit Bildbeschreibung darunter" src="${DATA.film}#t=0.1"></video><p class="fine">14 Sekunden · ohne Ton · Original ab 01:22</p>
+<details><summary>Bildbeschreibung</summary>Eine Straße führt an einer Reihe von Bäumen entlang. Eine Gruppe auf einem Wagen nähert sich der Kamera. Menschen und Gepäck kommen ins Bild. Einige schauen in Richtung der Kamera.</details></div>
+<div>${tag('01  /  Beobachten')}<h2>Wer ist unterwegs?</h2><p>Achte auf die Blicke, die Kleidung und die mitgeführten Gegenstände. Kannst du erkennen, woher die Menschen kommen?</p>
+<details><summary>02  /  Den Katalog prüfen</summary><p>Der Titel nennt belgische Geflüchtete. Die Beschreibung bei Open Beelden spricht von Menschen aus Nordfrankreich nahe der niederländischen Grenze bei Stramproy gegen Kriegsende. Die Herkunft lässt sich aus dieser Einstellung allein nicht bestimmen.</p>${external('https://www.openbeelden.nl/media/704572','Eintrag und vollständiger Film')}</details>
+<div class="actions">${link('kapitel/7','Zum Alltag im Krieg →','gold')}${link('medien','Filmnachweis')}</div></div></div>`}
+function creditsView(id){
+ const item=f=>`<article>${tag(f.year||f.date||'Porträt')}<h3>${f.title||pick(lex,f.id)?.title}</h3><p>${[f.author||f.credit,f.archive].filter(Boolean).join(' · ')}</p><small>${f.licenseUrl?external(f.licenseUrl,f.license):f.license} · ${external(f.url,'Original')}</small></article>`
+ return `${head('Arbeitsstand · 15. Dezember 2026','Medienverzeichnis','Historische Fotografien sind zeitgebundene Einblicke. Ein Kapitelbild steht für ein Thema und kann aus einem anderen Jahr als das behandelte Ereignis stammen.')}
+ ${id?`<figure class="selectedPhoto">${shotPic(id,photo(id).title)}${item(photo(id))}</figure>`:''}
+ <div class="method">
+ <h2>Film</h2><p>${external('https://www.openbeelden.nl/media/704572','Belgische vluchtelingen 1e Wereldoorlog')} · Polygoon-Profilti laut Katalog, Nederlands Instituut voor Beeld en Geluid, Open Beelden, Erster Weltkrieg, Datierung und Herkunft uneindeutig. Public Domain Mark 1.0 laut Archiv. Ausschnitt 01:22–01:36, verkleinert, ohne Ton, WebM. ${link('film','Zur Filmkritik')}</p>
+ <h2>Fotografien und Porträts</h2><p>Verkleinerte WebP-Fassungen, teils monochrom und beschnitten. Bearbeitungen unter der beim Motiv genannten Lizenz. Abruf der Medien am 15. Dezember 2026.</p></div>
+ <div class="catalogue">${[...scenes,...faces].map(f=>`<div><img loading="lazy" src="${images[f.image]||f.image}" alt="">${item(f)}</div>`).join('')}</div>
+ <div class="method"><h2>Weitere Medien</h2>
+ <p>${link('bibliothek','Lesetisch')} · Titel und Impressum des Schulbuchs, Library of Congress, 1918, ${external('https://tile.loc.gov/storage-services/public/gdcmassbookdig/schoolhistoryofg01mcki/schoolhistoryofg01mcki.pdf','Digitalisat S. 5–6')}, Public Domain laut Sammlung. Buchgestaltung, Archivmappen und Netzgrafik sind eigene Illustrationen.</p>
+ <p>${link('welt','Weltkarte')} · Küstenlinien nach ${external('https://www.naturalearthdata.com/about/terms-of-use/','Natural Earth')}, Public Domain. Politische Skizzen, ${link('atlas','Westfront')} und ${link('lexikon/flaggen','Flaggen')} mit Einzelnachweisen in den Ansichten. Historische Preußenkarte unter ${link('methode','Methode')}.</p>
+ <details><summary>Oswald · SIL Open Font License</summary><pre style="white-space:pre-wrap">${DATA.ofl.replaceAll('<','&lt;')}</pre></details></div>`
+}
+function exhibitionMount(v,id){
+ if(v==='start'){
+ const seq=[5,2,7,6,8];let current=0
+ function reel(d){
+ current=(current+d+seq.length)%seq.length
+ const n=seq[current],s=photo(n);$("#montage").dataset.photo=n
+ if(d)$('#montage').innerHTML=shotPic(n)
+ $('#caption').innerHTML=link('medien/'+n,`<small>Bild ${num(current+1)} / 05</small> ${s.title} · ${s.year} ↗`)
+ }
+ reel(0);app.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>reel(+b.dataset.reel))
+ }
+ if(v==='kapitel'&&chapters[+id-1]){
+ const c=chapters[+id-1]
+ app.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
+ app.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)))
+ $('#feedback').textContent=(+btn.dataset.answer===c.correct?'Diese Deutung passt zur Quelle. ':'Schau noch einmal auf die Aussage der Quelle. ')+c.feedback
+ fade()
+ })
+ }
+}
+
+const menuButton=document.getElementById('menu')
+function toggleNav(on){document.getElementById('nav').classList.toggle('shown',on);menuButton.setAttribute('aria-expanded',String(on))}
+menuButton.onclick=()=>toggleNav(menuButton.getAttribute('aria-expanded')!=='true')
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){toggleNav(false);menuButton.focus()}})
