@@ -1,0 +1,9 @@
+# Startauftrag für Codex
+
+Arbeite im Repository seymenhgn/pimp-my-book-seminar vom aktuellen main aus auf einem neuen Branch feature/quellenportal. Lies AGENTS.md, README.md, docs/Quellenportal.md, docs/portal-korpus.json und docs/Weltkrieg.md. Prüfe src/weltkrieg/index.html als Referenz. Setze „Der Große Krieg – Ein digitales Quellenportal“ vollständig als separate, lokal lauffähige Vorschau unter portal/ um. Beginne direkt mit der Umsetzung und führe sie bis zu den Tests durch.
+
+Das Ziel ist freies Entdecken mit prüfbaren Belegen. Baue zuerst den durchgängigen Weg von der Kaiserreichsflagge über das Deutsche Kaiserreich und Wilhelm II. zum 5. Juli 1914, den vier Fundstellen und zurück zur Leseposition. Ergänze danach alle Bereiche und Abnahmekriterien des Konzepts einschließlich der Wege Krankenpflege und November 1918. Behalte das animierte Buch, einzeln anklickbare wehende Flaggen, Hell- und Dunkelmodus sowie reines Ein- und Ausblenden der Texte in beiden Scrollrichtungen bei. Prüfe die Motive und verknüpfe alle Flaggen mit belegten Einträgen.
+
+Nutze das Korpus als Startbestand. Prüfe neue Fakten an Originaleditionen und Fachliteratur. Trenne Quellen, eigene Zusammenfassungen und Forschungsurteile sichtbar. Übernimm keine ungeklärten Volltexte oder Bilder. Erfasse fehlende Nachweise und Grenzen ehrlich. Dokumentiere Start, Build, Datenpflege und Tests. Prüfe die komplette Navigation, Quellenverweise, barrierearme Bedienung und mobile Darstellung im Browser. Behebe gefundene Fehler und teste erneut.
+
+Speichere die Änderungen im Arbeitsbranch. Lass die alte Website, das öffentliche Repository, Deployment und abgabe/ unangetastet. Kein Merge und keine Veröffentlichung. Zeige mir am Ende die lokale Vorschau, den geprüften Rundgang, Testergebnisse und offene redaktionelle Punkte.
