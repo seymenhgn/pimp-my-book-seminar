@@ -2,8 +2,8 @@
 import fs from 'node:fs'
 import { bundle } from '../validate'
 const read=(path:string)=>fs.readFileSync(path,'utf8')
-const style=read('style.css')
-const code='const DATA='+JSON.stringify(bundle())+';\n'+['flags.js','atlas.js','app.js'].map(read).join(';\n')
+const style="@font-face{font-family:Oswald;src:url(data:font/ttf;base64,"+JSON.parse(read("oswald.json"))+") format('truetype');font-weight:600;font-display:swap}"+read('style.css')+read('cinema.css')
+const code='const DATA='+JSON.stringify(bundle()).replace(/</g,'\\u003c')+';\n'+['flags.js','atlas.js','network.js','world.js','archive.js','people.js','exhibition.js','app.js'].filter(f=>fs.existsSync(f)).map(read).join(';\n')
 ---
 <!DOCTYPE html>
 <html lang="de">
@@ -13,12 +13,12 @@ const code='const DATA='+JSON.stringify(bundle())+';\n'+['flags.js','atlas.js','
 <body>
 <a class="skip" href="#app">Zum Inhalt</a>
 <header><div class="wrap top">
-<a class="brand" href="#start"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><path d="M18 0v36M0 18h36M7 7l22 22M7 29L29 7"/><path fill="currentColor" d="M18 3l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z"/></svg>1914 — 1918</a>
-<nav aria-label="Hauptmenü">{['Entdecken','Bibliothek','Atlas','Lexikon','Vergleichen','Methode'].map((t,i)=><a href={'#'+['start','bibliothek','atlas','lexikon','vergleich','methode'][i]}>{t}</a>)}</nav>
-<div class="tools"><button id="theme" aria-label="Dunkelmodus">☾</button><button id="motion" aria-label="Animationen pausieren">Ⅱ</button></div>
+<a class="brand" aria-label="Startseite" href="#start"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><path d="M18 0v36M0 18h36M7 7l22 22M7 29L29 7"/><path fill="currentColor" d="M18 3l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z"/></svg>1914 — 1918</a>
+<nav id="nav" aria-label="Hauptmenü">{['Kapitel','Weltkarte','Julikrise','Menschen','Archiv','Lexikon'].map((t,i)=><a href={'#'+['kapitel','welt','netz','personen','bibliothek','lexikon'][i]}>{t}</a>)}</nav>
+<div class="tools"><button id="menu" aria-controls="nav" aria-expanded="false">Menü</button><button id="theme" aria-label="Dunkelmodus">☾</button><button id="motion" aria-label="Animationen pausieren">Ⅱ</button></div>
 </div></header>
 <main id="app" class="wrap" tabindex="-1"><noscript>Bitte aktiviere JavaScript für den interaktiven Leseraum.</noscript></main>
-<footer class="wrap"><a href="#start">Der Große Krieg</a><a href="#methode">Quellen und Bildnachweise ↗</a></footer>
+<footer class="wrap"><a href="#vergleich">Quellenvergleich</a><a href="#atlas">Kartenfilm</a><a href="#medien">Medienverzeichnis</a><a href="#start">Der Große Krieg</a><a href="#methode">Quellen und Bildnachweise ↗</a></footer>
 <dialog id="entry" aria-labelledby="entryTitle"></dialog>
 <script is:inline set:html={code}></script>
 </body></html>
