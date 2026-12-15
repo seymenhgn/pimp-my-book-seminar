@@ -284,13 +284,30 @@ main #spuren .flagTitle{animation:none}
 html:not([data-still]) main .folio h2{--side:calc(-.64 * var(--drift))}
 html:not([data-still]) main :is(.folio .lead,.folio .probe p){--side:calc(.5 * var(--drift))}
 @media(max-width:740px){#flags{scroll-margin-top:12px}.folio>div p{font-size:17px}}
-</style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Textvergleich</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><div class="readTools"><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button><button type="button" id="motion" aria-label="Scrollanimationen ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M4 8l4-4 4 4M4 16l4 4 4-4M16 7v10M20 7v10"/><path class="resume" d="M4 8l4-4 4 4M4 16l4 4 4-4M15 7l6 5-6 5Z"/></svg></button></div></div><div id="progress"></div></header>
+
+.hero figure{width:100%;max-width:560px;justify-self:center;display:flex;flex-direction:column;align-items:center;padding:0}
+#flagStage{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:600/710;isolation:isolate}
+#wind{position:absolute;left:-2.6667%;top:-.986%;width:105.3334%;height:101.972%;pointer-events:none;filter:drop-shadow(1px 3px 2px #30201936)}
+#flagStage #book{width:52%;height:auto;z-index:1}
+.hero figcaption{margin:10px 0 0;text-align:center;line-height:1.75}
+#showFlags{font:inherit;text-underline-offset:3px;white-space:nowrap;margin-left:8px}
+#windKey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 20px;margin:26px 0}
+#windKey>span{display:flex;align-items:center;gap:12px;font:15px Arial}
+#windKey svg{width:46px;flex-shrink:0;box-shadow:0 2px 6px #0002;outline:1px solid #8885}
+#flagGuide{scroll-margin-top:14px}
+@media(max-width:850px){.hero figure{max-width:480px}#windKey{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#windKey{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 6px}#windKey>span{font-size:13px;gap:7px;hyphens:auto}#windKey svg{width:32px}.hero figcaption{font-size:11px}}
+@media(max-width:420px){#showFlags{display:block;margin:4px auto}}
+
+#flagStage #book.open{transform:perspective(1200px) rotateY(-9deg) translateX(4%)}
+#flagStage #book{box-sizing:border-box}
+</style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Textvergleich</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><div class="readTools"><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button><button type="button" id="motion" aria-label="Animationen ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M4 8l4-4 4 4M4 16l4 4 4-4M16 7v10M20 7v10"/><path class="resume" d="M4 8l4-4 4 4M4 16l4 4 4-4M15 7l6 5-6 5Z"/></svg></button></div></div><div id="progress"></div></header>
 <main>
 <section id="quelle" class="wrap hero"><div><small>Digitale Quellenanalyse · USA, 1918</small>
 <h1>Wer wollte<br><i>diesen Krieg?</i></h1>
 <p class="lead">Wie schreibt das US-Schulbuch <em lang="en">A School History of the Great War</em> Deutschland die Verantwortung für den Kriegsausbruch zu?</p>
 <div class="row"><a class="cta" href="#vergleich">Textstellen vergleichen &nbsp; ↓</a><a href="#atlas" onclick="viewTour(true)">Zum Zeitstrahl →</a></div></div>
-<figure><button id="book" aria-label="Buch öffnen" aria-expanded="false"><span class="inner"><small>Kapitel II · Seite 27</small><span lang="en">Why Germany<br>Wanted War</span><em>Warum Deutschland Krieg wollte</em><b>Eine Behauptung in der Frage</b></span><span class="lid"><span class="frame"><small>McKinley · Coulomb · Gerson</small><span class="title">A School History<br><em>of the</em><br>Great War</span><svg viewBox="0 0 220 145" aria-hidden="true" fill="none" stroke="currentColor"><g transform="translate(110 71) rotate(-23)"><circle r="60"/><circle r="56"/><ellipse rx="21" ry="56"/><ellipse rx="43" ry="56"/><path d="M-56 0H56M-51 -23H51M-51 23H51M-35 -43H35M-35 43H35M0 -70V70"/><ellipse rx="100" ry="15" transform="rotate(10)"/></g><path d="M20 31v16M12 39h16M194 92v18M185 101h18"/></svg><small>✦ &nbsp; 1918 &nbsp; ✦</small></span></span></button><figcaption id="hint">Buch öffnen ↗ &nbsp; · &nbsp; Freie Einbandgestaltung</figcaption></figure></section>
+<figure><div id="flagStage"><canvas id="wind" width="1264" height="1448" aria-hidden="true"></canvas><button id="book" aria-label="Buch öffnen" aria-expanded="false"><span class="inner"><small>Kapitel II · Seite 27</small><span lang="en">Why Germany<br>Wanted War</span><em>Warum Deutschland Krieg wollte</em><b>Eine Behauptung in der Frage</b></span><span class="lid"><span class="frame"><small>McKinley · Coulomb · Gerson</small><span class="title">A School History<br><em>of the</em><br>Great War</span><svg viewBox="0 0 220 145" aria-hidden="true" fill="none" stroke="currentColor"><g transform="translate(110 71) rotate(-23)"><circle r="60"/><circle r="56"/><ellipse rx="21" ry="56"/><ellipse rx="43" ry="56"/><path d="M-56 0H56M-51 -23H51M-51 23H51M-35 -43H35M-35 43H35M0 -70V70"/><ellipse rx="100" ry="15" transform="rotate(10)"/></g><path d="M20 31v16M12 39h16M194 92v18M185 101h18"/></svg><small>✦ &nbsp; 1918 &nbsp; ✦</small></span></span></button></div><figcaption><span id="hint">Buch öffnen ↗ &nbsp; · &nbsp; Freie Einbandgestaltung</span><a id="showFlags" href="#flagGuide">Flaggen erkennen ↓</a></figcaption></figure></section>
 <div class="wrap imprint"><div><small>Autorenteam</small>Albert E. McKinley, Charles A. Coulomb, Armand J. Gerson</div><div><small>Zielgruppe</small>7. und 8. Klasse in den USA</div><div class="row"><a data-p="3">Vorwort lesen</a><a data-p="1">Leseraum öffnen</a></div></div>
 <section class="wrap" id="profil">
 <details><summary>Wer schrieb das Buch und für wen?</summary>
@@ -368,7 +385,7 @@ html:not([data-still]) main :is(.folio .lead,.folio .probe p){--side:calc(.5 * v
 <section id="methode" class="wrap chunk rule"><small>05 &nbsp; / &nbsp; Quellen und Methode</small><h2>Was lässt sich belegen?</h2>
 <details open><summary>Eine Hauptquelle und ihre Grenzen</summary><p>Albert E. McKinley, Charles A. Coulomb und Armand J. Gerson, <cite>A School History of the Great War</cite>, Copyrightvermerk 1918. <a data-p="1">Project Gutenberg, Nr. 17211</a>. Die Seitenangaben folgen den Druckseitenmarkierungen der digitalen Ausgabe. Das Vorwort verweist auf einen Entwurf für den Unterricht vom August 1918. Die Erzählung reicht bis zum Waffenstillstand.</p><p>Für die Geschichte der US-amerikanischen Schulbildung ist das Buch eine Primärquelle. Es zeigt, welche Deutung diese Autoren vermitteln wollten. Ihre Schilderung der Julikrise entstand im Rückblick. Die vier Textpaare sind gezielt ausgewählt. Eckige Auslassungszeichen markieren Kürzungen. Die Übersetzungen sind Arbeitshilfen. Wie die Schülerinnen und Schüler darauf reagierten, bleibt offen.</p></details>
 <details><summary>Wie unabhängig ist die Chronik?</summary><p>Auf <a data-p="181">S. 181</a> geben die Autoren an, die Chronik nach der <em>War Cyclopedia</em> des US-amerikanischen Committee on Public Information bearbeitet zu haben. Ereignisse mit besonderer Bedeutung für die USA sind laut Einleitung kursiv gesetzt. Der Leseraum gibt diese Hervorhebung nicht wieder. Die Chronik zeigt eine weitere Auswahl innerhalb des Buchs. Für die Überprüfung eines Beschlusses vom 5. Juli braucht es zusätzliche Dokumente.</p></details><details><summary>Zusätzliche Belege und Forschungsstand</summary><p>Für die Julikrise dienen die beiden oben verlinkten Dokumente als Gegenprobe. Der zweite Link führt auf eine kaiserfreundliche Seite. Herangezogen wird das transkribierte Schreiben, dessen Kommentierung ist davon zu trennen. Zur Einordnung siehe William Mulligan, <a href="https://encyclopedia.1914-1918-online.net/article/germanys-blank-cheque-to-austria-hungary/?format=pdf#page=2">Germany’s Blank Cheque to Austria-Hungary</a>, 1914–1918-online. Zur zeitlichen Eingrenzung von Verdun siehe <a href="https://www.dhm.de/lemo/kapitel/erster-weltkrieg/kriegsverlauf/verdun-1916">Deutsches Historisches Museum, LeMO</a>.</p></details>
-<details><summary>Porträts, Wappen und Flaggen</summary><p>Die Bilder ergänzen die Quelle. Sie stammen aus Wikimedia Commons und werden beim Seitenaufruf von dort geladen. Die Randbilder zeigen Ausschnitte. Ein Klick öffnet das ganze Motiv mit Nachweis. Die Namenslinks führen zur jeweiligen Dateiseite.</p><ul id="credits"></ul><p>Die Flaggen sind eigene vereinfachte Zeichnungen. Sie beziehen sich auf die Länder der Wortanalyse und die beiden Reichshälften Österreich-Ungarns.</p></details><details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karten und der Einband sind eigene schematische Gestaltungen. Die Übersicht zeigt Bezugsorte. Der Film ergänzt sie um schematische Frontverläufe und kennzeichnet die beiden Kartenstände des Buches.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
+<details id="flagGuide"><summary>Die Flaggen rund um das Buch</summary><p>Beginne oben links und lies jede Reihe von links nach rechts oder von oben nach unten. Auf die obere Reihe folgen der linke Rand, der rechte Rand und die untere Reihe.</p><div id="windKey"></div><p>Die Auswahl folgt den 27 Kriegsparteien der Übersicht <cite>The World at War</cite> der US-amerikanischen World War I Centennial Commission. Für Österreich-Ungarn stehen die Farben der beiden Reichshälften. Kolonien und Dominions sind nicht einzeln abgebildet. Die Anordnung zeigt weder Bündnisse noch eine zeitliche Reihenfolge.</p><p>Eigene, vereinfachte Zeichnungen historischer Flaggen und Landesfarben. Einige Details wie Wappen, Inschriften und Proportionen sind reduziert. Für Siam ist die Trikolore ab 1917 zu sehen, für China die fünf Farben der Republik und für Griechenland die damalige Landflagge.</p><a href="#quelle">Zurück zum Buch ↑</a></details><details><summary>Porträts, Wappen und Flaggen</summary><p>Die Bilder ergänzen die Quelle. Sie stammen aus Wikimedia Commons und werden beim Seitenaufruf von dort geladen. Die Randbilder zeigen Ausschnitte. Ein Klick öffnet das ganze Motiv mit Nachweis. Die Namenslinks führen zur jeweiligen Dateiseite.</p><ul id="credits"></ul><p>Die Flaggen sind eigene vereinfachte Zeichnungen. Sie beziehen sich auf die Länder der Wortanalyse und die beiden Reichshälften Österreich-Ungarns.</p></details><details><summary>Wie entstand die digitale Fassung?</summary><p>Die Zeitfolge sortiert 17 ausgewählte Episoden nach einem Bezugsdatum, die Buchfolge nach der jeweils verlinkten Erzählstelle. Frühere Erwähnungen sind möglich. Die Auswahl gewichtet Europa stark. Die Karten und der Einband sind eigene schematische Gestaltungen. Die Übersicht zeigt Bezugsorte. Der Film ergänzt sie um schematische Frontverläufe und kennzeichnet die beiden Kartenstände des Buches.</p><p>Generative KI hat die Auswahl, die deutschen Zusammenfassungen und Übersetzungen, die Deutungen und die Programmierung erarbeitet. Die Wortzahlen wurden per Skript ermittelt. Die englischen Kurzzitate dienen dem Textvergleich. Der Leseraum lädt beim ersten Buchbeleg die englische HTML-Ausgabe von GITenberg über GitHub, bei Bedarf über jsDelivr. Die Seiten werden im Browser als Text aufbereitet. Bei weiteren Belegen stehen kurze Zitate mit Einordnung bereit. Nur „Externe Ausgabe“ öffnet eine andere Website. Eine vollständige Prüfung durch die Seminargruppe steht aus.</p></details>
 </section></main><footer class="wrap bar rule"><span>Pimp my Book · Digital Humanities</span><a href="#quelle">Nach oben ↑</a></footer><dialog id="reader" aria-labelledby="readerTitle">
 <div class="rTop"><div><small id="rTag">Quellenleser</small><h2 id="readerTitle">Beleg</h2></div><button id="rClose" autofocus aria-label="Leseraum schließen">×</button></div>
 <div class="rTools" id="rTools"><button id="rPrev" aria-label="Vorige Druckseite">←</button><form id="rGo"><label>Seite <input id="rNum" type="number" min="1" max="192" required aria-label="Druckseite"></label> / 192 <button>Los</button></form><button id="rNext" aria-label="Nächste Druckseite">→</button><button id="rSize" aria-label="Große Schrift" aria-pressed="false">A+</button></div>
@@ -573,7 +590,7 @@ function adjustHeader(){
 new ResizeObserver(adjustHeader).observe(bar);adjustHeader();
 function scrollMode(off){
  root.toggleAttribute('data-still',off);
- const label=off?'Scrollanimationen einschalten':'Scrollanimationen ausschalten';
+ const label=off?'Animationen einschalten':'Animationen ausschalten';
  motion.title=label;motion.setAttribute('aria-label',label);
  if(off||reduce.matches)$('book').style.removeProperty('--angle');
 }
@@ -863,7 +880,103 @@ for(let i=1;i<=10;i++){
 }
 $('halves').innerHTML=ensign(11)+' Österreich &nbsp; '+ensign(12)+' Ungarn';
 
-function plot(){
+
+// Weitere historische Farben für die Buchansicht. Gemeinsames Format 3:2.
+flagNames.push('Bulgarien','Montenegro','Portugal','Rumänien','Kuba','Panama','Griechenland','Siam','Liberia','China','Brasilien','Guatemala','Nicaragua','Costa Rica','Haiti','Honduras');
+function cloth(i){
+ if(i<=12)return ensign(i);
+ const r='#be2233',b='#173b78',w='#fffdf6',g='#158259',y='#f5cb40',sky='#438ccb';
+ const rec=(x,y,W,H,c)=>'<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" fill="'+c+'"/>';
+ const circle=(x,y,R,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+c+'"/>';
+ const star=(x,y,R,c)=>'<polygon fill="'+c+'" points="'+Array.from({length:10},(_,k)=>[x+Math.sin(k*Math.PI/5)*R*(k%2?0.39:1),y-Math.cos(k*Math.PI/5)*R*(k%2?0.39:1)].join(',')).join(' ')+'"/>';
+ const bands=(colors,vert=false)=>colors.map((c,j)=>vert?rec(j*90/colors.length,0,90/colors.length+.1,60,c):rec(0,j*60/colors.length,90,60/colors.length+.1,c)).join('');
+ const a={
+ 13:bands([w,g,r]),14:bands([r,'#699edd',w]),
+ 15:rec(0,0,90,60,r)+rec(0,0,36,60,'#096046')+circle(36,30,15,y)+'<path d="M27 20H45V32Q45 39 36 42Q27 39 27 32Z" fill="white" stroke="#ad2033" stroke-width="3"/>'+[[36,25],[31,30],[36,30],[41,30],[36,35]].map(([x,y])=>rec(x-1.6,y-2,3.2,4,b)).join(''),
+ 16:bands([b,y,r],true),
+ 17:bands([b,w,b,w,b])+'<path d="M0 0L48 30L0 60Z" fill="'+r+'"/>'+star(17,30,10,w),
+ 18:rec(0,0,90,60,w)+rec(45,0,45,30,r)+rec(0,30,45,30,b)+star(22,15,10,b)+star(67,45,10,r),
+ 19:rec(0,0,90,60,'#2559a1')+rec(39,0,12,60,w)+rec(0,24,90,12,w),
+ 20:bands([r,w,'#252454','#252454',w,r]),
+ 21:bands(Array.from({length:11},(_,n)=>n%2?w:r))+rec(0,0,28,27,b)+star(14,14,10,w),
+ 22:bands([r,y,b,w,'#151921']),
+ 23:rec(0,0,90,60,'#138452')+'<path d="M8 30L45 6L82 30L45 54Z" fill="'+y+'"/>'+circle(45,30,14,b)+'<path d="M32 25Q45 23 58 34" stroke="white" stroke-width="3" fill="none"/>'+Array.from({length:21},(_,j)=>circle(45+Math.cos(j*2.4)*Math.sqrt(j)*2.65,30+Math.sin(j*2.4)*Math.sqrt(j)*2.65,.65,w)).join(''),
+ 24:bands([sky,w,sky],true),25:bands([b,w,b]),
+ 26:bands([b,w,r,r,w,b]),27:bands([b,r]),
+ 28:bands([b,w,b])+[[33,25],[57,25],[45,30],[33,35],[57,35]].map(([x,y])=>star(x,y,3.8,b)).join('')
+ };
+ return '<svg viewBox="0 0 90 60" aria-hidden="true">'+a[i]+'</svg>';
+}
+const ring=$('wind'),ctxWind=ring.getContext('2d');
+const stations=[],shade=document.createElement('canvas');shade.width=180;shade.height=120;
+// Mittelpunkt, Breite, Neigung und Ansatzseite der Stoffbahn
+function row(ids,x,y,w,angles,edge){
+ ids.forEach((id,j)=>{
+ const angle=angles[j]*Math.PI/180;
+ const image=new Image(),src=cloth(id).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="270" height="180" ');
+ const flag={id,x:x[j],y:y[j],width:w[j],angle,left:edge===0?j<3:edge<0,image,phase:id*2.399};
+ stations.push(flag);
+ image.onload=()=>{
+   const base=document.createElement('canvas');base.width=180;base.height=120;
+   base.getContext('2d').drawImage(image,0,0,180,120);
+   flag.image=base;flag.ready=true;requestWind()
+ };
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
+ });
+}
+row([11,12,1,13,5,6,14],[46,126,207,297,389,477,555],[86,60,48,42,49,65,91],[59,63,78,59,80,62,55],[-20,-12,-8,3,13,16,24],0);
+row([2,8,3,4,10,9,15],[51,42,36,38,38,44,55],[159,229,299,369,439,509,578],[69,64,59,63,57,65,65],[-9,-18,6,-6,9,18,8],-1);
+row([7,16,17,18,19,20,21],[556,563,562,566,562,553,546],[163,233,302,372,440,510,580],[68,59,62,58,66,61,57],[14,-7,11,4,-12,7,-15],1);
+row([22,23,24,25,26,27,28],[71,148,225,302,379,456,531],[643,658,665,668,664,657,641],[55,60,55,58,57,58,55],[19,12,6,-6,5,-11,-19],0);
+let windFrame=0,windTime=0,windLast=0,inView=true;
+function requestWind(){if(!windFrame&&inView&&!document.hidden)windFrame=requestAnimationFrame(blow)}
+function blow(now){
+ windFrame=0;
+ const moving=!reduce.matches&&!root.hasAttribute('data-still')&&!sheet.open;
+ if(moving&&now-windLast<32){requestWind();return}
+ if(moving)windTime+=Math.min(150,now-windLast)/1000;
+ windLast=now;
+ const c=ctxWind;
+ c.setTransform(2,0,0,2,32,14);c.clearRect(-16,-7,632,724);
+ for(const f of stations){
+ if(!f.ready)continue;
+ const t=windTime*(2.3+.32*Math.sin(f.phase))+f.phase;
+ const w=f.width,h=w*.62,d=f.left?-1:1;
+ c.save();c.translate(f.x,f.y);c.rotate(f.angle+.035*Math.sin(t*.72));c.translate(-d*w*.5,0);
+ const brass=c.createLinearGradient(-1.6,0,1.6,0);
+ brass.addColorStop(0,'#614324');brass.addColorStop(.5,'#edd19a');brass.addColorStop(1,'#856438');
+ c.fillStyle=brass;c.fillRect(-1.25,-h*.55,2.5,h*1.35);c.beginPath();c.arc(0,-h*.58,2.75,0,Math.PI*2);c.fill();
+ const slices=60,step=w/slices;
+ const sc=shade.getContext('2d');
+ sc.drawImage(f.image,0,0);
+ const gloss=sc.createLinearGradient(d<0?180:0,0,d<0?0:180,0);
+ for(let j=0;j<=18;j++){
+ const u=j/18,p=u*6.6-t+.32*Math.sin(t*.53),light=(.255*Math.cos(p)+.066*Math.cos(p*1.83+.8))*(.5+.5*u)-.055;
+ gloss.addColorStop(u,(light>0?'rgba(255,244,208,':'rgba(24,15,32,')+Math.abs(light)+')');
+ }
+ sc.fillStyle=gloss;sc.fillRect(0,0,180,120);
+ for(let j=0;j<slices;j++){
+ const u=j/slices,phase=u*6.6-t+.32*Math.sin(t*.53),fold=Math.sin(phase),ripple=Math.sin(phase*1.83+.8);
+ const top=h*u*(.158*fold+.047*ripple+.05*Math.sin(t*.58))-.5*h;
+ const height=h*(1+.05*u*Math.cos(phase+.3));
+ const x=d*(j+(d<0?1:0))*step,sw=step+.34;
+ c.drawImage(shade,(d<0?slices-j-1:j)*3,0,3,120,x,top,sw,height);
+ }
+ c.restore();
+ }
+ if(moving)requestWind();
+}
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)requestWind()}).observe(ring);
+document.addEventListener('visibilitychange',requestWind);
+sheet.addEventListener('close',requestWind);
+motion.addEventListener('click',requestWind);reduce.addEventListener('change',requestWind);
+const legend=$('windKey');
+stations.forEach(f=>{const el=document.createElement('span');el.innerHTML=cloth(f.id)+'<span>'+flagNames[f.id]+'</span>';legend.append(el)});
+
+$('showFlags').onclick=()=>{$('flagGuide').open=true};
+ if(location.hash==='#flagGuide')$('flagGuide').open=true;
+ const citation=document.createElement('a');citation.href='https://www.worldwar1centennial.org/index.php/edu-home/edu-topics/583-the-world-at-war.html';citation.textContent='The World at War ↗';citation.target='_blank';citation.rel='noopener noreferrer';$('flagGuide').querySelector('cite').replaceChildren(citation);
+ function plot(){
  const col=+$('word').value,values=matrix.map(r=>normalized?r[col]*1000/r[0]:r[col]),peak=Math.max(...values),i=values.indexOf(peak);
  group('flags',col-1);
  const fmt=v=>v.toLocaleString('de-DE',{maximumFractionDigits:2});
