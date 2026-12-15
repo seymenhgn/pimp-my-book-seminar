@@ -26,5 +26,12 @@ export function bundle(){
  for(const path of paths)for(const topic of path.topics)check(lex.some(x=>x.title===topic),topic)
  const flagTargets=fs.readFileSync('flags.js','utf8').match(/const codes='- ([^']+)'/)?.[1].split(' ')
  check(flagTargets?.length===28&&flagTargets.every(id=>ids(lex).has(id)),'Flaggenziele')
- return {...corpus,lex,notes,images,method,prussia}
+ const json=(name:string,fallback:any=[])=>fs.existsSync(name+'.json')?JSON.parse(fs.readFileSync(name+'.json','utf8').replace(/^\uFEFF/,'')):fallback
+ const chapters=json('chapters'), scenes=[...json('scenes0'),...json('scenes1')],faces=json('faces')
+ check(chapters.length===10,'Zehn Fragen')
+ for(const c of chapters)check(c.options[c.correct]&&c.terms.every((t:string)=>ids(lex).has(t))&&c.passages.every((p:string)=>ids(passages).has(p)),c.title)
+ check(scenes.length===10&&scenes.every((f,i)=>f.id===i+1&&f.url&&f.author&&f.image&&f.license),'Kapitelbilder')
+ check(faces.every((f:any)=>f.url&&f.license&&ids(lex).has(f.id)),'Gesichter')
+ check(json('film','').startsWith('data:video/webm')&&json('geo',null)&&json('oswald',null),'Film, Karte und Schrift')
+ return {...corpus,lex,notes,images,method,prussia,chapters,faces,scenes,geo:json('geo'),film:json('film',''),font:json('oswald'),ofl:fs.readFileSync('OFL.txt','utf8')}
 }
