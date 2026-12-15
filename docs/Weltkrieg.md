@@ -12,7 +12,7 @@ Primärquelle für amerikanische Geschichtsvermittlung, zugleich eine historisch
 
 ## Textvergleich als Kern der Untersuchung
 
-Die [Vergleichsansicht](https://seymenhgn.github.io/korea-archiv/#vergleich) verbindet vier bewusst gewählte Stellenpaare. Ausgangspunkt ist die Vorannahme der Kapitelüberschrift auf S. 27. Die Auswahl prüft die Deutung an konkreten Formulierungen und kann keine repräsentative Verteilung im Buch belegen.
+Die [Vergleichsansicht](https://seymenhgn.github.io/wer-wollte-diesen-krieg/#vergleich) verbindet vier bewusst gewählte Stellenpaare. Ausgangspunkt ist die Vorannahme der Kapitelüberschrift auf S. 27. Die Auswahl prüft die Deutung an konkreten Formulierungen und kann keine repräsentative Verteilung im Buch belegen.
 
 | Seiten | Beobachtung | Prüffrage |
 | --- | --- | --- |
