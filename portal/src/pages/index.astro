@@ -1,0 +1,24 @@
+---
+import fs from 'node:fs'
+import { bundle } from '../validate'
+const read=(path:string)=>fs.readFileSync(path,'utf8')
+const style=read('style.css')
+const code='const DATA='+JSON.stringify(bundle())+';\n'+['flags.js','atlas.js','app.js'].map(read).join(';\n')
+---
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Der Große Krieg · Ein digitales Quellenportal</title>
+<style is:inline set:html={style}></style></head>
+<body>
+<a class="skip" href="#app">Zum Inhalt</a>
+<header><div class="wrap top">
+<a class="brand" href="#start"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><path d="M18 0v36M0 18h36M7 7l22 22M7 29L29 7"/><path fill="currentColor" d="M18 3l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z"/></svg>1914 — 1918</a>
+<nav aria-label="Hauptmenü">{['Entdecken','Bibliothek','Atlas','Lexikon','Vergleichen','Methode'].map((t,i)=><a href={'#'+['start','bibliothek','atlas','lexikon','vergleich','methode'][i]}>{t}</a>)}</nav>
+<div class="tools"><button id="theme" aria-label="Dunkelmodus">☾</button><button id="motion" aria-label="Animationen pausieren">Ⅱ</button></div>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"><noscript>Bitte aktiviere JavaScript für den interaktiven Leseraum.</noscript></main>
+<footer class="wrap"><a href="#start">Der Große Krieg</a><a href="#methode">Quellen und Bildnachweise ↗</a></footer>
+<dialog id="entry" aria-labelledby="entryTitle"></dialog>
+<script is:inline set:html={code}></script>
+</body></html>
