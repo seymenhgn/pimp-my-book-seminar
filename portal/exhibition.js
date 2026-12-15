@@ -56,7 +56,7 @@ function creditsView(id){
  <div class="catalogue">${[...scenes,...faces].map(f=>`<div><img loading="lazy" src="${images[f.image]||f.image}" alt="">${item(f)}</div>`).join('')}</div>
  <div class="method"><h2>Weitere Medien</h2>
  <p>${link('bibliothek','Lesetisch')} · Titel und Impressum des Schulbuchs, Library of Congress, 1918, ${external('https://tile.loc.gov/storage-services/public/gdcmassbookdig/schoolhistoryofg01mcki/schoolhistoryofg01mcki.pdf','Digitalisat S. 5–6')}, Public Domain laut Sammlung. Buchgestaltung, Archivmappen und Netzgrafik sind eigene Illustrationen.</p>
- <p>${link('welt','Weltkarte')} · Küstenlinien nach ${external('https://www.naturalearthdata.com/about/terms-of-use/','Natural Earth')}, Public Domain. Politische Skizzen, ${link('atlas','Westfront')} und ${link('lexikon/flaggen','Flaggen')} mit Einzelnachweisen in den Ansichten. Historische Preußenkarte unter ${link('methode','Methode')}.</p>
+ <p>${link('welt','Weltkarte')} · Küstenlinien nach ${external('https://www.naturalearthdata.com/about/terms-of-use/','Natural Earth')}, Public Domain. Gebietsgrenzen nach ${external("https://icr.ethz.ch/data/cshapes/","CShapes 2.0")} · Schvitz u. a. (2022), projiziert und gerundet, ${external("https://creativecommons.org/licenses/by-nc-sa/4.0/","CC BY-NC-SA 4.0")}. ${link('atlas','Westfront')} und ${link('lexikon/flaggen','Flaggen')} mit Einzelnachweisen in den Ansichten. Historische Preußenkarte unter ${link('methode','Methode')}.</p>
  <details><summary>Oswald · SIL Open Font License</summary><pre style="white-space:pre-wrap">${DATA.ofl.replaceAll('<','&lt;')}</pre></details></div>`
 }
 function exhibitionMount(v,id){

@@ -54,11 +54,11 @@ Für die Weiterentwicklung mit Live-Vorschau dient npm run dev. Die statische Au
 
 Astro 5.16.6 mit Node 24.22.3 erzeugte eine statische Einzeldatei. Datenprüfung im Build und [Browserprüfung](test.cjs) mit Chrome unter Windows bestanden. Direkter Aufruf der lokalen Vorschau mit 41 Routen bei 320, 390, 768, 1440, 1920 und 2560 CSS-Pixeln, insgesamt 246 Aufrufe. Geprüft wurden unter anderem horizontales Überlaufen, JavaScript-Fehler, Rückmeldung in allen zehn Kapiteln, Filmstart und Pause, Vergleich Singh und Turjman, Tastaturbedienung einzelner Schalter, Verlauf, reduzierte Bewegung und Direktaufruf. Die Druckprüfung kontrolliert die Sichtbarkeit des Inhalts.
 
-Die unabhängige Sichtprüfung ergab zu kleine Knotenbeschriftungen auf schmalen Geräten. Nach der Korrektur startet das Netz dort vergrößert. Die Kartenlegende weist auf heutige Küsten und die zwei statischen Grenzskizzen hin. Startseite, Weltkarte, Netz und Lesetisch wurden anschließend in der [Bildübersicht](Bilder/Rundblick.jpg) gesichtet.
+Die unabhängige Sichtprüfung ergab zu kleine Knotenbeschriftungen auf schmalen Geräten. Nach der Korrektur startet das Netz dort vergrößert. Die früheren Grenzskizzen wurden durch den [datierten Weltatlas](Kartenquellen.md) ersetzt. Startseite, Weltkarte, Netz und Lesetisch wurden anschließend in der [Bildübersicht](Bilder/Rundblick.jpg) gesichtet.
 
 ## Offene Arbeiten
 
-- Die Karte rekonstruiert keine flächendeckenden historischen Staatsgebiete. Die Ebene der Kriegsparteien bleibt auf Ende 1915 fixiert. Grenzen, Frontverläufe, Flaggenvarianten und die noch lückenhaften Staatsprofile fachlich prüfen und erweitern.
+- Die [Lücken der Grenzdaten](Kartenquellen.md) insbesondere für Kleinstaaten, Pachtgebiete und Grenzkonflikte abgleichen. Die Ebene der Kriegsparteien bleibt auf Ende 1915 fixiert. Grenzen, Frontverläufe, Flaggenvarianten und die noch lückenhaften Staatsprofile fachlich prüfen und erweitern.
 - Vergleichstexte sind redaktionelle Paraphrasen. Die neun Kernstellen, Übersetzungen und die übrigen Editionen einzeln gegenprüfen. Ein direkt ediertes osmanisches Selbstzeugnis sowie weitere afrikanische, russische und kindliche Perspektiven fehlen.
 - Bildrechte und Herkunft einschließlich Film, Datierung und Urheberschaft nach Medienbericht einzeln abschließen. Keine Freigabe zur Veröffentlichung.
 - Sämtliche externen Links und Bedienpfade, echte Mobilgeräte, Screenreader, Kontrast, Druckbild, weitere Browser, Ladezeiten und Lernerfolg sind noch nicht umfassend geprüft. Die eingebetteten Medien laden mit der HTML-Datei.
