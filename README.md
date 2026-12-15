@@ -4,13 +4,13 @@ Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my 
 
 ## Wer wollte diesen Krieg?
 
-[Webseite öffnen](https://seymenhgn.github.io/korea-archiv/) · [Lokale Einzelfassung](src/weltkrieg/index.html) · [Untersuchungsdesign und Daten](docs/Weltkrieg.md)
+[Webseite öffnen](https://seymenhgn.github.io/wer-wollte-diesen-krieg/) · [Lokale Einzelfassung](src/weltkrieg/index.html) · [Untersuchungsdesign und Daten](docs/Weltkrieg.md)
 
-Ausgangspunkt ist das US-Schulbuch *A School History of the Great War* (1918). Im Mittelpunkt steht die Zuschreibung deutscher Kriegsverantwortung. [Vier Textpaare](https://seymenhgn.github.io/korea-archiv/#vergleich) verbinden Kapitel, Chronik und Lernaufgaben mit dem Leseraum. Zwei Dokumente zur Julikrise ergänzen den Vergleich. Kartenfilm und Wortanalyse erschließen die Kriegserzählung. Zum lokalen Start genügt die Datei src/weltkrieg/index.html. Alle interaktiven Funktionen sind darin enthalten.
+Ausgangspunkt ist das US-Schulbuch *A School History of the Great War* (1918). Im Mittelpunkt steht die Zuschreibung deutscher Kriegsverantwortung. [Vier Textpaare](https://seymenhgn.github.io/wer-wollte-diesen-krieg/#vergleich) verbinden Kapitel, Chronik und Lernaufgaben mit dem Leseraum. Zwei Dokumente zur Julikrise ergänzen den Vergleich. Kartenfilm und Wortanalyse erschließen die Kriegserzählung. Zum lokalen Start genügt die Datei src/weltkrieg/index.html. Alle interaktiven Funktionen sind darin enthalten.
 
 ## Erster Versuch · Türkei und Korea
 
-[Archiv öffnen](https://seymenhgn.github.io/korea-archiv/old/) · [Frühere Arbeitsfassung](src/index.html) · [Quellenstand Korea](docs/Quellenstand.md)
+[Archiv öffnen](https://seymenhgn.github.io/wer-wollte-diesen-krieg/old/) · [Frühere Arbeitsfassung](src/index.html) · [Quellenstand Korea](docs/Quellenstand.md)
 
 ## Orientierung
 
