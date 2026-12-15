@@ -1,5 +1,6 @@
 <!doctype html><html lang="de" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wer wollte diesen Krieg? · Kriegsverantwortung im US-Schulbuch von 1918</title><meta name="color-scheme" content="dark light"><script>
 try{if(localStorage.getItem('schulbuch-theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+try{if(localStorage.getItem('schulbuch-scroll')==='off')document.documentElement.setAttribute('data-still','')}catch{}
 </script><style>*{box-sizing:border-box}html{--ink:#172f35;--red:#a33822;--line:1px solid #c9c4b4;--paper:#f6f2e7;scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.58 Georgia,serif}.wrap{width:min(1170px,90%);margin:auto}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--red)}header{position:sticky;top:0;background:#f6f2e7fa;z-index:10;border-bottom:var(--line)}.bar,.row,nav,.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.bar,.controls{justify-content:space-between}.bar{padding:21px 0}.brand{font:bold 23px Georgia;gap:12px;letter-spacing:-1px}.brand svg,i,small{color:var(--red)}header a,.cta{text-decoration:none}nav{gap:30px}nav,button,select,.row a,footer,figcaption,.fine,.source,.imprint a{font:600 14px/1.4 Arial,sans-serif}nav a[aria-current]{color:var(--red);text-decoration:underline}#progress{height:2px;position:absolute;bottom:-1px;left:0;right:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
 .hero,.split,.pair,.atlas{display:grid;grid-template-columns:1.04fr 1fr;gap:6%;align-items:center}.hero{padding:50px 0 30px;min-height: min(74vh,760px)}small{display:block;font:700 11px/1.55 Arial;letter-spacing:1.9px;text-transform:uppercase}h1,h2,h3,blockquote{font-weight:400;line-height:1.04;letter-spacing:-.05em;margin:19px 0}h1{font-size:clamp(64px,7.3vw,110px)}h2{font-size:clamp(42px,4.7vw,72px);margin-bottom:34px}h3{font-size:clamp(28px,2.7vw,42px);line-height:1.12;letter-spacing:-.03em}.lead{font-size:clamp(20px,1.58vw,24px);max-width:740px;line-height:1.5}.hero .row{margin-top:33px;gap:25px}button,.cta,select{cursor:pointer;padding:13px 18px;border:1px solid #a6a99f;background:transparent;color:inherit;transition:background .3s,color .3s}.cta,button[aria-pressed=true],button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.cta:hover{background:var(--red);color:white}button:disabled{opacity:.42;cursor:default}
 figure{margin:0;display:grid;justify-items:center;align-content:center;position:relative;padding:28px 0;isolation:isolate}figure:before{content:"";position:absolute;inset:1% 0 5%;z-index:-1;background:repeating-radial-gradient(ellipse at 63% 45%,transparent 0 10px,#856a4222 11px,transparent 12px 18px);mask-image:radial-gradient(ellipse,black 35%,transparent 72%)}#book{width:min(61%,328px);aspect-ratio:.716;position:relative;border:0;transform:perspective(1400px) rotateY(-12deg) rotateZ(7deg);transform-style:preserve-3d;background:repeating-linear-gradient(white 0px,#d2b88b 2px);padding:0;box-shadow:2px 3px #8c492c,6px 9px #662a1b,16px 27px 29px #40230e4f;transition:transform .9s;container-type:inline-size;border-radius:4px}#book:hover{transform:perspective(1200px) rotateY(-4deg) rotateZ(3deg)}#book.open{transform:perspective(1200px) rotateY(-10deg) rotateZ(0) translateX(12%)}.lid,.inner,.frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center}.inner{background:linear-gradient(90deg,#c8b692,#fff6dc 15%);color:var(--ink);font:9cqw/1.12 Georgia;padding:9% 4%;inset:0 0 2%}.inner em,.inner b{font:italic 6cqw Georgia}.inner b{font:600 4cqw/1.4 Arial}.lid{background:linear-gradient(90deg,#31140a88,#f5c99d33 4%,#46150a55 7%,transparent 10%),repeating-linear-gradient(85deg,#fff1 0,transparent 1px 3px),#91351f;color:#ffe1a0;transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.6,.2,1);backface-visibility:hidden;border-radius:4px;box-shadow:inset 0 0 15px #481d1177;inset:0 0 1.6% -1%}.open .lid{transform:rotateY(-150deg)}.lid:after{content:'';position:absolute;inset:0;background:#872f18;transform:rotateY(180deg);backface-visibility:hidden}.frame{inset:6% 6% 6% 11%;border:4px double;padding:5% 0}.frame svg{width:80%}.frame small,.inner small{font-size:3.3cqw;letter-spacing:.28cqw}.frame small{color:inherit}.title{font:small-caps 9.2cqw/1 Georgia;letter-spacing:-.45cqw}.title em{font:italic 5cqw Georgia;letter-spacing:0}figcaption{margin-top:40px;font-size:12px;color:#62584a}.imprint{display:flex;justify-content:space-between;align-items:center;gap:22px;border-block:var(--line);padding:26px 0}.imprint small{margin-bottom:6px}
@@ -165,7 +166,76 @@ html[data-theme=dark] .print{filter:brightness(.81) saturate(.86)}
 #befund{padding:32px 5%;border-left:4px solid var(--red);background:var(--panel);margin-top:42px}
 #befund p{max-width:800px}#befund a{font:600 14px Arial}
 @media(max-width:730px){.contextGrid,.evidence{grid-template-columns:1fr;gap:17px}.evidence blockquote{margin:16px 0}.labTools button{font-size:13px;padding:10px}#vergleich{margin:32px 0;padding:32px 0}#cases{display:grid;grid-template-columns:1fr 1fr}.contextGrid p{margin:8px 0}}
-</style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Textvergleich</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button></div><div id="progress"></div></header>
+
+/* Bewegung am Rand des Lesebereichs */
+.readTools{display:flex;align-items:center;gap:8px}
+#motion{border-radius:50%;width:40px;height:40px;padding:0;display:grid;place-items:center;border-color:#a79881}
+#motion svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#motion .resume,html[data-still] #motion .pause{display:none}
+html[data-still] #motion .resume{display:block}
+html[data-still]{scroll-behavior:auto}
+html[data-still] #book .lid{--angle:0deg}
+html[data-still] #book:not(.open) .lid{transform:rotateY(0deg)}
+html{scroll-padding-top:var(--bar-height,95px);--drift:34px}
+@media(min-width:901px) and (max-width:1090px){header nav{gap:12px;font-size:13px;margin:0 auto}header .bar{gap:8px}.brand{font-size:20px;gap:7px}}
+@media(max-width:600px){html{--drift:19px}#motion{width:36px;height:36px}.readTools{gap:5px}.brand{gap:6px}}
+@media(max-width:390px){.brand{font-size:17px}.brand svg{width:25px}#theme{padding:6px 8px;gap:5px}}
+@media(prefers-reduced-motion:reduce){#motion{display:none}}
+@keyframes readingFlow{
+ 0%{opacity:0;translate:0 var(--drift)}
+ 15%,86%{opacity:1;translate:0 0}
+ 100%{opacity:0;translate:0 calc(-1 * var(--drift))}
+}
+@keyframes galleryFlow{
+ 0%,3%{opacity:0;translate:0 var(--drift);scale:.965}
+ 20%,87%{opacity:1;translate:0 0;scale:1}
+ 100%{opacity:0;translate:0 calc(-1 * var(--drift));scale:.98}
+}
+@keyframes inkFlow{0%,4%{scale:0 1}23%,100%{scale:1 1}}
+@keyframes lineFlow{from{scale:0 1}26%,100%{scale:1 1}}
+@keyframes arrival{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@media screen and (prefers-reduced-motion:no-preference){
+ html:not([data-still]) .hero>div{animation:arrival .7s ease-out}
+ html:not([data-still]) main details[open]>p{animation:arrival .32s ease-out}
+ @supports (animation-timeline:view()) {
+ html:not([data-still]) main :is(
+ .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2,
+ .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article,
+ #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3,
+ #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint,
+ #befund>:is(p,h3,small),#methode details[open]>p,#plates>a
+ ):not(:focus-within){
+ animation:readingFlow 1s linear both;
+ animation-timeline:view(block var(--cut,50px) 0px);
+ }
+ html:not([data-still]) main #plates>a:not(:focus-within){
+ animation-name:galleryFlow;
+ animation-range:cover var(--lag,0%) cover 100%;
+ }
+ #plates>a:nth-child(2){--lag:2%}#plates>a:nth-child(3){--lag:4%}#plates>a:nth-child(4){--lag:6%}#plates>a:nth-child(5){--lag:8%}
+ html:not([data-still]) main #bars u{
+ transform-origin:left;animation:inkFlow 1s ease-out both;
+ animation-timeline:view(block var(--cut,50px) 0px);
+ }
+ html:not([data-still]) main .pair>div{position:relative;border-top:0}
+ html:not([data-still]) main .pair>div:before{
+ content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--red);opacity:.65;
+ transform-origin:left;animation:lineFlow 1s ease-out both;
+ animation-timeline:view(block var(--cut,50px) 0px);
+ }
+ html:not([data-still]) #methode details:last-child[open]>p:last-child{animation:none}
+ }
+}
+
+@media screen and (prefers-reduced-motion:no-preference){
+ @supports not (animation-timeline:view()){
+ html:not([data-still]) main :is( .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ){transition:opacity .42s ease,translate .48s ease-out}
+ html:not([data-still]) main :is(.flowAbove,.flowBelow):not(:focus-within){opacity:0;translate:0 var(--drift)}
+ html:not([data-still]) main .flowAbove:not(:focus-within){translate:0 calc(-1 * var(--drift))}
+ }
+}
+@media print{main *{opacity:1!important;translate:none!important;animation:none!important}}
+</style></head><body><header><div class="wrap bar"><a class="brand" href="#quelle"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5Q10 3 16 8Q22 3 30 5V25Q22 23 16 28Q10 23 2 25ZM16 8V28M6 10l6 1M6 14l6 1M20 11l6-1M20 15l6-1"/></svg>1914 — 1918</a><nav><a href="#quelle">Schulbuch</a><a href="#krise">Textvergleich</a><a href="#atlas">Kriegsverlauf</a><a href="#spuren">Wortspuren</a><a href="#methode">Quellen</a></nav><div class="readTools"><button type="button" id="theme" aria-label="Hellmodus aktivieren"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Hellmodus</span></button><button type="button" id="motion" aria-label="Scrollanimationen ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M4 8l4-4 4 4M4 16l4 4 4-4M16 7v10M20 7v10"/><path class="resume" d="M4 8l4-4 4 4M4 16l4 4 4-4M15 7l6 5-6 5Z"/></svg></button></div></div><div id="progress"></div></header>
 <main>
 <section id="quelle" class="wrap hero"><div><small>Digitale Quellenanalyse · USA, 1918</small>
 <h1>Wer wollte<br><i>diesen Krieg?</i></h1>
@@ -441,17 +511,61 @@ sheet.addEventListener('keydown',e=>{if(!pageNo||e.target.tagName==='INPUT')retu
 sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
 document.querySelectorAll('a[data-p],a[href^="https"]').forEach(a=>link(a,a.dataset.p));
 function reveal(el){if(!reduce.matches)el.animate([{opacity:.15,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'})}
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);obs.unobserve(e.target)}}));
-document.querySelectorAll('h1,h2,.sheet,.pair>div,.check,.imprint').forEach(el=>obs.observe(el));
+const root=document.documentElement;
+const bar=document.querySelector('header');
+const motion=$('motion');
+function adjustHeader(){
+ const height=Math.ceil(bar.getBoundingClientRect().height);
+ root.style.setProperty('--bar-height',(height+12)+'px');
+ root.style.setProperty('--cut',Math.max(0,height-24)+'px');
+}
+new ResizeObserver(adjustHeader).observe(bar);adjustHeader();
+function scrollMode(off){
+ root.toggleAttribute('data-still',off);
+ const label=off?'Scrollanimationen einschalten':'Scrollanimationen ausschalten';
+ motion.title=label;motion.setAttribute('aria-label',label);
+ if(off||reduce.matches)$('book').style.removeProperty('--angle');
+}
+scrollMode(root.hasAttribute('data-still'));
+motion.onclick=()=>{
+ const off=!root.hasAttribute('data-still');
+ scrollMode(off);scrolling();
+ try{localStorage.setItem('schulbuch-scroll',off?'off':'on')}catch{}
+};
+reduce.addEventListener('change',()=>{scrollMode(root.hasAttribute('data-still'));scrolling()});
+
+/* Fallback für Browser ohne View-Timelines. */
+if(!CSS.supports('animation-timeline:view()')&&'IntersectionObserver' in window){
+ const targets=' .hero>div>small,h1,.lead,.imprint>div,.contextGrid>div,h2, .chunk>small,.sheet,.split>div:not(.sheet)>p,.labIntro>*,.evidence article, #interpretation p,.probe>*,.pair>div>:is(h3,blockquote,p,small),.check h3, #narration,#lens,#film>.fine,#tour>.fine,#insight,#cohead,#joint, #befund>:is(p,h3,small),#methode details[open]>p,#plates>a ';
+ const watch=new IntersectionObserver(entries=>{
+   for(const e of entries){
+     const y=e.boundingClientRect.top;
+     const above=y<e.rootBounds?.top;
+     e.target.classList.toggle('flowAbove',!e.isIntersecting&&above);
+     e.target.classList.toggle('flowBelow',!e.isIntersecting&&!above);
+   }
+ },{rootMargin:'-65px 0px -24px 0px'});
+ function registerFlow(node){
+   if(node.nodeType!==1)return;
+   if(node.matches(targets))watch.observe(node);
+   node.querySelectorAll(targets).forEach(el=>watch.observe(el));
+ }
+ const main=document.querySelector('main');
+ registerFlow(main);
+ new MutationObserver(changes=>{for(const change of changes){
+   change.addedNodes.forEach(registerFlow);
+   change.removedNodes.forEach(el=>{if(el.nodeType===1){watch.unobserve(el);el.querySelectorAll(targets).forEach(child=>watch.unobserve(child))}});
+ }}).observe(main,{childList:true,subtree:true});
+}
 const nav=[...document.querySelectorAll('nav a')];
 compareTexts(0);
 function scrolling(){
- if(!reduce.matches&&!$('book').classList.contains('open'))$('book').style.setProperty('--angle',-Math.min(116,Math.max(0,scrollY-55)*.34)+'deg');
+ if(!reduce.matches&&!root.hasAttribute('data-still')&&!$('book').classList.contains('open'))$('book').style.setProperty('--angle',-Math.min(116,Math.max(0,scrollY-55)*.34)+'deg');
  $('progress').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
- const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?nav.at(-1):nav.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<160).at(-1);
+ const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?nav.at(-1):nav.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<bar.offsetHeight+80).at(-1);
  nav.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
-addEventListener('scroll',scrolling,{passive:true});scrolling();
+addEventListener('scroll',scrolling,{passive:true});addEventListener('resize',scrolling);scrolling();
 $('book').onclick=()=>{
  const open=$('book').classList.toggle('open');
  $('book').setAttribute('aria-expanded',open);
