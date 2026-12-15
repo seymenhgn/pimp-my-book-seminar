@@ -1,12 +1,15 @@
 # Pimp my Book Seminar
 
-Dieses Repository ist die verbindliche Ablage für das Seminarprojekt **Pimp my Book**. Der aktuelle Arbeitsstand liegt auf dem Branch `main`.
+| Version | Webseite |
+| --- | --- |
+| Neue interaktive Arbeitsfassung | [Der Große Krieg – Ein digitales Quellenportal](https://der-grosse-krieg.congenialcurl4.chatgpt.site/) |
+| Bisherige Abgabefassung | [Wer wollte diesen Krieg?](https://seymenhgn.github.io/wer-wollte-diesen-krieg/) |
 
 ## Der Große Krieg – Ein digitales Quellenportal
 
 [Konzept und Abnahme](docs/Quellenportal.md) · [Quellenkorpus](docs/portal-korpus.json) · [Startauftrag für Codex](docs/Portal-Codex.md)
 
-Die neue Fassung ist konzipiert. Drei Bücher und zwei Dokumente erschließen die Julikrise, den Alltag Verwundeter und den Waffenstillstand. Die bisherige Website bleibt während der Entwicklung erreichbar.
+Die interaktive Ausstellung verbindet historische Quellen mit einer Weltkarte, einem Beziehungsnetz zur Julikrise und einer Porträtgalerie. Der [Quellcode der Arbeitsfassung](https://github.com/seymenhgn/pimp-my-book-seminar/tree/feature/immersive-quellenportal/portal) liegt im Entwicklungsbranch.
 
 ## Wer wollte diesen Krieg?
 
