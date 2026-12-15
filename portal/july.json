@@ -1,0 +1,422 @@
+{
+  "nodes": [
+    [
+      "28. Juni",
+      "Sarajevo",
+      "place",
+      "Gavrilo Princip tötet den österreichisch-ungarischen Thronfolger Franz Ferdinand und dessen Frau Sophie. Über die Reaktion entscheiden nun Menschen in mehreren Hauptstädten.",
+      "Belegt die Herkunft eines Täters die Verantwortung seiner Regierung?",
+      "Die Herkunft des Täters belegt keinen Regierungsauftrag. Unterscheide Princip, seine Unterstützer und die Regierung in Belgrad.",
+      [
+        "princip",
+        "franz-ferdinand",
+        "serbien"
+      ]
+    ],
+    [
+      "5. Juli",
+      "Rückendeckung",
+      "wilhelm-ii",
+      "Der österreichisch-ungarische Botschafter meldet aus Berlin, der Kaiser habe Unterstützung zugesagt. Eine Rücksprache mit dem Reichskanzler stehe noch aus.",
+      "Wer spricht in dieser Quelle für Wilhelm II.?",
+      "Szögyény-Marich berichtet nach Wien. Wir lesen seine Wiedergabe des Gesprächs. Seine Nachricht ist kein Wortprotokoll.",
+      [
+        "wilhelm-ii",
+        "szoegyeny",
+        "blankoscheck"
+      ]
+    ],
+    [
+      "7. Juli",
+      "Beratung in Wien",
+      "oeu",
+      "Die Minister beraten über den Umgang mit Serbien. Ungarns Ministerpräsident István Tisza widerspricht einem sofortigen Angriff. Die Runde einigt sich auf harte Forderungen.",
+      "Sprach Wien mit einer Stimme?",
+      "Im gemeinsamen Ministerrat stießen unterschiedliche Vorstellungen aufeinander. Tisza widersprach dem sofortigen Angriff, obwohl er scharfe Forderungen mittrug.",
+      [
+        "oeu",
+        "franz-joseph"
+      ]
+    ],
+    [
+      "23. Juli",
+      "Ultimatum",
+      "document",
+      "Österreich-Ungarn übergibt Serbien einen Forderungskatalog und lässt 48 Stunden für die Antwort.",
+      "Was verrät die Frist über den Verhandlungsspielraum?",
+      "Der kurze Zeitraum erschwerte eine internationale Abstimmung. Die Ministerratsdebatte hilft, die Funktion der Forderungen zu beurteilen.",
+      [
+        "oeu",
+        "serbien"
+      ]
+    ],
+    [
+      "25. Juli",
+      "Serbiens Antwort",
+      "document",
+      "Belgrad akzeptiert viele Punkte. Bei einer österreichisch-ungarischen Beteiligung an gerichtlichen Ermittlungen in Serbien zieht die Regierung eine Grenze.",
+      "Wäre „Serbien lehnt ab“ eine präzise Schlagzeile?",
+      "Sie verdeckt die Zugeständnisse. Auch eine weitgehende Zustimmung garantierte angesichts der Wiener Ziele keinen Frieden.",
+      [
+        "serbien",
+        "oeu"
+      ]
+    ],
+    [
+      "Ende Juli",
+      "Vermittlung",
+      "gb",
+      "Der britische Außenminister Edward Grey schlägt Gespräche vor. Berlin unterstützt die Initiative nur halbherzig. Wien greift sie nicht auf.",
+      "Bedeutete die Vermittlung bereits eine britische Zusage zum Kriegseintritt?",
+      "Im Londoner Kabinett war eine Beteiligung am Krieg auf dem Kontinent noch umstritten. Vermitteln und Krieg erklären waren getrennte Entscheidungen.",
+      [
+        "gb",
+        "lichnowsky"
+      ]
+    ],
+    [
+      "28. Juli",
+      "Krieg gegen Serbien",
+      "oeu",
+      "Österreich-Ungarn erklärt Serbien den Krieg. Ein europäischer Krieg ist damit noch nicht erklärt.",
+      "Welche Staaten befinden sich durch diese Erklärung im Krieg?",
+      "Die Erklärung betrifft Österreich-Ungarn und Serbien. Die folgenden Entscheidungen anderer Regierungen müssen einzeln erklärt werden.",
+      [
+        "oeu",
+        "serbien"
+      ]
+    ],
+    [
+      "30. Juli",
+      "Mobilmachungen",
+      "nikolaus",
+      "Nikolaus II. genehmigt die russische Generalmobilmachung. Berlin verlangt am Folgetag, die russischen Vorbereitungen zu stoppen.",
+      "Ist eine Mobilmachung dasselbe wie eine Kriegserklärung?",
+      "Mobilmachung bedeutet militärische Vorbereitung. Sie verschärfte den Zeitdruck. Die Kriegserklärungen folgten durch eigene politische Beschlüsse.",
+      [
+        "ru",
+        "nikolaus",
+        "reich"
+      ]
+    ],
+    [
+      "1. und 3. August",
+      "Berlin erklärt Krieg",
+      "reich",
+      "Deutschland erklärt am 1. August Russland und am 3. August Frankreich den Krieg. Die Schulbuchchronik verzeichnet beide Schritte getrennt.",
+      "Was verschwindet in einer chronologischen Liste?",
+      "Die Daten lassen erkennen, was zuerst geschah. Sie sagen wenig darüber aus, welche Alternativen Regierungen erwogen.",
+      [
+        "reich",
+        "ru",
+        "fr"
+      ]
+    ],
+    [
+      "4. August",
+      "Einmarsch in Belgien",
+      "be",
+      "Deutsche Truppen überschreiten am 4. August die Grenze des neutralen Belgien. In London kommt die Frage der belgischen Neutralität vor das Parlament.",
+      "War Belgien der einzige Gesichtspunkt für das britische Kabinett?",
+      "Belgiens Neutralität war entscheidend. Auch die Sicherheit Frankreichs und das europäische Kräfteverhältnis beschäftigten London.",
+      [
+        "be",
+        "gb"
+      ]
+    ],
+    [
+      "Rückblick",
+      "Wer wollte Krieg?",
+      "document",
+      "Der frühere Botschafter Lichnowsky schreibt später von einer entscheidenden Besprechung. Das US-Schulbuch verbindet die Konferenz mit einem vermuteten Beschluss.",
+      "Belegt die Rückendeckung vom 5. Juli einen Beschluss zum Weltkrieg?",
+      "Die Zusage stärkte Wien. Ob die deutsche Führung einen großen Krieg wollte oder eine begrenzte Konfrontation riskierte, bleibt umstritten. Vergleiche die Herkunft der Aussagen.",
+      [
+        "blankoscheck",
+        "julikrise"
+      ]
+    ],
+    [
+      "28. Juni",
+      "Gavrilo Princip",
+      "princip",
+      "Princip, ein bosnischer Serbe aus dem Umfeld von Junges Bosnien, erschießt Franz Ferdinand und Sophie.",
+      "Was wissen wir über die Auftraggeber?",
+      "Die politische Haltung eines Täters, Unterstützung durch einzelne Personen und ein Regierungsauftrag sind drei verschiedene Behauptungen.",
+      [
+        "princip",
+        "serbien"
+      ]
+    ],
+    [
+      "28. Juni",
+      "Franz Ferdinand",
+      "franz-ferdinand",
+      "Der österreichisch-ungarische Thronfolger besucht Sarajevo mit seiner Frau Sophie. Beide sterben beim Attentat.",
+      "Wessen Geschichte erzählt der Name des Thronfolgers?",
+      "Die Konzentration auf die Thronfolge lässt Sophie als zweites Opfer und die Bevölkerung Bosniens leicht aus dem Blick geraten.",
+      [
+        "franz-ferdinand",
+        "oeu"
+      ]
+    ],
+    [
+      "Wien · Juli",
+      "Österreich-Ungarn",
+      "oeu",
+      "Die gemeinsame Außenpolitik der Doppelmonarchie entsteht im Zusammenspiel des Monarchen und mehrerer Regierungen. In Wien sucht man Unterstützung in Berlin.",
+      "Wer darf für Wien sprechen?",
+      "Tiszas Einwände im Ministerrat zeigen, wie viel eine Redeweise wie „Österreich wollte“ verdeckt.",
+      [
+        "oeu",
+        "franz-joseph",
+        "szoegyeny"
+      ]
+    ],
+    [
+      "Belgrad · Juli",
+      "Serbien",
+      "serbien",
+      "Die Regierung in Belgrad steht unter Druck. Sie muss auf die Wiener Forderungen reagieren und zugleich ihre staatliche Zuständigkeit wahren.",
+      "Sind die Täter mit der Regierung gleichzusetzen?",
+      "Serbische Nationalisten und staatliche Stellen sind getrennt zu untersuchen. Die Herkunft der Attentäter allein klärt die Verantwortung der Regierung nicht.",
+      [
+        "serbien",
+        "princip"
+      ]
+    ],
+    [
+      "5. und 6. Juli",
+      "Blankoscheck",
+      "document",
+      "Der Begriff bezeichnet die weitreichende deutsche Zusage an Wien. Er ist eine Metapher für politischen Rückhalt.",
+      "Wo steht das Wort im Bericht?",
+      "Der Botschafter gibt die Aussagen des Kaisers wieder. Der spätere Begriff verdichtet diese Nachricht zu einer Deutung, die am Dokument zu prüfen ist.",
+      [
+        "blankoscheck",
+        "wilhelm-ii",
+        "bethmann"
+      ]
+    ],
+    [
+      "4. August",
+      "Großbritannien",
+      "gb",
+      "Großbritannien tritt gegen Deutschland in den Krieg ein. Noch wenige Tage zuvor hatte Grey zwischen den Mächten vermitteln wollen.",
+      "Verpflichtete die Entente London automatisch zum Krieg?",
+      "Die britische Regierung musste selbst entscheiden. Belgiens Neutralität, die Lage Frankreichs und die europäische Machtverteilung spielten dabei eine Rolle.",
+      [
+        "gb",
+        "fr",
+        "be"
+      ]
+    ]
+  ],
+  "types": [
+    [
+      "Abfolge",
+      "#e2c89b",
+      "2 6"
+    ],
+    [
+      "Entscheidung",
+      "#ffa879",
+      ""
+    ],
+    [
+      "Beziehung",
+      "#80d7cb",
+      "10 4"
+    ],
+    [
+      "Möglicher Einfluss",
+      "#e9d26a",
+      "14 6 2 6"
+    ],
+    [
+      "Deutung",
+      "#c9afff",
+      "6 6"
+    ],
+    [
+      "Streitfrage",
+      "#ffa3b3",
+      "3 5 12 5"
+    ],
+    [
+      "Beteiligung",
+      "#f2d8af",
+      "1 3"
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0,
+      "Nach dem Attentat sucht Wien Rückhalt in Berlin. Der zeitliche Abstand verweist auf politische Beratungen."
+    ],
+    [
+      1,
+      2,
+      2,
+      "Die deutsche Zusage gibt dem Bündnispartner Wien Rückhalt für die nächsten Beratungen."
+    ],
+    [
+      2,
+      3,
+      1,
+      "Die Minister einigen sich auf harte Forderungen. Die Übergabe folgt erst über zwei Wochen später."
+    ],
+    [
+      3,
+      4,
+      0,
+      "Die gesetzte Frist bestimmt den Zeitpunkt der serbischen Antwort."
+    ],
+    [
+      4,
+      5,
+      3,
+      "Grey sieht im serbischen Entgegenkommen eine Chance für Gespräche."
+    ],
+    [
+      4,
+      6,
+      1,
+      "Trotz der Zugeständnisse erklärt Wien den Krieg. Dies ist eine politische Entscheidung."
+    ],
+    [
+      5,
+      6,
+      0,
+      "Die Vorschläge für Gespräche verhindern die Kriegserklärung nicht. Daraus folgt keine britische Verantwortung für den Beschluss."
+    ],
+    [
+      6,
+      7,
+      3,
+      "Die Kriegserklärung verschärft die Lage. In Russland hatten die Vorbereitungen bereits zuvor begonnen."
+    ],
+    [
+      7,
+      8,
+      1,
+      "Berlin reagiert mit einem Ultimatum an Russland und beschließt später die Kriegserklärung."
+    ],
+    [
+      8,
+      9,
+      0,
+      "Die deutsche Kriegserklärung an Frankreich geht der britischen an Deutschland voraus."
+    ],
+    [
+      5,
+      16,
+      2,
+      "Die Vermittlung und der spätere Kriegseintritt zeigen, wie sich Londons Position im Verlauf der Krise änderte."
+    ],
+    [
+      1,
+      10,
+      5,
+      "Was wollte Berlin mit der Zusage erreichen? Historiker gewichten die Absichten der Reichsleitung unterschiedlich."
+    ],
+    [
+      10,
+      8,
+      4,
+      "Vom Kriegsausgang zurückzublicken kann dazu verleiten, den August schon im Juli als unausweichlich zu sehen."
+    ],
+    [
+      0,
+      10,
+      4,
+      "Das Schulbuch deutet das Attentat als Vorwand. Diese Aussage über Motive geht über den Bericht des Ereignisses hinaus."
+    ],
+    [
+      11,
+      0,
+      6,
+      "Princip ist der Schütze in Sarajevo. Wer ihn unterstützte und wer später über das Vorgehen gegen Serbien entschied, sind eigenständige Fragen."
+    ],
+    [
+      12,
+      0,
+      6,
+      "Das Attentat trifft den Thronfolger und seine Frau Sophie. Seine politische Stellung gibt der Tat dynastische Bedeutung."
+    ],
+    [
+      11,
+      14,
+      5,
+      "Verbindungen zu einzelnen Unterstützern reichen nicht aus, um einen Auftrag der serbischen Regierung nachzuweisen."
+    ],
+    [
+      12,
+      13,
+      2,
+      "Franz Ferdinand war als Nachfolger Franz Josephs vorgesehen. Sein Tod veränderte die Thronfolge der Monarchie."
+    ],
+    [
+      13,
+      1,
+      2,
+      "Die Wiener Regierung sucht beim deutschen Bündnispartner Rückhalt für ihr Vorgehen gegen Serbien."
+    ],
+    [
+      13,
+      2,
+      1,
+      "Der gemeinsame Ministerrat berät das Vorgehen. Die unterschiedlichen Positionen in Wien und Budapest zählen für das Ergebnis."
+    ],
+    [
+      13,
+      3,
+      1,
+      "Die Forderungen werden im Namen der Doppelmonarchie in Belgrad übergeben."
+    ],
+    [
+      14,
+      4,
+      1,
+      "Belgrad entscheidet sich für weitreichende Zugeständnisse mit Vorbehalten, insbesondere bei den Ermittlungen."
+    ],
+    [
+      14,
+      6,
+      2,
+      "Die Wiener Erklärung richtet sich gegen Serbien. Weitere Staaten mussten über ihre Beteiligung gesondert entscheiden."
+    ],
+    [
+      1,
+      15,
+      4,
+      "Die Metapher Blankoscheck ist eine rückblickende Verdichtung der Zusage. Sie lässt deren Reichweite eindeutiger erscheinen als ein Gesprächsbericht."
+    ],
+    [
+      15,
+      3,
+      3,
+      "Die Aussicht auf Unterstützung konnte Wien zu härteren Forderungen ermutigen. Die Formulierung des Ultimatums blieb eine eigene Entscheidung."
+    ],
+    [
+      15,
+      10,
+      5,
+      "Über die Absicht der deutschen Führung wird gestritten. Die Bereitschaft zum Risiko ist nicht gleichbedeutend mit dem Ziel eines europäischen Krieges."
+    ],
+    [
+      9,
+      16,
+      1,
+      "Die Verletzung der belgischen Neutralität war für London entscheidend. Der britische Kriegseintritt erforderte einen eigenen Beschluss."
+    ],
+    [
+      5,
+      8,
+      3,
+      "Eine Konferenz hätte möglicherweise Zeit gewonnen. Ob sie den Krieg verhindert hätte, lässt sich aus ihrem Scheitern nicht schließen."
+    ]
+  ]
+}

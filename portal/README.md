@@ -4,6 +4,10 @@
 
 Die HTML-Datei herunterladen und im Browser öffnen. Die Ausstellung funktioniert lokal ohne Internet. Externe Editionen, Forschungsaufsätze und Kataloge benötigen eine Verbindung.
 
+## Julikrise
+
+[Interaktive Mindmap](Julikrise.html) · [Rundgänge, Quellen und Prüfbericht](Julikrise.md)
+
 ## Weltatlas und Hoheitszeichen
 
 [Bündnisse](Buendnisse.html) · [Fronten](Fronten.html) · [Staaten](Staaten.html) · [Kartenquellen](Kartenquellen.md) · [Wappenverzeichnis](Wappen.md)
@@ -13,7 +17,7 @@ Die drei Direktlinks greifen auf die benachbarte Vorschau.html zu. Im ZIP zuerst
 ## Ein Rundgang in zehn Minuten
 
 1. Über „Geschichte entdecken“ nach Sarajevo gehen. Wer bewertet in Penfields Telegramm die Antwort Serbiens?
-2. Unter „Julikrise“ den 5. Juli auswählen. Die Linien unterscheiden zeitliche Folge, Entscheidungen und Deutungen. Auf kleinen Bildschirmen zeigt „Übersicht“ das gesamte Netz.
+2. Unter „Julikrise“ den 5. Juli auswählen. Eine Linie auswählen und ihre Begründung lesen. Die Kategorien in der Legende lassen sich einzeln ein- und ausblenden. Auf kleinen Bildschirmen zeigt „Übersicht“ das gesamte Netz.
 3. Im dritten Kapitel den Bericht aus Berlin neben Lichnowskys Rückblick legen. Wer konnte das Gespräch selbst beobachten?
 4. In Kapitel 06 Feldpost mit der historischen Auswertung eines Tagebuchs vergleichen. Welche Rolle spielen Adressaten und Zensur?
 5. Im Archiv das Titelblatt des Schulbuchs ansehen. In welchen historischen Moment fällt seine Veröffentlichung?
