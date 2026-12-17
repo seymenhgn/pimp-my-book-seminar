@@ -24,6 +24,15 @@
 <script defer src="asia.js"></script>
 <script defer src="terrain.js"></script>
 <script defer src="dominions.js"></script>
+<link rel="stylesheet" href="studies.css">
+<script defer src="logistics.js"></script>
+<script defer src="forces.js"></script>
+<script defer src="occupations.js"></script>
+<script defer src="naval.js"></script>
+<script defer src="regions.js"></script>
+<script defer src="battles.js"></script>
+<script defer src="reliefs.js"></script>
+<script defer src="studies.js"></script>
 <script defer src="atlas.js"></script>
 <script defer src="seminar.js"></script>
 </head>
@@ -35,12 +44,14 @@
    <canvas id="overview" hidden></canvas><canvas id="detail" hidden></canvas>
    <svg id="outlines" aria-hidden="true"><g id="camera" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="hover" vector-effect="non-scaling-stroke"/><g id="frontlines"></g></g></svg>
   </div>
+  <div id="studyRelief"></div><svg id="studyMap" aria-hidden="true"></svg>
   <div id="grain"></div><div id="vignette"></div>
   <div id="notations"><div id="labels" aria-hidden="true"></div>
-  <div id="sites"></div><div id="cities"></div><div id="markers"></div></div>
+  <div id="studyPins"></div><div id="sites"></div><div id="cities"></div><div id="markers"></div></div>
  </section>
  <div id="toolbar" class="brass"></div>
  <select id="focusRegion" aria-label="Kartenausschnitt wählen"></select>
+ <button id="openStudies" aria-controls="drawer"><span aria-hidden="true">▤</span> Themenatlas</button>
  <div id="tools" aria-label="Kartenwerkzeuge"></div>
  <div id="compass"></div>
  <div id="timeline" class="brass" role="group" aria-label="Zeitachse"></div>

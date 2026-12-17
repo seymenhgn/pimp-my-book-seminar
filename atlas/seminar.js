@@ -123,7 +123,7 @@ function mapView(section){
  '<div><i class="sample dot"></i>Hauptstadt</div><div><i class="lineKey"></i>Belegter Frontverlauf</div></div><p>Die Karte zeigt Orte aus allen Kriegsjahren. Beim Anklicken öffnet sich die passende Station. Nah beieinanderliegende Orte werden beim Vergrößern sichtbar. Alle Stationen findest du auf der Zeitachse.</p><p>Ziehe die Karte oder nutze die Pfeiltasten. Mit dem Mausrad, zwei Fingern oder + und − änderst du den Maßstab. Der Kompass führt zurück nach Europa.</p>'+
  addLinks([['chronik','Zeitachse und Kartenereignisse'],['karte','Kartenansicht und Ebenen'],['buendnisse','Bündnisfarben'],['lexikon','Lexikon']])+geo.notes
  return head('Weltatlas · '+readable(day),'Kartenansicht')+
- buttons([['global','Welt'],['europe','Europa'],['focus','Zum Ort']])+
+ addLinks([['thema','Themenatlas','Sechs historische Kartenebenen']])+buttons([['global','Welt'],['europe','Europa'],['focus','Zum Ort']])+
  choose('region','Weitere Regionen',['Afrika','Naher Osten','Ostasien','Südasien','Amerika','Ozeanien'].map((n,i)=>[i,n]),'','Region wählen')+
  sitePicker(day)+choose('country','Staat oder Gebiet erkunden',atlas.areas.map(r=>[r.id,[r.name,atlasDominion(r,day)?.tag].filter(Boolean).join(' · ')]),'',atlas.areas.length+' Staaten und Gebiete')+
  buttons([['visible','Grenzen',visible],['capitals','Städte',capitals],['features','Schauplätze',atlas.state().features],['blocs','Bündnisse',blocs]])+dateInput+(!synced?change():'')+addLinks([['chronik','Alle Kartenereignisse'],['legende','Legende und Bedienung']])+geo.notes+
@@ -173,6 +173,7 @@ function hud(){
  $('#timeline').style.setProperty('--pos',(+day.slice(0,4)-1914)*25+'%')
  $('#prev').disabled=mode==='fronten'?front===0:event<=0
  $('#next').disabled=mode==='fronten'?front===geo.frontData.length-1:event>=geo.events.length-1
+ if(studies.active)studies.hud()
  atlas.paint()
 }
 function showFront(i,fit=true){
@@ -199,6 +200,7 @@ function render(restore=false){
  if(r==='welt'&&(!x||['fronten','buendnisse'].includes(x)))r=x||'karte'
  const state=history.state||{}
  cleanup()
+ if(r!=='thema'&&studies.active){studies.clear();atlas.change({});atlas.home(true)}
  if(restore&&state.map){atlas.change(state.map);synced=state.sync??true}
  if(r==='region'&&['global','europe',...Object.keys(atlasPresets)].includes(x)){
   r='start';atlas.change({mode:'politisch',blocs:false,features:true,visible:true,selected:null})
@@ -222,11 +224,12 @@ function render(restore=false){
  else if(r==='ort')tabName='erinnerung'
  else if(r==='welt')tabName=x?.startsWith('staat-')?'buendnisse':'fronten'
  else if(r==='gebiet')tabName='buendnisse'
- else if(['chronik','legende','karte'].includes(r))tabName=''
+ else if(['thema','chronik','legende','karte'].includes(r))tabName=''
  else tabName=state.tab||({netz:'buendnisse',staaten:'buendnisse',atlas:'fronten',personen:'heimat',film:'heimat',lexikon:'projekt',medien:'projekt',methode:'projekt',einleitung:'projekt',kapitel:'projekt'}[r]||'erinnerung')
  if(section&&(!restore||!state.map))topicMode(r)
  let content=''
- if(section)content=topics(r)
+ if(r==='thema'){synced=true;content=studies.panel(x,y,location.hash.split('/')[3])}
+ else if(section)content=topics(r)
  else if(r==='welt'&&x?.startsWith('staat-')){
   const id=x.slice(6),code=+Object.keys(geo.profile).find(k=>geo.profile[k]===id)
   if(code&&DATA.participation[id]){
@@ -255,7 +258,7 @@ function render(restore=false){
  if(content.includes('id="montage"'))r='einleitung'
  last=r
  root.dataset.page=r
- const sectionTitle={schauplatz:'Schauplätze',legende:'Legende',karte:'Weltatlas',chronik:'Zeitachse',gebiet:'Staaten und Gebiete',welt:'Weltatlas',ort:'Erinnerungsorte',einleitung:'Einführung',lexikon:'Lexikon',personen:'Menschen',atlas:'Kartenfilm',netz:'Julikrise',bibliothek:'Bibliothek',kapitel:'Kapitel',vergleich:'Quellenvergleich',werk:'Bibliothek',stelle:'Leseraum',weg:'Quellenweg',methode:'Dokumentation',medien:'Medienverzeichnis',film:'Filmarchiv',staaten:'Staatenprofile'}
+ const sectionTitle={thema:'Themenatlas',schauplatz:'Schauplätze',legende:'Legende',karte:'Weltatlas',chronik:'Zeitachse',gebiet:'Staaten und Gebiete',welt:'Weltatlas',ort:'Erinnerungsorte',einleitung:'Einführung',lexikon:'Lexikon',personen:'Menschen',atlas:'Kartenfilm',netz:'Julikrise',bibliothek:'Bibliothek',kapitel:'Kapitel',vergleich:'Quellenvergleich',werk:'Bibliothek',stelle:'Leseraum',weg:'Quellenweg',methode:'Dokumentation',medien:'Medienverzeichnis',film:'Filmarchiv',staaten:'Staatenprofile'}
  $('#sectionName').textContent=sectionTitle[r]||section?.[2]||'Pimp my Book'
  $('#back').hidden=!state.back
  app.innerHTML=content
@@ -288,6 +291,7 @@ function jump(i,auto=false){
  go('#welt/'+geo.events[i][0],auto,auto)
 }
 function step(n,auto=false){
+ if(studies.active)return studies.step(n,auto)
  const {mode,front,event}=atlas.state()
  if(mode==='fronten'){
   if(!geo.frontData[front+n])return pauseTour()
@@ -300,6 +304,7 @@ function step(n,auto=false){
 }
 function tour(){
  if(timer)return pauseTour()
+ if(studies.active){studies.play();timer=setInterval(()=>step(1,true),6500);$('#play').innerHTML=icon('pause');$('#play').setAttribute('aria-label','Rundgang pausieren');return}
  synced=true
  const {mode,front,event}=atlas.state()
  if(mode==='fronten'){
@@ -311,6 +316,7 @@ function tour(){
  $('#play').title='Zeitachse pausieren';$('#play').setAttribute('aria-label',$('#play').title)
 }
 function year(y){
+ if(studies.active)return studies.year(y)
  pauseTour();synced=true
  const state=atlas.state()
  if(state.mode==='fronten'){
@@ -385,7 +391,8 @@ $('#brand').onclick=()=>{
  atlas.change({day:geo.events[0][0],mode:'politisch',selected:null,event:0,front:0,compare:false,blocs:false,visible:true,capitals:true,features:true})
  atlas.home();hud()
 }
-$('#dateBtn').onclick=()=>last==='chronik'?closeDrawer():go('#chronik')
+$('#openStudies').onclick=()=>go('#thema')
+$('#dateBtn').onclick=()=>studies.active?studies.dateFocus():last==='chronik'?closeDrawer():go('#chronik')
 $('#key').onclick=()=>last==='legende'?closeDrawer():go('#legende')
 $('#regions').onclick=()=>last==='karte'?closeDrawer():go('#karte')
 $('#home').onclick=$('#north').onclick=()=>{pauseTour();atlas.home()}
@@ -415,6 +422,7 @@ document.addEventListener('click',e=>{
  }
  if(!btn)return
  const b=btn.dataset
+ if(b.study)studies.command(b.study)
  if(b.tab){if(inReader()&&b.tab===tabName)closeDrawer();else go('#'+b.tab)}
  if(b.year)year(b.year)
  if(b.mode)mode(b.mode)
@@ -429,6 +437,7 @@ document.addEventListener('input',e=>{if(['query','category'].includes(e.target.
 document.addEventListener('change',e=>{
  const el=e.target,v=el.value
  if(el.id==='category')filter()
+ if(el.dataset.studyInput)studies.input(el)
  if(el.dataset.side!=null)go('#vergleich/'+[...document.querySelectorAll('[data-side]')].map(s=>s.value).join('/'))
  if(!v)return
  if(el.id==='frontChoice'){pauseTour();showFront(+v);refresh(false)}

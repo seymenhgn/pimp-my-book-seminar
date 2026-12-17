@@ -15,6 +15,21 @@ Die interaktive Ausstellung verbindet historische Quellen mit einer Weltkarte, e
 
 **Kartenausschnitte** · [Ardennen](https://seymenhgn.github.io/pimp-my-book-seminar/#region/ardennen) · [Arabien](https://seymenhgn.github.io/pimp-my-book-seminar/#region/arabien) · [Korea](https://seymenhgn.github.io/pimp-my-book-seminar/#region/korea) · [Ostasien 1918](https://seymenhgn.github.io/pimp-my-book-seminar/#region/ostasien/1918) · [Afrika](https://seymenhgn.github.io/pimp-my-book-seminar/#region/afrika)
 
+## [Themenatlas](https://seymenhgn.github.io/pimp-my-book-seminar/#thema)
+
+Über den Themenatlas lassen sich sechs Kartenebenen zu einem Stichtag kombinieren. Die Auswahl umfasst 116 Einträge, darunter mehrere Phasen am selben Ort.
+
+| Karte | Einträge | Quellen und Methode |
+| --- | ---: | --- |
+| [Infrastruktur](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/logistik) | 22 | [Logistik.md](atlas/Logistik.md) |
+| [Armeen und Heeresgruppen](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/verbaende) | 25 | [Verbaende.md](atlas/Verbaende.md) |
+| [Besatzungsgebiete](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/besatzung) | 21 | [Besatzung.md](atlas/Besatzung.md) |
+| [Seekrieg](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/see) | 12 | [Seekrieg.md](atlas/Seekrieg.md) |
+| [Regionale Herrschaft](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/herrschaft) | 29 | [Herrschaft.md](atlas/Herrschaft.md) |
+| [Schlachtenatlas](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/schlachten) | 7 | [Schlachten.md](atlas/Schlachten.md) |
+
+**Zwei Einstiege** · [Verdun mit Nachschubwegen und Armeen](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/schlachten/verdun/1916-02-26/logistik+verbaende) · [Besatzungsphasen in Brüssel](https://seymenhgn.github.io/pimp-my-book-seminar/#thema/besatzung/bruessel-hinterland)
+
 ## Wer wollte diesen Krieg?
 
 [Webseite öffnen](https://seymenhgn.github.io/wer-wollte-diesen-krieg/) · [Lokale Einzelfassung](src/weltkrieg/index.html) · [Untersuchungsdesign und Daten](docs/Weltkrieg.md)
