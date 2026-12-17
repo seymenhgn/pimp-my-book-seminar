@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Der Erste Weltkrieg (1914–1918) · Pimp my Book</title>
+<meta name="description" content="Der Erste Weltkrieg und seine Erinnerung im Schulbuch. Ein interaktiver Weltatlas mit historischen Quellen, zehn Kapiteln und Aufgaben für das Seminar Pimp my Book.">
+<meta name="theme-color" content="#161D26">
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Cinzel-normal-600.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Lora-normal-500.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="table.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="research.css">
+<link rel="stylesheet" href="museum.css">
+<script defer src="collection.js"></script>
+<script defer src="geography.js"></script>
+<script defer src="art.js"></script>
+<script defer src="reader.js"></script>
+<script defer src="raster.js"></script>
+<script defer src="surface.js"></script>
+<script defer src="research.js"></script>
+<script defer src="asia.js"></script>
+<script defer src="terrain.js"></script>
+<script defer src="dominions.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="seminar.js"></script>
+</head>
+<body>
+<noscript>Bitte aktiviere JavaScript für den interaktiven Atlas und den Leseraum.</noscript>
+<div id="table">
+ <section id="world" aria-label="Interaktive Weltkarte">
+  <div id="map" tabindex="0" role="group" aria-label="Weltkarte · Pfeiltasten zum Verschieben, Plus und Minus zum Zoomen">
+   <canvas id="overview" hidden></canvas><canvas id="detail" hidden></canvas>
+   <svg id="outlines" aria-hidden="true"><g id="camera" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="hover" vector-effect="non-scaling-stroke"/><g id="frontlines"></g></g></svg>
+  </div>
+  <div id="grain"></div><div id="vignette"></div>
+  <div id="notations"><div id="labels" aria-hidden="true"></div>
+  <div id="sites"></div><div id="cities"></div><div id="markers"></div></div>
+ </section>
+ <div id="toolbar" class="brass"></div>
+ <select id="focusRegion" aria-label="Kartenausschnitt wählen"></select>
+ <div id="tools" aria-label="Kartenwerkzeuge"></div>
+ <div id="compass"></div>
+ <div id="timeline" class="brass" role="group" aria-label="Zeitachse"></div>
+ <div id="modes" class="brass" role="group" aria-label="Kartenmodus"></div>
+ <aside id="drawer" aria-label="Lesefenster" inert>
+  <div class="binding"><button id="back" aria-label="Zurück"></button><span id="sectionName"></span><button id="close" aria-label="Lesefenster schließen"></button></div>
+  <main id="app" tabindex="-1"></main>
+ </aside>
+ <div id="mapTip" role="tooltip" hidden></div>
+ <div id="announce" class="sr" role="status"></div>
+</div>
+</body></html>

@@ -2,14 +2,18 @@
 
 | Version | Webseite |
 | --- | --- |
-| Neue interaktive Arbeitsfassung | [Der Große Krieg – Ein digitales Quellenportal](https://der-grosse-krieg.congenialcurl4.chatgpt.site/) |
+| Interaktive Ausstellung | [Der Erste Weltkrieg – Ein digitales Quellenportal](https://seymenhgn.github.io/pimp-my-book-seminar/) |
 | Bisherige Abgabefassung | [Wer wollte diesen Krieg?](https://seymenhgn.github.io/wer-wollte-diesen-krieg/) |
 
-## Der Große Krieg – Ein digitales Quellenportal
+## Der Erste Weltkrieg – Ein digitales Quellenportal
 
 [Konzept und Abnahme](docs/Quellenportal.md) · [Quellenkorpus](docs/portal-korpus.json) · [Startauftrag für Codex](docs/Portal-Codex.md)
 
-Die interaktive Ausstellung verbindet historische Quellen mit einer Weltkarte, einem Beziehungsnetz zur Julikrise und einer Porträtgalerie. Der [Quellcode der Arbeitsfassung](https://github.com/seymenhgn/pimp-my-book-seminar/tree/feature/immersive-quellenportal/portal) liegt im Entwicklungsbranch.
+Die interaktive Ausstellung verbindet historische Quellen mit einer Weltkarte, einem Beziehungsnetz zur Julikrise und einer Porträtgalerie.
+
+[Quellcode und lokaler Start](atlas/) · [Kartenquellen](atlas/Kartenquellen.md) · [Herrschaft in Arabien und Ostasien](atlas/Asia.md) · [Kolonien und Protektorate](atlas/Dominionen.md) · [Militärgeografie](atlas/Terrain.md)
+
+**Kartenausschnitte** · [Ardennen](https://seymenhgn.github.io/pimp-my-book-seminar/#region/ardennen) · [Arabien](https://seymenhgn.github.io/pimp-my-book-seminar/#region/arabien) · [Korea](https://seymenhgn.github.io/pimp-my-book-seminar/#region/korea) · [Ostasien 1918](https://seymenhgn.github.io/pimp-my-book-seminar/#region/ostasien/1918) · [Afrika](https://seymenhgn.github.io/pimp-my-book-seminar/#region/afrika)
 
 ## Wer wollte diesen Krieg?
 

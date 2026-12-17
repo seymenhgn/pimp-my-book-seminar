@@ -1,4 +1,4 @@
-# Der Große Krieg – Ein digitales Quellenportal
+# Der Erste Weltkrieg – Ein digitales Quellenportal
 
 Konzept für Pimp my Book · 15. Dezember 2026 · Arbeitsfassung
 
