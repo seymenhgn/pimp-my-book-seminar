@@ -15,7 +15,7 @@ const studies=(()=>{
  const period=d=>fmt(d.from)+(d.from===d.to?'':' – '+fmt(d.to))
  const ref=(k,id,date)=>'#thema/'+k+(id?'/'+id:'')+(date?'/'+date:k===key&&layers.size?'/-':'')+(k===key&&layers.size?'/'+[...layers].join('+'):'')
  let key='',record=null,prior=null,comparePrior=false,day='',shown=[],pins=[],layers=new Set(),route=[],pos=0
- const data=()=>sections[key][2]
+ const switchLayer=(k,id)=>k===key?ref(key,id,day):'#thema/'+k+'/'+id+'/'+day+'/'+[key,...layers].filter(v=>v!==k).join('+')
  function clear(){
   key='';record=null;prior=null;comparePrior=false;shown=[];pins=[];layers.clear()
   $('#studyRelief').replaceChildren();$('#studyMap').replaceChildren();$('#studyPins').replaceChildren()
@@ -68,6 +68,9 @@ const studies=(()=>{
   const linkEntry=(d,text,active)=>'<a class="phase" href="'+ref(k,d.id)+'" '+(active?'aria-current="true"':'')+'>'+text+'</a>'
   const phase=associated.length>1?'<div class="phases">'+associated.map(d=>linkEntry(d,fmt(d.from),record===d)).join('')+'</div>':''
   const comparison=prior?'<p class="fine">'+btn('compare','Vorige Phase einblenden',comparePrior)+'<br>Weiß gestrichelt · '+prior.name+' ab '+fmt(prior.from)+'. Der Kartenausschnitt kann sich auch durch einen anderen Schwerpunkt der Quelle ändern.</p>':''
+  const additions=[...layers].flatMap(v=>sections[v][2].filter(d=>fits(d,day)).map(d=>[v,d]))
+  const more=layers.size?'<details class="otherTopics"><summary>Zusatzebenen · '+additions.length+' Einträge am Stichtag</summary>'+
+   (additions.length?additions.map(([v,d])=>'<a class="phase" href="'+switchLayer(v,d.id)+'">'+d.name+' · '+d.kind+'</a>').join(''):'<p>Am gewählten Tag sind für diese Ebenen keine Beispiele verzeichnet.</p>')+'</details>':''
   const prev=btn('prev','← Vorher'),next=btn('next','Weiter →')
   const stageList=record?.stages?.map(([ds,x,y,t],i)=>'<a class="phase" href="'+ref(k,record.id,ds)+'" '+(ds===day?'aria-current="true"':'')+'>'+fmt(ds)+' · '+t+'</a>').join('')||''
   const details=record?'<div class="studyTitle"><span>'+record.kind+'</span><h2>'+record.name+'</h2><b>'+period(record)+'</b></div>'+
@@ -86,6 +89,7 @@ const studies=(()=>{
   '<div class="studyDate"><button data-study="prev" aria-label="Vorheriger Eintrag">←</button><input data-study-input="date" type="date" min="1914-06-28" max="1918-12-31" aria-label="Stichtag der Karte" value="'+day+'"><button data-study="next" aria-label="Nächster Eintrag">→</button></div>'+
   '<div class="studyKey"><i></i> Auswahl &nbsp; <i></i> Weitere Einträge &nbsp; '+btn('fit','Zum Ort')+'</div>'+
   '<details class="overlay"><summary>Ebenen kombinieren'+(layers.size?' · +'+layers.size:'')+'</summary><p>Weitere Daten am selben Stichtag erscheinen violett. Die Auswahl bleibt hervorgehoben.</p>'+btn('extent','Alle auf der Karte zeigen')+sorted.filter(([v])=>v!==k).map(([v,s])=>btn('layer-'+v,s[0]+' ('+s[2].filter(d=>fits(d,day)).length+')',layers.has(v))).join('')+'</details>'+
+  more+
   (record&&record!==wanted&&(!record.group||record.group!==wanted.group)?'<p class="fine">'+wanted.name+' ist an diesem Tag außerhalb des Zeitfensters. Die Karte zeigt einen anderen belegten Eintrag.</p>':'')+
   details+'<p class="fine">'+explanation+' Feines Relief in ausgewählten Räumen nach modernen Höhendaten. '+external(sourceTree+doc+'.md','Methodik')+' · '+external(sourceTree+'Relief.md','Geländedaten')+'</p>'+
   (now.length>1?'<details><summary>Alle Einträge am Stichtag</summary>'+now.map(d=>'<a class="phase" href="'+ref(k,d.id,day)+'">'+d.name+'</a>').join('')+'</details>':'')+
@@ -100,8 +104,7 @@ const studies=(()=>{
    const el=document.createElement('button')
    el.className='researchPin '+cls;el.textContent=text;el.title=title;el.setAttribute('aria-label',title)
    el.onclick=()=>{if(cls==='placeNr'){command('point-'+(Number(text)-1));const link=$('[data-study="point-'+(Number(text)-1)+'"]');link?.scrollIntoView({block:'nearest'});return}
-    if(k===key)go(ref(k,id,day))
-    else go('#thema/'+k+'/'+id+'/'+day+'/'+[key,...layers].filter(v=>v!==k).join('+'))
+    go(switchLayer(k,id))
    }
    pins.push({pt:geography.cart(x,y),el,text})
   }
@@ -126,7 +129,7 @@ const studies=(()=>{
    const L=long?Math.min(100,el.title.length*3.6+21):num?12:Math.min(106,text.length*3.65+14)
    el.textContent=long?text+' · '+el.title:text
    el.classList.toggle('longPlace',long)
-   for(const [dx,dy] of num&&!long?[[0,0],[0,-21],[0,21],[21,0],[-21,0]]:[[0,-24],[0,24],[L+12,0],[-L-12,0]]){
+   for(const [dx,dy] of num&&!long?[[0,0],[0,-21],[0,21],[21,0],[-21,0]]:[[0,-24],[0,24],[L+17,0],[-L-17,0],[0,-30],[0,30],[L+17,20],[-L-17,20]]){
     const X=x+dx,Y=y+dy
     if(X<L-m||X>W-L+m||Y<13-m||Y>H-13+m||!free(X-L,Y-13,X+L,Y+13))continue
     el.style.maxWidth=L*2+'px'
@@ -198,7 +201,7 @@ const studies=(()=>{
    $('[data-study="compare"]').setAttribute('aria-pressed',String(comparePrior))
    focus();atlas.paint()
   }
-  if(c==='extent'&&shown.length)atlas.fitStudy(shown.flatMap(({d})=>[[d.lon,d.lat],...shapeList(d),...d.places||[]]))
+  if(c==='extent'&&shown.length)atlas.fitStudy(shown.flatMap(({d})=>[[d.lon,d.lat],...shapeList(d),...(d.places||[])]))
   if(c.startsWith('layer-')){
    const k=c.slice(6)
    if(layers.has(k))layers.delete(k);else layers.add(k)

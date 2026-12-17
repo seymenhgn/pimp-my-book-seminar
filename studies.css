@@ -65,3 +65,4 @@
 .studyOn #map canvas{filter:saturate(.67) brightness(1.05)}
 .researchPin.placeNr.longPlace{width:auto;height:auto;display:inline-block;border-radius:3px;padding:3px 6px}
 .researchPin.waypoint{background:#fffae7;color:#162636}
+#app .otherTopics summary::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#e2abff;border:1px solid #392351;margin-right:6px}
