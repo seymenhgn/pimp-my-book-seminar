@@ -1,0 +1,177 @@
+/* Bedienoberfläche des Atlas. Die Kartenfarben bleiben den Fachebenen vorbehalten. */
+#table {
+  --marine: #0c243b;
+  --deck: #153651;
+  --azure: #245070;
+  --fine: #9eb4bf45;
+  --accent: #d4b578;
+  --ice: #f3f6f7;
+  --ui: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+#toolbar, #tools .toolset, #timeline, #modes, #key, .binding {
+  color: var(--ice);
+  background: var(--marine);
+  border: 1px solid #acb7b2;
+  box-shadow: 0 3px 11px #06192d47;
+  border-radius: 4px;
+  font-family: var(--ui);
+}
+#toolbar {
+  border: 0;
+  border-bottom: 2px solid #b89a65;
+  border-radius: 0;
+  box-shadow: 0 3px 9px #0f273445;
+}
+.brass::before, .binding::before, #drawer::before, #drawer::after,
+#toolbar nav button[aria-expanded=true]::after,
+.brand small::before, .brand small::after,
+.transport::before, .transport::after, .filigree i {display:none}
+#toolbar button, #tools button, #timeline button, #key,
+.modeButtons button, .binding button {text-shadow:none}
+:is(#toolbar,#tools,#key,#modes,.binding) .icon,
+#toolbar nav .icon {filter:none;color:var(--accent)}
+#toolbar button:enabled:hover, #tools button:enabled:hover, #play:enabled:hover,
+#timeline button:enabled:hover, #key:hover, .binding button:enabled:hover,
+.modeButtons button:not([aria-pressed=true]):hover {background-color:var(--deck);color:white}
+#toolbar button:focus-visible {outline-offset:-3px}
+#toolbar .brand {
+  margin:0;
+  padding:0 10px;
+  gap:clamp(7px,.8vw,15px);
+  background:none;
+  min-width:0;
+}
+.brand .emblem {width:clamp(44px,4.2vw,70px);height:68%;filter:none}
+.brand>span {align-items:flex-start;gap:4px}
+.brand strong {
+  font:600 clamp(18px,1.56vw,29px)/1.22 var(--serif);
+  text-transform:none;
+  color:#fffaf0;
+  letter-spacing:-.02em;
+}
+.brand small {
+  order:-1;
+  font:600 11px/1.2 var(--ui);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.16em;
+  color:var(--accent);
+  justify-content:flex-start;
+}
+.brand em {font:400 12px/1.25 var(--ui);color:#c3d2db;letter-spacing:.025em}
+.brand::after, #clock::before, #toolbar nav button+button::before,
+.modeButtons button+button::before {
+  width:1px;
+  height:52%;
+  background:var(--fine);
+  box-shadow:none;
+}
+#toolbar nav {margin:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+#toolbar nav button {
+  min-width:0;
+  font:600 clamp(13px,1.05vw,17px)/1.3 var(--ui);
+  letter-spacing:.01em;
+  gap:7px;
+}
+#toolbar nav .icon {width:29px;height:29px}
+#toolbar nav button[aria-expanded=true] {
+  background:var(--deck);
+  color:white;
+  box-shadow:inset 0 -3px var(--accent);
+}
+#clock {gap:3px}
+#dateBtn {font-family:var(--serif);font-variant-numeric:tabular-nums;color:#fcf8ed}
+#play {background:var(--deck);box-shadow:none;border:1px solid #8698a1}
+#tools button+button {box-shadow:none;border-color:var(--fine)}
+#key {font-family:var(--ui);font-weight:600}
+#timeline button {font-family:var(--ui);font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#timeline .rail {background:linear-gradient(to right,var(--accent) var(--pos),#658297 var(--pos));box-shadow:none}
+#timeline .rail::after {opacity:.55}
+#timeline button i {background:var(--marine);border:1.5px solid #c5d3d9;box-shadow:0 0 0 2px var(--marine)}
+#timeline button[aria-pressed=true] i {background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 2px var(--marine),0 0 0 3px var(--accent)}
+.modeHead {font:600 11px/1.3 var(--ui);letter-spacing:.14em;color:#cfdee8}
+.modeHead .filigree {background:var(--fine)}
+.modeButtons button {font-family:var(--ui);font-weight:600;border-radius:2px}
+.modeButtons button[aria-pressed=true] {
+  background:#e4cc9d;
+  border:1px solid #efdfbf;
+  color:var(--marine);
+  box-shadow:none;
+  text-shadow:none;
+}
+#modes button[aria-pressed=true] .icon {color:var(--marine);filter:none}
+
+/* Lesefenster mit klarer Trennung von Navigation und Quellentext */
+#drawer {background:#faf9f4;border:1px solid #8396a0;box-shadow:0 7px 22px #0b1c3052;border-radius:4px}
+[data-dark] #drawer {background:#20272f}
+.binding {
+  border:none;
+  border-radius:0;
+  border-bottom:1px solid #b19765;
+  box-shadow:none;
+  letter-spacing:.035em;
+  font:600 15px/1.24 var(--ui);
+}
+#sectionName {overflow-wrap:anywhere;max-width:calc(100% - 98px)}
+#app {
+  --ink:#142a3b;
+  --paper:#faf9f4;
+  --red:#174f71;
+  --muted:#4e606a;
+  --line:#5b78874f;
+  --display:var(--serif);
+  --card:#f1f3f0;
+  scrollbar-color:#79909b transparent;
+  line-height:1.62;
+}
+#app :where(h1,h2,h3) {letter-spacing:-.015em}
+#app :where(.tag,.stamp,.pgKicker,.pgStep span,.julyDay,.contact span,.countryFile dt,.pgTile small,.wnum),
+#app .picker, #app .contents small, #app .wmeta {font-family:var(--ui)}
+#app :where(summary,a:hover,summary:hover), #app .contents a {color:var(--deck)}
+#app :where(a) {text-decoration-color:#366f8999}
+#app .contents a:hover {color:#093d60;background:#eaf0f1}
+#app .contents a::before {background:#967637;box-shadow:none}
+#app :where(button,select,input,.chip,.primary,.gold,.playFilm) {
+  font-family:var(--ui);
+  color:var(--marine);
+  border-color:#9cabb2;
+  background:#f6f8f6;
+  box-shadow:none;
+}
+#app .picker select {background:#fff}
+#app :where(button[aria-pressed=true],.gold,.primary) {color:white;background:var(--deck);border-color:var(--marine)}
+#app :where(button:enabled:hover,.chip:hover,.primary:hover,.gold:hover,.playFilm:hover) {color:white;background:var(--azure);border-color:var(--marine)}
+
+@media(max-width:1090px){
+  .brand strong {font-size:clamp(15px,1.7vw,18px)}
+  #toolbar .brand {padding:0 5px;gap:5px}
+  #toolbar nav button {font-size:clamp(12px,1.4vw,14px)}
+  #dateBtn {font-size:clamp(13px,1.46vw,15px)}
+}
+@media(max-width:870px){
+  .brand strong {font-size:1.96vw}
+  .brand em {font-size:11px}
+  #toolbar nav button {font-size:12px;letter-spacing:0}
+  .modeButtons button {font-size:12px}
+}
+@media(max-width:730px){
+  #toolbar .brand {padding-left:10px;gap:7px}
+  .brand .emblem {width:40px;height:46px}
+  .brand strong {font-size:clamp(15px,4vw,21px)}
+  .brand em {font-size:clamp(11px,2.9vw,13px)}
+  #toolbar nav {box-shadow:0 -1px var(--fine)}
+  #toolbar nav button {font-size:clamp(10px,2.88vw,14px);gap:4px}
+  #toolbar nav .icon {width:23px;height:23px}
+  #clock {gap:0;min-width:120px;padding:0 6px}
+  #dateBtn {font:600 12px/1.2 var(--ui)}
+  .modeHead {letter-spacing:.08em;font-size:10px}
+  .binding {font-size:14px}
+}
+@media(max-width:390px){
+  .brand .emblem {display:none}
+  #toolbar nav button {font-size:clamp(10px,2.94vw,11.5px)}
+}
+@media(max-height:570px) and (min-width:731px){
+  #toolbar nav .icon {width:23px;height:23px}
+  #toolbar nav button {gap:3px}
+  .brand>span, #clock {gap:1px}
+}

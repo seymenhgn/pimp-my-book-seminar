@@ -1,0 +1,27 @@
+#focusRegion{position:absolute;top:calc(var(--head) + 15px);left:var(--edge);background:#102b42f5;color:#fff4d8;border:1px solid #d5b883;border-radius:4px;padding:8px 11px;font:600 14px/1.35 "Segoe UI",Arial;box-shadow:0 2px 6px #101c2577;z-index:4;max-width:48%}
+.reading #focusRegion{display:none}
+#grain{opacity:.061}
+#vignette{opacity:.52}
+#labels .land,#labels .land small{paint-order:stroke;-webkit-text-stroke:2px #fff3d3a6;color:#201f1d}
+#labels .land.bright,#labels .land.bright small{color:#fff9e8;-webkit-text-stroke:2.4px #121c2dbf;text-shadow:0 1px 3px #162538}
+#labels .land small{display:block;font:600 11px/1.25 Arial;letter-spacing:.03em;text-transform:none;padding-top:2px}
+#sites{position:absolute;inset:0;pointer-events:none}
+.sitePin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;letter-spacing:0;padding:4px 6px;font:600 13px/1.12 Arial;background:#223447ef;border:1px solid #ffebbedb;color:#fff5da;border-radius:2px;box-shadow:0 1px 3px #101e2244}
+.sitePin small{display:none;font:12px/1.2 Arial}
+.sitePin.sub small{display:block}
+.sitePin:not(.centered):before{content:'';position:absolute;left:calc(50% + var(--pinLeft) - 2.5px);top:calc(50% + var(--pinTop) - 2.5px);width:5px;height:5px;background:#10212c;box-shadow:0 0 0 1px #fffae5;border-radius:50%}
+.sitePin.region{background:#154c40ed}
+.sitePin.river{background:#144662e6;color:#fff;font:italic 600 13px Georgia}
+.sitePin.fort{background:#663f2c}
+.sitePin.battle{background:#793324}
+.sitePin:hover,.sitePin:focus-visible{background:#ffdf93;color:#16232a;box-shadow:0 0 0 1px #182f3a;z-index:3}
+.town b,.marker:not(.current) span{paint-order:stroke;-webkit-text-stroke:2.8px #fff1d2e0;text-shadow:0 1px 3px #fff3dc}
+.marker:not(.current):hover span{-webkit-text-stroke:0;text-shadow:none}
+.inkKey{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.inkKey span,.keyItem{display:flex;align-items:center;gap:8px;font:600 14px/1.25 "Segoe UI",Arial}
+.inkKey i,.keyItem i{display:inline-block;width:19px;height:14px;flex-shrink:0;border:1px solid #8889}
+@media(max-width:730px){#focusRegion{font-size:12px;padding:6px;top:calc(var(--head) + 10px);left:10px}}
+
+.sitePin.east{background:#452d4b;color:#fff4dc;border-color:#ffe8b6}.sitePin.east:is(:hover,:focus-visible){background:#ffe5a7;color:#332837}
+
+#mapTip{position:absolute;z-index:9;pointer-events:none;max-width:min(86vw,340px);font:600 14px/1.35 "Segoe UI",Arial,sans-serif;background:#0e263ded;color:#fff4d6;padding:7px 10px;border:1px solid #e8c48699;border-radius:3px;box-shadow:0 2px 6px #101c254d}

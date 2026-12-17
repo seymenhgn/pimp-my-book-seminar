@@ -1,0 +1,30 @@
+# Der Erste Weltkrieg · Historischer Atlas
+
+## Zur Karte
+
+[Politische Karte](https://seymenhgn.github.io/pimp-my-book-seminar/) · [Arabien und Ostasien](Asia.md) · [Kolonialherrschaft und Besetzungen](Dominionen.md) · [Militärgeografie und Ardennen](Terrain.md)
+
+Die politische Ansicht ordnet Gebieten die Farben ihrer jeweiligen Mächte zu, sofern die Beziehung im Modell erfasst ist. Dieselbe Farbe kann sehr unterschiedliche Herrschaftsformen bezeichnen. Die Gebietsansicht erklärt die jeweilige Abhängigkeit. Ausgewählte militärische Besetzungen sind schraffiert. Eine solche Schraffur betrifft das gesamte Verwaltungsgebiet und kann auch eine Teilbesetzung anzeigen. Die Bündnisansicht verwendet eigene Farben.
+
+Die Karte zeigt wechselnde politische Grenzen und separat datierte Fronten. Die Militärgeografie ergänzt ganzjährig sichtbare Naturräume und Orte mit datierten Beispielen. Das Gelände und die Flüsse dienen der heutigen Orientierung. [Natural Earth · Shaded Relief](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/) und [Gewässer](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) sind gemeinfrei. Die Maßstabsleiste gilt in der Kartenmitte. Städte sind durch gerundete Ortskoordinaten markiert. Schreibweisen wie Konstantinopel oder Lemberg erleichtern das Lesen zeitgenössischer Quellen. Die Auswahl der Bezeichnungen erhebt keinen Anspruch auf sprachliche Ausschließlichkeit.
+
+## Datengrundlage
+
+Guy Schvitz, Seraina Rüegger, Luc Girardin, Lars-Erik Cederman, Nils Weidmann und Kristian Skrede Gleditsch (2022). Mapping The International System, 1886–2017. The CShapes 2.0 Dataset. Journal of Conflict Resolution 66(1), 144–161. [Projekt und Lizenz](https://icr.ethz.ch/data/cshapes/) · [GeoJSON](https://icr.ethz.ch/data/cshapes/CShapes-2.0.geojson) · [Codebuch](https://icr.ethz.ch/data/cshapes/CShapes-2.0_Codebook.pdf). Abruf am 15. Dezember 2026.
+
+Für die bearbeiteten Grenzdaten in der eingebetteten Kopie gilt wie für die Vorlage [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Die Nutzung hier dient dem nichtkommerziellen Seminar. Bei Weitergabe Urheber, Quelle, Lizenz und Änderungen beibehalten. Die übrigen Medien haben eigene Nutzungsbedingungen.
+
+Die aus CShapes abgeleiteten Grenzdaten sind in [collection.js](collection.js) eingebettet. [geography.js](geography.js) beschreibt Beschriftungen, Ereignisse und die Einordnung der Stichtage. Die Gebietsgrenzen bleiben auch bei einem Machtwechsel vor Ort häufig unverändert. Zwischen dem 3. und 10. November 1918 entsteht bei Prag eine Lücke, Kiew und Tiflis erscheinen noch 1918 im russischen Gebiet. Politische Umbrüche werden nur teilweise erfasst. Sandfarbenes Land zeigt fehlende Grenzflächen. In Arabien ergänzen Marken die Lücke, in China zeigen sie die ungleiche Durchsetzung zentraler Ansprüche.
+
+## Bündnisse, Eintritte und Austritte
+
+Die [27 Zeitreihen](collection.js) sind redaktionelle Stichtage für den Vergleich. Vor dem 28. Juli 1914 zeigt die Karte Dreibund und Triple Entente in Europa. Die Absprachen hatten unterschiedliche Reichweiten. Insbesondere Italien und Großbritannien konnten über ihre Beteiligung entscheiden. Ab dem 28. Juli zeigt die Ebene die jeweilige Kriegsseite. Sie erfasst weder sämtliche bilateralen Verträge noch jeden Krieg zwischen zwei Staaten. Die USA gehören zu den assoziierten Mächten. Die Farbgebung wird nur den zugeordneten CShapes-Einheiten gegeben und nicht auf alle abhängigen Gebiete übertragen. Fehlende Einfärbung ist kein Beweis für Neutralität.
+
+- [Bündnissystem vor 1914](https://encyclopedia.1914-1918-online.net/article/alliance-system-1914/) und [Londoner Vertrag 1915](https://encyclopedia.1914-1918-online.net/article/london-treaty-of-1915/) erklären den Seitenwechsel Italiens. Das Datum der Kriegserklärung an Österreich-Ungarn unterscheidet sich vom späteren Krieg mit Deutschland.
+- [US-Edition der Friedensverträge](https://history.state.gov/historicaldocuments/frus1919Parisv13/ch19subch5) nennt den Beginn des Kriegszustands mit Deutschland. Für die lateinamerikanischen Staaten folgt die Karte stattdessen der Tabelle in [Latin America](https://encyclopedia.1914-1918-online.net/article/latin-america/). Abweichungen bestehen beispielsweise bei Guatemala, Honduras, Panama und Nicaragua. Für Griechenland dient die [US-Meldung vom 30. Juni 1917](https://history.state.gov/historicaldocuments/frus1917Supp02v01/d159) zur Einordnung der gespaltenen Regierung, die Vertragstabelle nennt den 27. Juni.
+- Die Zuordnung von [Montenegro](https://nzhistory.govt.nz/war/kingdom-montenegro-facts) beginnt in Anlehnung an NZHistory am 2. August 1914 und endet mit der Kapitulation am 25. Januar 1916. Die Regierung bestand im Exil fort. [Portugal](https://encyclopedia.1914-1918-online.net/article/portugal/) ist ab der deutschen Kriegserklärung eingetragen. Die vorherigen Kämpfe in Afrika zeigen die Grenzen dieses Kriteriums.
+- [Krieg auf dem Balkan](https://encyclopedia.1914-1918-online.net/article/war-in-the-balkans-1-1/) und [Osmanisches Reich](https://encyclopedia.1914-1918-online.net/article/ottoman-empiremiddle-east/) geben den Kontext der Austritte. Die Karte nutzt Unterzeichnungen von Friedensverträgen und Waffenstillständen als Zäsuren. Sie unterscheidet keine Uhrzeiten. Für Rumänien ist der Wiedereintritt am 10. November 1918 berücksichtigt. Die gemeinsame Endmarke 11. November ist eine Darstellungsentscheidung und kein weltweiter Friedensschluss.
+
+## Fronten
+
+Die [14 datierten Skizzen](collection.js) verwenden je eine verlinkte Kartenvorlage mit Titel und Erläuterung. Eigene schematische Linien nach [West Point](https://dhc.westpoint.edu/atlases/) und [NZHistory](https://nzhistory.govt.nz/media/photo/palestine-campaign-1917-18-map). Keine Reproduktion der Kartentafeln. Die Darstellungen erfassen ausgewählte Abschnitte. Ortsmarkierungen sind gerundete Orientierungspunkte. Die Übersicht für 1915 und die Salonikikarte für 1916 haben redaktionelle Bezugsdaten. Bei unterschiedlichen Ausschnitten bedeutet ein kürzeres Linienende keine Auflösung der Front. Es gibt keine Interpolation zwischen Ständen.
