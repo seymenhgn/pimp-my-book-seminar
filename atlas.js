@@ -83,7 +83,7 @@ function updateMap(){
  }).sort((a,b)=>b.weight-a.weight).concat(seas.map(([x,y,t,a,s])=>label(t,cart(x,y),a,s,2.6,null,true)))
  labels.innerHTML=allNames.map(e=>`<span class="${e.sea?'ocean':e.light?'land bright':'land'}">${e.txt.replaceAll('|','<br>')}${e.tag?'<small>'+e.tag+'</small>':''}</span>`).join('')
  allNames.forEach((v,i)=>v.el=labels.children[i])
- places=atlasPlaces(day).map(d=>({...d,pt:cart(d.lon,d.lat)}))
+ places=(studies.active?[]:atlasPlaces(day)).map(d=>({...d,pt:cart(d.lon,d.lat)}))
  const sites=$('#sites')
  sites.innerHTML=places.map(d=>'<button class="sitePin '+d.kind+(d.from&&d.lon>85?' east':'')+'" data-site="'+siteKey(d)+'" title="'+d.name+' · '+d.tag+'">'+d.name+(d.from?'<small>'+d.tag+'</small>':'')+'</button>').join('')
  places.forEach((d,i)=>d.el=sites.children[i])
@@ -93,12 +93,13 @@ function updateMap(){
  allCities=[...points,...data,...townsExtra,...atlasCities].filter(([name],i,list)=>list.findIndex(c=>c[0]===name)===i).map(([t,x,y,key],i)=>({t,pt:cart(x,y),key,major:i<points.length+data.length+7,capital:i>=points.length&&i<points.length+data.length+7,front:i<points.length}))
  towns.innerHTML=allCities.map(p=>`<${p.front||!p.key?'span':'button'} class="town ${p.capital?'capital':''}" ${p.front||!p.key?'':'data-town="'+p.key+'"'}><i></i><b>${p.t}</b></${p.front||!p.key?'span':'button'}>`).join('')
  allCities.forEach((p,i)=>p.el=towns.children[i])
- const ids=mode==='orte'?memory:mode==='politisch'?[0,9,14,8,7,2,1,3,12,11,4,5,6,13,10,15]:[]
+ const ids=studies.active?[]:mode==='orte'?memory:mode==='politisch'?[0,9,14,8,7,2,1,3,12,11,4,5,6,13,10,15]:[]
  allPins=[...ids].sort((a,b)=>Number(b===event)-Number(a===event)).map(i=>({i,t:events[i][1],pt:cart(events[i][2],events[i][3])}))
  pins.innerHTML=allPins.map(({i,t})=>`<button data-event="${i}" class="marker ${event===i&&!selected&&day===events[i][0]?'current':''} ${mode==='orte'?'memorial':symbols[i]}" aria-label="${t} · ${events[i][4]} · ${geography.date(events[i][0])}"><i>${icon(mode==='orte'?'memory':symbols[i])}</i><span>${t}</span></button>`).join('')
  allPins.forEach((p,i)=>p.el=pins.children[i])
  renderFront()
- drawn=new Set([...sites.children,...labels.children,...towns.children,...pins.children])
+ studies.prepare()
+ drawn=new Set([...$('#studyPins').children,...sites.children,...labels.children,...towns.children,...pins.children])
  layout=null
  paint()
 }
@@ -148,6 +149,7 @@ function paint(moving=false){
   highlight(null)
  }
  surface.show(cx,cy,s,W,H,!moving)
+ if(studies.active)studies.draw(cx,cy,s,W,H)
  if(mode==='fronten'||pointed)moveLines()
  if(!moving)updateScale(s)
  if(layout&&layout.w===W&&layout.h===H){
@@ -164,7 +166,8 @@ function paint(moving=false){
 }
 function placeLabels(s,W,H,margin){
  const occupied=[],nextDrawn=new Set()
- if(!margin)for(const id of ['#toolbar','#tools','#modes','#timeline','#compass','#focusRegion']){
+ if(studies.active&&!margin){const b=$('#drawer');if(W>730)occupied.push([0,0,b.offsetWidth+20,H]);else occupied.push([0,H*.45,W,H])}
+ if(!margin)for(const id of ['#toolbar','#tools','#modes','#timeline','#compass','#focusRegion','#openStudies']){
   const e=$(id).getBoundingClientRect()
   if(e.width&&e.height)occupied.push([e.left-3,e.top-3,e.right+3,e.bottom+3])
  }
@@ -175,6 +178,7 @@ function placeLabels(s,W,H,margin){
   if(el.hidden)el.hidden=false
   el.style.left=x.toFixed(1)+'px';el.style.top=y.toFixed(1)+'px'
  }
+ if(studies.active)studies.markers(at,free,show,occupied,W,H,margin)
  function placeSite(d){
   const [x,y]=at(d.pt)
   if(x<8-margin||x>W-8+margin||y<8-margin||y>H-8+margin||!features)return
@@ -208,7 +212,7 @@ function placeLabels(s,W,H,margin){
  }
  function placeTown(p){
   const {pt,el,t,major,front,capital}=p,[x,y]=at(pt)
-  if(features&&['Peking','Port Arthur'].includes(t)&&s>.061)return
+  if(features&&!studies.active&&['Peking','Port Arthur'].includes(t)&&s>.061)return
   if(x<6-margin||y< -margin||x>W-6+margin||y>H+margin||(!front&&!capitals)||(!major&&s<.225&&!(s>.144&&(pt[0]>21500||pt[1]>14500)))||(capital&&s<.095)||!free(x-6,y-6,x+6,y+6))return
   const width=measure(t,major?'600 15px Lora':'500 13px Lora')+6
   const side=[1,-1].find(k=>x+k*(9+width)> -margin&&x+k*(9+width)<W+margin&&free(x+(k>0?5:-width-9),y-10,x+(k>0?width+9:-5),y+10))
@@ -231,7 +235,7 @@ function placeLabels(s,W,H,margin){
   const majorName=area&&[255,300,365].includes(area.id)
   const factor=clamp(Math.pow(s/.247,.45),.69,1.65),font=Math.max(11,Math.round(size*factor*(majorName?.93:1))),tracking=spacing*factor*(majorName?.7:1)
   const length=Math.max(...txt.split('|').map(k=>k.length))
-  if(area?.id===730&&features&&s>.061)continue
+  if(!studies.active&&area?.id===730&&features&&s>.061)continue
   const width=Math.max(tag?measure(tag,'bold 11px Arial'):0,measure(sea?txt:txt.toUpperCase(),sea?'italic '+font+'px Lora':'600 '+font+'px Cinzel')+tracking*length)
   const height=font*(txt.includes('|')?2.16:1.04)+(tag?16:0)
   if(area&&((area.box[2]-area.box[0])*s<width*(weight===9?.72:.69)&&Math.abs(rotate)<45||(area.box[3]-area.box[1])*s<height*1.1))continue
@@ -265,7 +269,7 @@ function updateScale(s){
 }
 function camera(x,y,zoom,immediate=false){
  cancelAnimationFrame(frame);cancelAnimationFrame(scheduled);scheduled=0;let ox=cx,oy=cy,oz=z,start=performance.now()
- const target=clamp(zoom,1,90)
+ const target=clamp(zoom,1,studies.active?1350:90)
  function animate(t){
   let f=immediate||pref.matches||root.hasAttribute('data-still')?1:clamp((t-start)/510,0,1)
   f=f*f*(3-2*f);cx=ox+(x-ox)*f;cy=oy+(y-oy)*f;z=oz+(target-oz)*f
@@ -278,7 +282,7 @@ function camera(x,y,zoom,immediate=false){
 function center(x,y,zoom){
  const offset=root.classList.contains('reading')&&w()>730?($('#drawer').offsetWidth+32)/2:0
  const mobile=root.classList.contains('reading')&&w()<=730
- const s=w()*clamp(zoom,1,90)/36000
+ const s=w()*clamp(zoom,1,studies.active?1350:90)/36000
  autofit=false
  camera(x-offset/s,y+(mobile?Math.max(0,h()*.267-65):0)/s,zoom)
 }
@@ -292,7 +296,7 @@ function fitFront(){
 function home(instant=false){autofit=true;camera(...cart(w()<731?12.55:15,w()<731?49:47.7),initialZoom(),instant)}
 function zoom(factor,x=0,y=0){
  autofit=false
- let next=clamp(z*factor,1,90),delta=(1-z/next)/unit()
+ let next=clamp(z*factor,1,studies.active?1350:90),delta=(1-z/next)/unit()
  cancelAnimationFrame(frame)
  cx+=x*delta;cy+=y*delta;z=next;requestPaint()
 }
@@ -336,7 +340,7 @@ mapNode.onpointermove=e=>{
  if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY])
  if(pinch&&touches.size===2){
   const [x,y,d]=pair()
-  z=clamp(pinch[3]*d/pinch[2],1,90);autofit=false
+  z=clamp(pinch[3]*d/pinch[2],1,studies.active?1350:90);autofit=false
   cx=pinch[0]-x/unit();cy=pinch[1]-y/unit();requestPaint();return
  }
  if(!drag){
@@ -395,5 +399,17 @@ function change(p={}){
 }
 function state(){return {day,event,mode,front,selected,compare,blocs,capitals,visible,features}}
 home(true);updateMap()
-return {focusSite(d){center(...cart(d.lon,d.lat),Math.max(z,d.from?18:45))},state,change,home,paint,region,zoom,focusCountry,focusEvent,fitFront,near,memory,get areas(){return active}}
+function fitStudy(points){
+ const pts=points.map(p=>cart(...p)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+ const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys)
+ const small=w()<=730
+ const left=small?8:$('#drawer').offsetWidth+Math.max(14,w()*.016)+14
+ const right=w()-(small?54:80),top=$('#toolbar').offsetHeight+10
+ const bottom=small?h()*.45:h()-120
+ const zoom=clamp(.77*36000/w()*Math.min((right-left)/Math.max(r-l,26),Math.max(60,bottom-top)/Math.max(b-t,26)),1,pts.length===1?25:1350)
+ const s=w()*zoom/36000
+ autofit=false
+ camera((l+r)/2+(w()-left-right)/(2*s),(t+b)/2+(h()-top-bottom)/(2*s),zoom)
+}
+return {fitStudy,focusSite(d){center(...cart(d.lon,d.lat),Math.max(z,d.from?18:45))},state,change,home,paint,region,zoom,focusCountry,focusEvent,fitFront,near,memory,get areas(){return active}}
 })()
